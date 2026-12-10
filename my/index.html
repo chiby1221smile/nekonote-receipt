@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>買った方専用ページ</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<script src="/my/config.js"></script>
+<style>
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body {
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #222;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 16px;
+}
+body.mobile {
+  padding: 10px;
+}
+.portal-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+body.mobile .portal-wrap {
+  max-width: 100%;
+}
+.portal-heading {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1a2b49;
+  margin: 0 0 14px 0;
+  word-break: break-word;
+}
+.card {
+  background: #fff;
+  border: 1px solid #d8dee6;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+body.mobile .card {
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.sub-heading {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1a2b49;
+  margin: 0 0 12px 0;
+  word-break: break-word;
+}
+.group-heading {
+  font-size: 16px;
+  font-weight: bold;
+  color: #2c3e55;
+  margin: 16px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e2e7ef;
+  word-break: break-word;
+}
+.hello-line {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1a2b49;
+  margin: 0 0 12px 0;
+  word-break: break-word;
+}
+.pre-text {
+  font-size: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0 0 12px 0;
+}
+.meta-line {
+  font-size: 16px;
+  color: #4a5568;
+  margin: 0 0 10px 0;
+  word-break: break-word;
+}
+.status-box {
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid #d8dee6;
+  background: #f3f6fa;
+  color: #222;
+}
+.status-info {
+  background: #eef4fc;
+  border-color: #b8d0f0;
+  color: #173d73;
+}
+.status-ok {
+  background: #eaf7ee;
+  border-color: #9ad0aa;
+  color: #194d2a;
+}
+.status-warn {
+  background: #fff7e0;
+  border-color: #e6c670;
+  color: #5c4300;
+}
+.status-err {
+  background: #fdecec;
+  border-color: #e6a1a1;
+  color: #7a1c1c;
+}
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.btn-left {
+  text-align: left;
+  font-weight: normal;
+}
+.btn-primary {
+  background: #1f5fbf;
+  color: #fff;
+  border-color: #1f5fbf;
+}
+.btn-secondary {
+  background: #eef2f7;
+  color: #1a2b49;
+  border-color: #c6d0de;
+}
+.btn-outline {
+  background: #fff;
+  color: #1a2b49;
+  border-color: #cbd5e1;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn-row .btn {
+  margin-top: 0;
+  flex: 1;
+}
+.text-input,
+.textarea-input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #222;
+  background: #fff;
+  border: 1px solid #b8c2d0;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-family: sans-serif;
+}
+.guide-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 12px;
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+}
+.ai-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #e8f0fe;
+  color: #174ea6;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.source-card {
+  background: #fafbfc;
+  border: 1px solid #dde3ec;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.quote-block {
+  background: #fff;
+  border-left: 3px solid #1f5fbf;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.faq-open-box {
+  background: #f8fafd;
+  border: 1px solid #d8e1ee;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 6px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.portal-footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #d8dee6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+.footer-link {
+  font-size: 16px;
+  color: #1f5fbf;
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="portal-wrap">
+  <h1 id="portal-title" class="portal-heading" hidden></h1>
+
+  <div id="view-loading" class="card">
+    <div id="loading-text" class="pre-text"></div>
+  </div>
+
+  <div id="view-preparing" class="card" hidden>
+    <div id="preparing-text" class="pre-text"></div>
+  </div>
+
+  <div id="view-login" hidden>
+    <div class="card">
+      <div id="login-latest-ai" class="status-box status-info" hidden></div>
+      <div id="login-screen-text" class="pre-text"></div>
+      <div id="login-device-note" class="status-box"></div>
+      <input id="inp-login-email" type="email" class="text-input" autocomplete="email">
+      <button id="btn-login-send" type="button" class="btn btn-primary"></button>
+      <div id="login-reply-box" class="status-box status-ok" hidden></div>
+    </div>
+    <div class="card">
+      <h2 id="login-faq-heading" class="sub-heading"></h2>
+      <div id="login-faq-container"></div>
+    </div>
+  </div>
+
+  <div id="view-home" hidden>
+    <div id="home-first-box" class="card" hidden>
+      <div id="home-a2hs-text" class="pre-text" hidden></div>
+      <div id="home-device-text" class="status-box"></div>
+    </div>
+    <div class="card">
+      <div id="home-hello" class="hello-line" hidden></div>
+      <button id="btn-menu-copy" type="button" class="btn btn-primary" hidden></button>
+      <button id="btn-menu-guide" type="button" class="btn btn-secondary" hidden></button>
+      <button id="btn-menu-faq" type="button" class="btn btn-secondary" hidden></button>
+      <button id="btn-menu-help" type="button" class="btn btn-secondary" hidden></button>
+      <button id="btn-menu-mf" type="button" class="btn btn-secondary" hidden></button>
+    </div>
+  </div>
+
+  <div id="view-copy" hidden>
+    <div class="card">
+      <div id="copy-refund-text" class="pre-text"></div>
+      <div class="btn-row">
+        <button id="btn-copy-open" type="button" class="btn btn-primary"></button>
+        <button id="btn-copy-cancel" type="button" class="btn btn-secondary"></button>
+      </div>
+      <div id="copy-error-box" class="status-box status-err" hidden></div>
+      <div id="copy-fallback-box" hidden>
+        <a id="link-copy-go" href="#" target="_blank" rel="noopener" class="btn btn-primary"></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-guide" hidden>
+    <div class="card">
+      <button id="btn-guide-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
+      <div id="guide-list-wrap">
+        <h2 id="guide-list-heading" class="sub-heading"></h2>
+        <div id="guide-list-container"></div>
+      </div>
+      <div id="guide-detail-wrap" hidden>
+        <h2 id="guide-detail-heading" class="sub-heading"></h2>
+        <div id="guide-detail-checked" class="meta-line" hidden></div>
+        <div id="guide-detail-body" class="pre-text"></div>
+        <div id="guide-detail-images"></div>
+        <a id="link-guide-external" href="#" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-faq" hidden>
+    <div class="card">
+      <button id="btn-faq-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
+      <h2 id="faq-view-heading" class="sub-heading"></h2>
+      <div id="faq-latest-ai" class="status-box status-info" hidden></div>
+      <div id="faq-status-box" class="status-box status-warn" hidden></div>
+      <div id="faq-answer-host"></div>
+      <div id="faq-auth-container"></div>
+    </div>
+  </div>
+
+  <div id="view-help" hidden>
+    <div class="card">
+      <button id="btn-help-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
+      <h2 id="help-view-heading" class="sub-heading"></h2>
+      <div id="help-question-notice" class="status-box"></div>
+      <div id="help-remaining-box" class="meta-line" hidden></div>
+      <textarea id="inp-help-question" class="textarea-input" rows="4"></textarea>
+      <button id="btn-help-send" type="button" class="btn btn-primary"></button>
+      <div id="help-q-status-box" class="status-box" hidden></div>
+      <div id="help-answer-host"></div>
+    </div>
+    <div id="help-faq-section" class="card">
+      <h3 id="help-faq-heading" class="sub-heading"></h3>
+      <div id="help-faq-container"></div>
+    </div>
+  </div>
+
+  <div id="view-mf" hidden>
+    <div class="card">
+      <button id="btn-mf-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
+      <h2 id="mf-view-heading" class="sub-heading"></h2>
+      <div id="mf-loading-box" class="pre-text" hidden></div>
+      <div id="mf-status-box" class="status-box" hidden></div>
+      <div id="mf-after-wrap" hidden>
+        <div id="mf-after-text" class="pre-text" hidden></div>
+        <button id="btn-mf-copy-confirm" type="button" class="btn btn-primary"></button>
+      </div>
+      <div id="mf-before-wrap" hidden>
+        <div id="mf-offer-text" class="pre-text" hidden></div>
+        <a id="link-mf-buy3" href="#" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
+        <div id="mf-set-text" class="pre-text" hidden></div>
+        <a id="link-mf-buy4" href="#" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
+        <h3 id="mf-refund-heading" class="group-heading" hidden></h3>
+        <div id="mf-refund-text" class="pre-text" hidden></div>
+      </div>
+      <div id="mf-terms-text" class="pre-text" hidden></div>
+    </div>
+  </div>
+
+  <div id="view-mf-copy" hidden>
+    <div class="card">
+      <div id="mf-copy-refund-text" class="pre-text"></div>
+      <div class="btn-row">
+        <button id="btn-mf-copy-open" type="button" class="btn btn-primary"></button>
+        <button id="btn-mf-copy-cancel" type="button" class="btn btn-secondary"></button>
+      </div>
+      <div id="mf-copy-error-box" class="status-box status-err" hidden></div>
+      <div id="mf-copy-fallback-box" hidden>
+        <a id="link-mf-copy-go" href="#" target="_blank" rel="noopener" class="btn btn-primary"></a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="portal-footer" class="portal-footer" hidden>
+    <a id="link-tokushoho" href="#" target="_blank" rel="noopener" class="footer-link" hidden></a>
+    <a id="link-privacy" href="#" target="_blank" rel="noopener" class="footer-link" hidden></a>
+    <a id="link-terms" href="#" target="_blank" rel="noopener" class="footer-link" hidden></a>
+  </footer>
+</div>
+<script>
+var UI_LABELS = {
+  home_copy: 'コピー用リンクを開く',
+  home_guide: '使い方',
+  home_faq: 'よくある質問',
+  home_help: '困ったとき',
+  home_mf: 'MF自動送信サポート',
+  mf_buy: '{name}を申し込む',
+  mf_copy_open: '送るシートのコピー用リンクを開く',
+  mf_refund_head: '返金の条件',
+  mf_none: 'いまは準備中です',
+  mf_fail: '読み込めませんでした。少し時間をおいて、もう一度開いてください',
+  hello: '{name} 様',
+  back: '戻る',
+  loading: '読み込んでいます',
+  preparing: '準備中です',
+  text_missing: '文面が見つかりません（{key}）',
+  copy_confirm_open: '開く',
+  copy_confirm_cancel: 'やめる',
+  copy_go: 'コピーの画面へ進む',
+  copy_fail: 'コピー用リンクを開けませんでした。少し時間をおいて、もう一度押してください',
+  login_email_ph: 'ご購入時のメールアドレス',
+  login_send: 'ボタン付きのメールを送る',
+  latest_ai: '最新の読み取りのAIの名前：{name}',
+  guide_checked: '最後に確かめた日：{date}',
+  related_head: '近い手順はこちらです',
+  faq_busy: 'いま混み合っています。少し待って、もう一度押してください',
+  guide_none: '使い方は準備中です',
+  faq_none: 'よくある質問は準備中です',
+  q_ph: '困っていることを書いてください',
+  q_send: '同意して質問する',
+  q_length: '質問は1文字以上{n}文字以内で書いてください',
+  q_busy: '答えを作っています（{n}秒ほど）',
+  q_ai_badge: 'AIによる自動回答です',
+  q_sources: '答えのもとになった使い方の文',
+  q_photo_guide: '画面の写真つきの手順はこちら',
+  q_resolved: '解決しましたか？',
+  q_yes: 'はい',
+  q_no: 'いいえ',
+  q_remaining: '今日はあと{n}回、質問できます',
+  op_note_ph: 'どの画面で・何を押して・どうなったかを書いてください（空でも送れます）',
+  op_sent: '送りました。返信までの目安は{n}営業日です',
+  op_sent_plain: '送りました',
+  op_too_long: '書ける文字数は{n}文字までです',
+  op_limit: '今日は送れる件数の上限です。明日またお送りください',
+  op_failed: '送れませんでした。少し時間をおいて、もう一度押してください',
+  resolved_thanks: 'ありがとうございました',
+  link_tokushoho: '特定商取引法に基づく表記',
+  link_privacy: 'プライバシーポリシー',
+  link_terms: '利用規約'
+};
+
+var PORTAL_KEY_STORAGE = 'nekonote_receipt_portal_key';
+var PORTAL_SEEN_STORAGE = 'portal_seen';
+
+var portalState = {
+  initK: '',
+  initS: '',
+  initV: '',
+  activeKey: '',
+  authenticated: false,
+  buyerName: '',
+  menu: [],
+  publicInfo: null,
+  faqs: [],
+  sections: [],
+  sectionsLoaded: false,
+  currentView: 'loading',
+  guideMode: 'list',
+  guideReturnView: '',
+  lastAnswerLoaded: false,
+  hasShownAnswerInHelp: false,
+  busyPollTimer: null,
+  busyPollCount: 0,
+  isAskingQuestion: false,
+  isAskingFaq: false,
+  isSendingLoginMail: false,
+  isOpeningCopy: false,
+  mfOption: false,
+  mfOffer: null,
+  mfOfferSeq: 0,
+  isOpeningMfCopy: false
+};
+
+var HTTPS_SCHEME = 'https:' + '/' + '/';
+
+// 画面の幅が600以下なら body に mobile を付ける（付け外しだけ。文字の大きさは変えない）
+function applyMobileScale() {
+  if (window.innerWidth > 0 && window.innerWidth <= 600) {
+    document.body.classList.add('mobile');
+  } else {
+    document.body.classList.remove('mobile');
+  }
+}
+
+// config.js の API_URL が使える形か
+function isPortalApiReady_() {
+  var cfg = window.PORTAL_CONFIG;
+  return !!(cfg && typeof cfg.API_URL === 'string' && cfg.API_URL.indexOf('https://script.google.com/macros/s/') === 0);
+}
+
+// 裏（GAS の入口）へ1回送る。成功は onOk(result)、それ以外は onFail({reason})。再試行はしない
+function portalRun(fn, args, onOk, onFail) {
+  if (!isPortalApiReady_()) {
+    setTimeout(function() {
+      onFail({ reason: 'not_ready' });
+    }, 0);
+    return;
+  }
+  var cfg = window.PORTAL_CONFIG;
+  var isAsk = (fn === 'askQuestion');
+  var rawMs = Number(isAsk ? cfg.TIMEOUT_MS_ASK : cfg.TIMEOUT_MS);
+  var timeoutMs = (isFinite(rawMs) && rawMs > 0) ? rawMs : (isAsk ? 150000 : 30000);
+  var controller = new AbortController();
+  var timedOut = false;
+  var timerId = setTimeout(function() {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  fetch(cfg.API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: fn, args: args }),
+    credentials: 'omit',
+    signal: controller.signal
+  }).then(function(res) {
+    return res.json();
+  }).then(function(body) {
+    clearTimeout(timerId);
+    if (body && body.ok === true) {
+      onOk(body.result);
+      return;
+    }
+    onFail({ reason: (body && typeof body.reason === 'string') ? body.reason : 'bad_response' });
+  }, function() {
+    clearTimeout(timerId);
+    onFail({ reason: timedOut ? 'timeout' : 'network' });
+  });
+}
+
+function formatPortalUiLabel(labelKey, vars) {
+  var base = Object.prototype.hasOwnProperty.call(UI_LABELS, labelKey) ? UI_LABELS[labelKey] : '';
+  if (!vars) return base;
+  return base.replace(/\{([^}]+)\}/g, function(match, token) {
+    if (Object.prototype.hasOwnProperty.call(vars, token) && vars[token] !== null && vars[token] !== undefined) {
+      return String(vars[token]);
+    }
+    return match;
+  });
+}
+
+function getPortalScreenText(textKey) {
+  var info = portalState.publicInfo;
+  if (info && info.texts && Object.prototype.hasOwnProperty.call(info.texts, textKey)) {
+    var val = String(info.texts[textKey] === null || info.texts[textKey] === undefined ? '' : info.texts[textKey]);
+    if (val.trim() !== '') {
+      return val;
+    }
+  }
+  return formatPortalUiLabel('text_missing', { key: textKey });
+}
+
+function clearPortalElement(el) {
+  if (!el) return;
+  while (el.firstChild) {
+    el.removeChild(el.firstChild);
+  }
+}
+
+function readPortalStorage(storageKey) {
+  try {
+    var val = window.localStorage.getItem(storageKey);
+    return val ? String(val) : '';
+  } catch (e) {
+    return '';
+  }
+}
+
+function writePortalStorage(storageKey, value) {
+  try {
+    window.localStorage.setItem(storageKey, String(value));
+  } catch (e) {
+    // 端末設定で保存できない場合はそのまま継続する
+  }
+}
+
+function removePortalStorage(storageKey) {
+  try {
+    window.localStorage.removeItem(storageKey);
+  } catch (e) {
+    // 端末設定で削除できない場合は無視する
+  }
+}
+
+function isPortalStandaloneDisplay() {
+  try {
+    if (window.navigator && window.navigator.standalone === true) return true;
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+  } catch (e) {
+    return false;
+  }
+  return false;
+}
+
+// アドレスの ?k=（合鍵・200文字まで）?s=（節ID）?v=（help だけ）を読む。外れた値は空
+function parsePortalInitialParams() {
+  try {
+    var params = new URLSearchParams(location.search);
+    var rawK = String(params.get('k') || '').trim();
+    var rawS = String(params.get('s') || '').trim();
+    var rawV = String(params.get('v') || '').trim();
+    var k = rawK.length <= 200 ? rawK : '';
+    var s = /^[A-Za-z0-9_\-]{1,64}$/.test(rawS) ? rawS : '';
+    var v = rawV === 'help' ? 'help' : '';
+    return { k: k, s: s, v: v };
+  } catch (e) {
+    return { k: '', s: '', v: '' };
+  }
+}
+
+function makePortalRequestId() {
+  try {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+  } catch (e) {
+    // 代替の生成へ進む
+  }
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+  var out = 'req_';
+  for (var i = 0; i < 24; i++) {
+    out += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return out;
+}
+
+function stopPortalBusyTimer() {
+  if (portalState.busyPollTimer !== null) {
+    clearTimeout(portalState.busyPollTimer);
+    portalState.busyPollTimer = null;
+  }
+}
+
+function switchPortalView(viewName) {
+  portalState.currentView = viewName;
+  var viewMap = {
+    loading: 'view-loading',
+    preparing: 'view-preparing',
+    login: 'view-login',
+    home: 'view-home',
+    copy: 'view-copy',
+    guide: 'view-guide',
+    faq: 'view-faq',
+    help: 'view-help',
+    mf: 'view-mf',
+    'mf-copy': 'view-mf-copy'
+  };
+  var keys = Object.keys(viewMap);
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var el = document.getElementById(viewMap[k]);
+    if (el) {
+      el.hidden = (k !== viewName);
+    }
+  }
+  window.scrollTo(0, 0);
+}
+
+function renderPortalFooter() {
+  var footerEl = document.getElementById('portal-footer');
+  var info = portalState.publicInfo;
+  var links = (info && info.links) ? info.links : {};
+  var defs = [
+    { id: 'link-tokushoho', url: links.tokushoho || '', labelKey: 'link_tokushoho' },
+    { id: 'link-privacy', url: links.privacy || '', labelKey: 'link_privacy' },
+    { id: 'link-terms', url: links.terms || '', labelKey: 'link_terms' }
+  ];
+  var shownCount = 0;
+  for (var i = 0; i < defs.length; i++) {
+    var d = defs[i];
+    var aEl = document.getElementById(d.id);
+    if (!aEl) continue;
+    var u = String(d.url || '').trim();
+    if (u.indexOf(HTTPS_SCHEME) === 0) {
+      aEl.href = u;
+      aEl.textContent = formatPortalUiLabel(d.labelKey);
+      aEl.hidden = false;
+      shownCount++;
+    } else {
+      aEl.removeAttribute('href');
+      aEl.textContent = '';
+      aEl.hidden = true;
+    }
+  }
+  if (footerEl) {
+    footerEl.hidden = (shownCount === 0 || portalState.currentView === 'preparing');
+  }
+}
+
+function applyPortalLatestAiBanner(elId) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  var aiName = (portalState.publicInfo && portalState.publicInfo.latestAiName)
+    ? String(portalState.publicInfo.latestAiName).trim()
+    : '';
+  if (aiName) {
+    el.textContent = formatPortalUiLabel('latest_ai', { name: aiName });
+    el.hidden = false;
+  } else {
+    el.textContent = '';
+    el.hidden = true;
+  }
+}
+
+function groupPortalFaqsByKind(faqs) {
+  var groups = [];
+  var groupMap = {};
+  var list = Array.isArray(faqs) ? faqs : [];
+  for (var i = 0; i < list.length; i++) {
+    var f = list[i];
+    if (!f || !f.id) continue;
+    var kindName = String(f.kind || '').trim();
+    if (!Object.prototype.hasOwnProperty.call(groupMap, kindName)) {
+      groupMap[kindName] = { kind: kindName, items: [] };
+      groups.push(groupMap[kindName]);
+    }
+    groupMap[kindName].items.push(f);
+  }
+  return groups;
+}
+
+function renderPortalFaqList(containerEl, withAuth, targetViewName) {
+  if (!containerEl) return;
+  clearPortalElement(containerEl);
+  var groups = groupPortalFaqsByKind(portalState.faqs);
+  if (groups.length === 0) {
+    var emptyDiv = document.createElement('div');
+    emptyDiv.className = 'meta-line';
+    emptyDiv.textContent = formatPortalUiLabel('faq_none');
+    containerEl.appendChild(emptyDiv);
+    return;
+  }
+
+  for (var g = 0; g < groups.length; g++) {
+    var grp = groups[g];
+    if (grp.kind) {
+      var hEl = document.createElement('div');
+      hEl.className = 'group-heading';
+      hEl.textContent = grp.kind;
+      containerEl.appendChild(hEl);
+    }
+    for (var j = 0; j < grp.items.length; j++) {
+      (function(faqItem) {
+        var wrap = document.createElement('div');
+        var qBtn = document.createElement('button');
+        qBtn.type = 'button';
+        qBtn.className = 'btn btn-outline btn-left';
+        qBtn.textContent = String(faqItem.question || '');
+        wrap.appendChild(qBtn);
+
+        if (!withAuth) {
+          var ansBox = document.createElement('div');
+          ansBox.className = 'faq-open-box';
+          ansBox.textContent = String(faqItem.answer || '');
+          ansBox.hidden = true;
+          qBtn.addEventListener('click', function() {
+            ansBox.hidden = !ansBox.hidden;
+          });
+          wrap.appendChild(ansBox);
+        } else {
+          qBtn.addEventListener('click', function() {
+            handleAuthenticatedFaqClick(faqItem, targetViewName);
+          });
+        }
+        containerEl.appendChild(wrap);
+      })(grp.items[j]);
+    }
+  }
+}
+
+function showPortalLoginView() {
+  stopPortalBusyTimer();
+  portalState.authenticated = false;
+  applyPortalLatestAiBanner('login-latest-ai');
+  var scrEl = document.getElementById('login-screen-text');
+  if (scrEl) scrEl.textContent = getPortalScreenText('login_screen');
+  var devEl = document.getElementById('login-device-note');
+  if (devEl) devEl.textContent = getPortalScreenText('device_note');
+  var faqHead = document.getElementById('login-faq-heading');
+  if (faqHead) faqHead.textContent = formatPortalUiLabel('home_faq');
+  renderPortalFaqList(document.getElementById('login-faq-container'), false, 'login');
+  switchPortalView('login');
+  renderPortalFooter();
+}
+
+function showPortalHomeView() {
+  stopPortalBusyTimer();
+  var helloEl = document.getElementById('home-hello');
+  if (helloEl) {
+    if (portalState.buyerName) {
+      helloEl.textContent = formatPortalUiLabel('hello', { name: portalState.buyerName });
+      helloEl.hidden = false;
+    } else {
+      helloEl.textContent = '';
+      helloEl.hidden = true;
+    }
+  }
+
+  var firstBox = document.getElementById('home-first-box');
+  var a2hsEl = document.getElementById('home-a2hs-text');
+  var devEl = document.getElementById('home-device-text');
+  var alreadySeen = readPortalStorage(PORTAL_SEEN_STORAGE);
+
+  if (!alreadySeen) {
+    if (a2hsEl) {
+      if (!isPortalStandaloneDisplay()) {
+        a2hsEl.textContent = getPortalScreenText('a2hs_guide');
+        a2hsEl.hidden = false;
+      } else {
+        a2hsEl.textContent = '';
+        a2hsEl.hidden = true;
+      }
+    }
+    if (devEl) {
+      devEl.textContent = getPortalScreenText('device_note');
+    }
+    if (firstBox) {
+      firstBox.hidden = false;
+    }
+    writePortalStorage(PORTAL_SEEN_STORAGE, '1');
+  } else if (firstBox) {
+    firstBox.hidden = true;
+  }
+
+  var menuArr = Array.isArray(portalState.menu) ? portalState.menu : [];
+  var menuBtns = [
+    { key: 'copy', id: 'btn-menu-copy', labelKey: 'home_copy' },
+    { key: 'guide', id: 'btn-menu-guide', labelKey: 'home_guide' },
+    { key: 'faq', id: 'btn-menu-faq', labelKey: 'home_faq' },
+    { key: 'help', id: 'btn-menu-help', labelKey: 'home_help' },
+    { key: 'mf', id: 'btn-menu-mf', labelKey: 'home_mf' }
+  ];
+  for (var i = 0; i < menuBtns.length; i++) {
+    var mb = menuBtns[i];
+    var btnEl = document.getElementById(mb.id);
+    if (!btnEl) continue;
+    btnEl.textContent = formatPortalUiLabel(mb.labelKey);
+    btnEl.hidden = (menuArr.indexOf(mb.key) === -1);
+  }
+
+  switchPortalView('home');
+  renderPortalFooter();
+}
+
+function renderPortalGuideList() {
+  var listWrap = document.getElementById('guide-list-wrap');
+  var detailWrap = document.getElementById('guide-detail-wrap');
+  var headEl = document.getElementById('guide-list-heading');
+  var contEl = document.getElementById('guide-list-container');
+
+  portalState.guideMode = 'list';
+  if (listWrap) listWrap.hidden = false;
+  if (detailWrap) detailWrap.hidden = true;
+  if (headEl) headEl.textContent = formatPortalUiLabel('home_guide');
+  if (!contEl) return;
+
+  clearPortalElement(contEl);
+  var secs = Array.isArray(portalState.sections) ? portalState.sections : [];
+  if (secs.length === 0) {
+    var noneEl = document.createElement('div');
+    noneEl.className = 'meta-line';
+    noneEl.textContent = formatPortalUiLabel('guide_none');
+    contEl.appendChild(noneEl);
+    return;
+  }
+
+  for (var i = 0; i < secs.length; i++) {
+    (function(secItem) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-outline btn-left';
+      b.textContent = String(secItem.heading || '');
+      b.addEventListener('click', function() {
+        portalState.guideReturnView = '';
+        showSection(secItem.id);
+      });
+      contEl.appendChild(b);
+    })(secs[i]);
+  }
+}
+
+function ensurePortalSectionsLoaded(callback) {
+  if (portalState.sectionsLoaded) {
+    callback(true);
+    return;
+  }
+  portalRun('getSections', [portalState.activeKey], function(res) {
+    if (res && res.ok && Array.isArray(res.sections)) {
+      portalState.sections = res.sections;
+      portalState.sectionsLoaded = true;
+      callback(true);
+      return;
+    }
+    if (res && res.reasonKey === 'denied') {
+      removePortalStorage(PORTAL_KEY_STORAGE);
+      showPortalLoginView();
+      callback(false);
+      return;
+    }
+    portalState.sections = [];
+    portalState.sectionsLoaded = true;
+    callback(true);
+  }, function() {
+    portalState.sections = [];
+    callback(true);
+  });
+}
+
+function openPortalGuideListView() {
+  stopPortalBusyTimer();
+  portalState.guideReturnView = '';
+  ensurePortalSectionsLoaded(function(canProceed) {
+    if (!canProceed) return;
+    renderPortalGuideList();
+    switchPortalView('guide');
+    renderPortalFooter();
+  });
+}
+
+function showSection(sectionId) {
+  var targetId = String(sectionId === null || sectionId === undefined ? '' : sectionId).trim();
+  ensurePortalSectionsLoaded(function(canProceed) {
+    if (!canProceed) return;
+
+    var found = null;
+    var secs = Array.isArray(portalState.sections) ? portalState.sections : [];
+    if (targetId) {
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i] && secs[i].id === targetId) {
+          found = secs[i];
+          break;
+        }
+      }
+    }
+
+    if (!found) {
+      renderPortalGuideList();
+      switchPortalView('guide');
+      renderPortalFooter();
+      return;
+    }
+
+    portalState.guideMode = 'detail';
+    var listWrap = document.getElementById('guide-list-wrap');
+    var detailWrap = document.getElementById('guide-detail-wrap');
+    var headEl = document.getElementById('guide-detail-heading');
+    var chkEl = document.getElementById('guide-detail-checked');
+    var bodyEl = document.getElementById('guide-detail-body');
+    var imgsEl = document.getElementById('guide-detail-images');
+    var extEl = document.getElementById('link-guide-external');
+
+    if (listWrap) listWrap.hidden = true;
+    if (detailWrap) detailWrap.hidden = false;
+    if (headEl) headEl.textContent = String(found.heading || '');
+
+    if (chkEl) {
+      var chkStr = String(found.checkedAt || '').trim();
+      if (chkStr) {
+        chkEl.textContent = formatPortalUiLabel('guide_checked', { date: chkStr });
+        chkEl.hidden = false;
+      } else {
+        chkEl.textContent = '';
+        chkEl.hidden = true;
+      }
+    }
+
+    if (bodyEl) bodyEl.textContent = String(found.body || '');
+
+    if (imgsEl) {
+      clearPortalElement(imgsEl);
+      var imgs = Array.isArray(found.images) ? found.images : [];
+      for (var m = 0; m < imgs.length; m++) {
+        var imgUrl = String(imgs[m] || '').trim();
+        if (imgUrl.indexOf(HTTPS_SCHEME) !== 0) continue;
+        var imgNode = document.createElement('img');
+        imgNode.className = 'guide-img';
+        imgNode.src = imgUrl;
+        imgNode.alt = String(found.heading || '');
+        imgsEl.appendChild(imgNode);
+      }
+    }
+
+    if (extEl) {
+      var extUrl = String(found.externalLink || '').trim();
+      if (extUrl.indexOf(HTTPS_SCHEME) === 0) {
+        extEl.href = extUrl;
+        extEl.textContent = formatPortalUiLabel('q_photo_guide');
+        extEl.hidden = false;
+      } else {
+        extEl.removeAttribute('href');
+        extEl.textContent = '';
+        extEl.hidden = true;
+      }
+    }
+
+    switchPortalView('guide');
+    renderPortalFooter();
+  });
+}
+
+function openPortalCopyConfirmView() {
+  stopPortalBusyTimer();
+  var refundEl = document.getElementById('copy-refund-text');
+  var errBox = document.getElementById('copy-error-box');
+  var fbBox = document.getElementById('copy-fallback-box');
+  var goLink = document.getElementById('link-copy-go');
+  var btnOpen = document.getElementById('btn-copy-open');
+
+  if (refundEl) refundEl.textContent = getPortalScreenText('refund_text');
+  if (errBox) {
+    errBox.textContent = '';
+    errBox.hidden = true;
+  }
+  if (goLink) {
+    goLink.removeAttribute('href');
+    goLink.textContent = '';
+  }
+  if (fbBox) fbBox.hidden = true;
+  if (btnOpen) btnOpen.disabled = false;
+  portalState.isOpeningCopy = false;
+
+  switchPortalView('copy');
+  renderPortalFooter();
+}
+
+function handlePortalCopyOpenClick() {
+  if (portalState.isOpeningCopy) return;
+  portalState.isOpeningCopy = true;
+
+  var btnOpen = document.getElementById('btn-copy-open');
+  var errBox = document.getElementById('copy-error-box');
+  var fbBox = document.getElementById('copy-fallback-box');
+  var goLink = document.getElementById('link-copy-go');
+
+  if (btnOpen) btnOpen.disabled = true;
+  if (errBox) {
+    errBox.textContent = '';
+    errBox.hidden = true;
+  }
+  if (fbBox) fbBox.hidden = true;
+
+  var popupWin = null;
+  try {
+    popupWin = window.open('', '_blank');
+    if (popupWin) {
+      popupWin.opener = null;
+    }
+  } catch (openErr) {
+    popupWin = null;
+  }
+
+  portalRun('getCopyUrl', [portalState.activeKey], function(res) {
+    portalState.isOpeningCopy = false;
+    if (btnOpen) btnOpen.disabled = false;
+
+    if (res && res.ok && res.url && String(res.url).indexOf(HTTPS_SCHEME) === 0) {
+      // 空のタブを移せたかに関係なく、必ずリンクを出す
+      if (popupWin && !popupWin.closed) {
+        try {
+          popupWin.location.href = res.url;
+        } catch (navErr) {
+          // 移せなくてもリンクを出すので無視する
+        }
+      }
+      if (goLink) {
+        goLink.href = res.url;
+        goLink.textContent = formatPortalUiLabel('copy_go');
+      }
+      if (fbBox) fbBox.hidden = false;
+      return;
+    }
+
+    try {
+      if (popupWin && !popupWin.closed) {
+        popupWin.close();
+      }
+    } catch (closeErr) {
+      // 閉じられない場合は無視する
+    }
+
+    if (res && res.reasonKey === 'denied') {
+      removePortalStorage(PORTAL_KEY_STORAGE);
+      showPortalLoginView();
+      return;
+    }
+
+    if (errBox) {
+      errBox.textContent = formatPortalUiLabel('copy_fail');
+      errBox.hidden = false;
+    }
+  }, function() {
+    portalState.isOpeningCopy = false;
+    if (btnOpen) btnOpen.disabled = false;
+    try {
+      if (popupWin && !popupWin.closed) {
+        popupWin.close();
+      }
+    } catch (closeErr) {
+      // 閉じられない場合は無視する
+    }
+    if (errBox) {
+      errBox.textContent = formatPortalUiLabel('copy_fail');
+      errBox.hidden = false;
+    }
+  });
+}
+
+function renderPortalMfOffer(res) {
+  var statusBox = document.getElementById('mf-status-box');
+  var afterWrap = document.getElementById('mf-after-wrap');
+  var afterTextEl = document.getElementById('mf-after-text');
+  var beforeWrap = document.getElementById('mf-before-wrap');
+  var offerTextEl = document.getElementById('mf-offer-text');
+  var buy3Link = document.getElementById('link-mf-buy3');
+  var setTextEl = document.getElementById('mf-set-text');
+  var buy4Link = document.getElementById('link-mf-buy4');
+  var refundHeadEl = document.getElementById('mf-refund-heading');
+  var refundTextEl = document.getElementById('mf-refund-text');
+  var termsEl = document.getElementById('mf-terms-text');
+
+  if (statusBox) {
+    statusBox.textContent = '';
+    statusBox.hidden = true;
+  }
+  if (afterWrap) afterWrap.hidden = true;
+  if (beforeWrap) beforeWrap.hidden = true;
+  if (termsEl) {
+    termsEl.textContent = '';
+    termsEl.hidden = true;
+  }
+
+  var afterStr = String(res.afterText || '').trim();
+  if (afterStr !== '') {
+    portalState.mfOption = true;
+  }
+  var isPurchased = Boolean(portalState.mfOption || afterStr !== '');
+
+  if (isPurchased) {
+    if (afterTextEl) {
+      if (afterStr !== '') {
+        afterTextEl.textContent = String(res.afterText);
+        afterTextEl.hidden = false;
+      } else {
+        afterTextEl.textContent = '';
+        afterTextEl.hidden = true;
+      }
+    }
+    if (afterWrap) afterWrap.hidden = false;
+    if (termsEl) {
+      termsEl.textContent = getPortalScreenText('terms_mf');
+      termsEl.hidden = false;
+    }
+    return;
+  }
+
+  var offerStr = String(res.offerText || '').trim();
+  var url3Str = String(res.url3 || '').trim();
+  var canShow3 = Boolean(res.show3 && url3Str.indexOf(HTTPS_SCHEME) === 0);
+
+  if (!offerStr && !canShow3) {
+    if (statusBox) {
+      statusBox.className = 'status-box status-info';
+      statusBox.textContent = formatPortalUiLabel('mf_none');
+      statusBox.hidden = false;
+    }
+    return;
+  }
+
+  if (offerTextEl) {
+    if (offerStr !== '') {
+      offerTextEl.textContent = String(res.offerText);
+      offerTextEl.hidden = false;
+    } else {
+      offerTextEl.textContent = '';
+      offerTextEl.hidden = true;
+    }
+  }
+
+  if (buy3Link) {
+    if (canShow3) {
+      var labelName3 = String(res.name3 || '').trim() || formatPortalUiLabel('home_mf');
+      buy3Link.href = url3Str;
+      buy3Link.textContent = formatPortalUiLabel('mf_buy', { name: labelName3 });
+      buy3Link.hidden = false;
+    } else {
+      buy3Link.removeAttribute('href');
+      buy3Link.textContent = '';
+      buy3Link.hidden = true;
+    }
+  }
+
+  var setStr = String(res.setText || '').trim();
+  var url4Str = String(res.url4 || '').trim();
+  var canShow4 = Boolean(res.show4 && setStr !== '' && url4Str.indexOf(HTTPS_SCHEME) === 0);
+
+  if (setTextEl) {
+    if (canShow4) {
+      setTextEl.textContent = String(res.setText);
+      setTextEl.hidden = false;
+    } else {
+      setTextEl.textContent = '';
+      setTextEl.hidden = true;
+    }
+  }
+
+  if (buy4Link) {
+    if (canShow4) {
+      var labelName4 = String(res.name4 || '').trim() || formatPortalUiLabel('home_mf');
+      buy4Link.href = url4Str;
+      buy4Link.textContent = formatPortalUiLabel('mf_buy', { name: labelName4 });
+      buy4Link.hidden = false;
+    } else {
+      buy4Link.removeAttribute('href');
+      buy4Link.textContent = '';
+      buy4Link.hidden = true;
+    }
+  }
+
+  var refundStr = String(res.refundText || '').trim();
+  if (refundHeadEl && refundTextEl) {
+    if (refundStr !== '') {
+      refundHeadEl.textContent = formatPortalUiLabel('mf_refund_head');
+      refundHeadEl.hidden = false;
+      refundTextEl.textContent = String(res.refundText);
+      refundTextEl.hidden = false;
+    } else {
+      refundHeadEl.textContent = '';
+      refundHeadEl.hidden = true;
+      refundTextEl.textContent = '';
+      refundTextEl.hidden = true;
+    }
+  }
+
+  if (beforeWrap) beforeWrap.hidden = false;
+  if (termsEl) {
+    termsEl.textContent = getPortalScreenText('terms_mf');
+    termsEl.hidden = false;
+  }
+}
+
+function openPortalMfView() {
+  stopPortalBusyTimer();
+  portalState.mfOfferSeq += 1;
+  var reqSeq = portalState.mfOfferSeq;
+
+  var headEl = document.getElementById('mf-view-heading');
+  var loadingEl = document.getElementById('mf-loading-box');
+  var statusBox = document.getElementById('mf-status-box');
+  var afterWrap = document.getElementById('mf-after-wrap');
+  var beforeWrap = document.getElementById('mf-before-wrap');
+  var termsEl = document.getElementById('mf-terms-text');
+
+  if (headEl) headEl.textContent = formatPortalUiLabel('home_mf');
+  if (loadingEl) {
+    loadingEl.textContent = formatPortalUiLabel('loading');
+    loadingEl.hidden = false;
+  }
+  if (statusBox) {
+    statusBox.textContent = '';
+    statusBox.hidden = true;
+  }
+  if (afterWrap) afterWrap.hidden = true;
+  if (beforeWrap) beforeWrap.hidden = true;
+  if (termsEl) {
+    termsEl.textContent = '';
+    termsEl.hidden = true;
+  }
+
+  switchPortalView('mf');
+  renderPortalFooter();
+  window.scrollTo(0, 0);
+
+  portalRun('getMfOffer', [portalState.activeKey], function(res) {
+    if (reqSeq !== portalState.mfOfferSeq) return;
+    if (loadingEl) loadingEl.hidden = true;
+
+    if (res && res.reasonKey === 'denied') {
+      removePortalStorage(PORTAL_KEY_STORAGE);
+      showPortalLoginView();
+      return;
+    }
+
+    if (!res || !res.ok) {
+      if (statusBox) {
+        statusBox.className = 'status-box status-err';
+        statusBox.textContent = formatPortalUiLabel('mf_fail');
+        statusBox.hidden = false;
+      }
+      return;
+    }
+
+    portalState.mfOffer = res;
+    renderPortalMfOffer(res);
+  }, function() {
+    if (reqSeq !== portalState.mfOfferSeq) return;
+    if (loadingEl) loadingEl.hidden = true;
+    if (statusBox) {
+      statusBox.className = 'status-box status-err';
+      statusBox.textContent = formatPortalUiLabel('mf_fail');
+      statusBox.hidden = false;
+    }
+  });
+}
+
+function openPortalMfCopyConfirmView() {
+  stopPortalBusyTimer();
+  var refundEl = document.getElementById('mf-copy-refund-text');
+  var errBox = document.getElementById('mf-copy-error-box');
+  var fbBox = document.getElementById('mf-copy-fallback-box');
+  var goLink = document.getElementById('link-mf-copy-go');
+  var btnOpen = document.getElementById('btn-mf-copy-open');
+
+  var refundStr = (portalState.mfOffer && portalState.mfOffer.refundText)
+    ? String(portalState.mfOffer.refundText)
+    : '';
+  if (refundEl) {
+    refundEl.textContent = refundStr;
+    refundEl.hidden = (refundStr.trim() === '');
+  }
+  if (errBox) {
+    errBox.textContent = '';
+    errBox.hidden = true;
+  }
+  if (goLink) {
+    goLink.removeAttribute('href');
+    goLink.textContent = '';
+  }
+  if (fbBox) fbBox.hidden = true;
+  if (btnOpen) btnOpen.disabled = false;
+  portalState.isOpeningMfCopy = false;
+
+  switchPortalView('mf-copy');
+  renderPortalFooter();
+}
+
+function backToPortalMfView() {
+  stopPortalBusyTimer();
+  switchPortalView('mf');
+  renderPortalFooter();
+}
+
+function handlePortalMfCopyOpenClick() {
+  if (portalState.isOpeningMfCopy) return;
+  portalState.isOpeningMfCopy = true;
+
+  var btnOpen = document.getElementById('btn-mf-copy-open');
+  var errBox = document.getElementById('mf-copy-error-box');
+  var fbBox = document.getElementById('mf-copy-fallback-box');
+  var goLink = document.getElementById('link-mf-copy-go');
+
+  if (btnOpen) btnOpen.disabled = true;
+  if (errBox) {
+    errBox.textContent = '';
+    errBox.hidden = true;
+  }
+  if (fbBox) fbBox.hidden = true;
+
+  var popupWin = null;
+  try {
+    popupWin = window.open('', '_blank');
+    if (popupWin) {
+      popupWin.opener = null;
+    }
+  } catch (openErr) {
+    popupWin = null;
+  }
+
+  portalRun('getMfCopyUrl', [portalState.activeKey], function(res) {
+    portalState.isOpeningMfCopy = false;
+    if (btnOpen) btnOpen.disabled = false;
+
+    if (res && res.ok && res.url && String(res.url).indexOf(HTTPS_SCHEME) === 0) {
+      // 空のタブを移せたかに関係なく、必ずリンクを出す
+      if (popupWin && !popupWin.closed) {
+        try {
+          popupWin.location.href = res.url;
+        } catch (navErr) {
+          // 移せなくてもリンクを出すので無視する
+        }
+      }
+      if (goLink) {
+        goLink.href = res.url;
+        goLink.textContent = formatPortalUiLabel('copy_go');
+      }
+      if (fbBox) fbBox.hidden = false;
+      return;
+    }
+
+    try {
+      if (popupWin && !popupWin.closed) {
+        popupWin.close();
+      }
+    } catch (closeErr) {
+      // 閉じられない場合は無視する
+    }
+
+    if (res && res.reasonKey === 'denied') {
+      removePortalStorage(PORTAL_KEY_STORAGE);
+      showPortalLoginView();
+      return;
+    }
+
+    if (errBox) {
+      errBox.textContent = formatPortalUiLabel('copy_fail');
+      errBox.hidden = false;
+    }
+  }, function() {
+    portalState.isOpeningMfCopy = false;
+    if (btnOpen) btnOpen.disabled = false;
+    try {
+      if (popupWin && !popupWin.closed) {
+        popupWin.close();
+      }
+    } catch (closeErr) {
+      // 閉じられない場合は無視する
+    }
+    if (errBox) {
+      errBox.textContent = formatPortalUiLabel('copy_fail');
+      errBox.hidden = false;
+    }
+  });
+}
+
+function handlePortalLoginSendClick() {
+  if (portalState.isSendingLoginMail) return;
+  var inp = document.getElementById('inp-login-email');
+  var btn = document.getElementById('btn-login-send');
+  var replyBox = document.getElementById('login-reply-box');
+  var emailVal = inp ? String(inp.value || '').trim() : '';
+
+  portalState.isSendingLoginMail = true;
+  if (btn) btn.disabled = true;
+  if (replyBox) {
+    replyBox.textContent = '';
+    replyBox.hidden = true;
+  }
+
+  portalRun('requestLoginMail', [emailVal], function(msg) {
+    portalState.isSendingLoginMail = false;
+    if (btn) btn.disabled = false;
+    if (replyBox) {
+      replyBox.className = 'status-box status-ok';
+      replyBox.textContent = String(msg || getPortalScreenText('login_mail_sent'));
+      replyBox.hidden = false;
+    }
+  }, function() {
+    portalState.isSendingLoginMail = false;
+    if (btn) btn.disabled = false;
+    if (replyBox) {
+      replyBox.className = 'status-box status-err';
+      replyBox.textContent = formatPortalUiLabel('op_failed');
+      replyBox.hidden = false;
+    }
+  });
+}
+
+function getOperatorSentMessageText() {
+  var replyDays = (portalState.publicInfo && portalState.publicInfo.replyDays)
+    ? String(portalState.publicInfo.replyDays).trim()
+    : '';
+  if (replyDays) {
+    return formatPortalUiLabel('op_sent', { n: replyDays });
+  }
+  return formatPortalUiLabel('op_sent_plain');
+}
+
+function buildPortalOperatorSendBlock(recordId, alreadySent) {
+  var box = document.createElement('div');
+  box.style.marginTop = '12px';
+
+  if (alreadySent) {
+    var doneEl = document.createElement('div');
+    doneEl.className = 'status-box status-ok';
+    doneEl.textContent = getOperatorSentMessageText();
+    box.appendChild(doneEl);
+    return box;
+  }
+
+  var notifyReady = Boolean(portalState.publicInfo && portalState.publicInfo.notifyReady);
+  if (!notifyReady) {
+    var prepEl = document.createElement('div');
+    prepEl.className = 'status-box';
+    prepEl.textContent = formatPortalUiLabel('preparing');
+    box.appendChild(prepEl);
+    return box;
+  }
+
+  if (!recordId) {
+    return box;
+  }
+
+  var formWrap = document.createElement('div');
+  var noteArea = document.createElement('textarea');
+  noteArea.className = 'textarea-input';
+  noteArea.rows = 3;
+  noteArea.placeholder = formatPortalUiLabel('op_note_ph');
+
+  var opBtnLabel = (portalState.publicInfo && portalState.publicInfo.callNames && portalState.publicInfo.callNames['問い合わせボタン名'])
+    ? String(portalState.publicInfo.callNames['問い合わせボタン名'])
+    : '';
+  var sendBtn = document.createElement('button');
+  sendBtn.type = 'button';
+  sendBtn.className = 'btn btn-primary';
+  sendBtn.textContent = opBtnLabel;
+
+  var msgEl = document.createElement('div');
+  msgEl.className = 'status-box';
+  msgEl.hidden = true;
+
+  var isSendingOp = false;
+  sendBtn.addEventListener('click', function() {
+    if (isSendingOp) return;
+    var noteVal = String(noteArea.value || '').trim();
+    var noteMax = (portalState.publicInfo && Number(portalState.publicInfo.noteMax) > 0)
+      ? Math.floor(Number(portalState.publicInfo.noteMax))
+      : 500;
+
+    if (noteVal.length > noteMax) {
+      msgEl.className = 'status-box status-warn';
+      msgEl.textContent = formatPortalUiLabel('op_too_long', { n: noteMax });
+      msgEl.hidden = false;
+      return;
+    }
+
+    isSendingOp = true;
+    sendBtn.disabled = true;
+    msgEl.hidden = true;
+
+    portalRun('sendToOperator', [portalState.activeKey, String(recordId === null || recordId === undefined ? '' : recordId), noteVal], function(res) {
+      if (res && res.ok) {
+        formWrap.hidden = true;
+        msgEl.className = 'status-box status-ok';
+        msgEl.textContent = getOperatorSentMessageText();
+        msgEl.hidden = false;
+        return;
+      }
+      isSendingOp = false;
+      sendBtn.disabled = false;
+
+      if (res && res.reasonKey === 'denied') {
+        removePortalStorage(PORTAL_KEY_STORAGE);
+        showPortalLoginView();
+        return;
+      }
+      if (res && res.reasonKey === 'not_ready') {
+        formWrap.hidden = true;
+        msgEl.className = 'status-box';
+        msgEl.textContent = formatPortalUiLabel('preparing');
+        msgEl.hidden = false;
+        return;
+      }
+      if (res && res.reasonKey === 'note_too_long') {
+        msgEl.className = 'status-box status-warn';
+        msgEl.textContent = formatPortalUiLabel('op_too_long', { n: noteMax });
+        msgEl.hidden = false;
+        return;
+      }
+      if (res && res.reasonKey === 'limit') {
+        msgEl.className = 'status-box status-warn';
+        msgEl.textContent = formatPortalUiLabel('op_limit');
+        msgEl.hidden = false;
+        return;
+      }
+      msgEl.className = 'status-box status-err';
+      msgEl.textContent = formatPortalUiLabel('op_failed');
+      msgEl.hidden = false;
+    }, function() {
+      isSendingOp = false;
+      sendBtn.disabled = false;
+      msgEl.className = 'status-box status-err';
+      msgEl.textContent = formatPortalUiLabel('op_failed');
+      msgEl.hidden = false;
+    });
+  });
+
+  formWrap.appendChild(noteArea);
+  formWrap.appendChild(sendBtn);
+  box.appendChild(formWrap);
+  box.appendChild(msgEl);
+  return box;
+}
+
+function buildPortalSourceCardsBlock(sources, headLabelKey, returnViewName) {
+  var list = Array.isArray(sources) ? sources : [];
+  if (list.length === 0) return null;
+
+  var wrap = document.createElement('div');
+  wrap.style.marginTop = '14px';
+
+  var headEl = document.createElement('div');
+  headEl.className = 'group-heading';
+  headEl.textContent = formatPortalUiLabel(headLabelKey);
+  wrap.appendChild(headEl);
+
+  for (var i = 0; i < list.length; i++) {
+    (function(src) {
+      var card = document.createElement('div');
+      card.className = 'source-card';
+
+      var titleEl = document.createElement('div');
+      titleEl.style.fontWeight = 'bold';
+      titleEl.textContent = String(src.heading || '');
+      card.appendChild(titleEl);
+
+      var quotes = Array.isArray(src.quotes) ? src.quotes : [];
+      if (quotes.length > 0) {
+        for (var q = 0; q < quotes.length; q++) {
+          var qStr = String(quotes[q] || '').trim();
+          if (!qStr) continue;
+          var qBox = document.createElement('div');
+          qBox.className = 'quote-block';
+          qBox.textContent = qStr;
+          card.appendChild(qBox);
+        }
+      } else if (src.body && String(src.body).trim() !== '') {
+        var bBox = document.createElement('div');
+        bBox.className = 'quote-block';
+        bBox.textContent = String(src.body);
+        card.appendChild(bBox);
+      }
+
+      var extLink = String(src.externalLink || '').trim();
+      if (extLink.indexOf(HTTPS_SCHEME) === 0) {
+        var aBtn = document.createElement('a');
+        aBtn.href = extLink;
+        aBtn.target = '_blank';
+        aBtn.rel = 'noopener';
+        aBtn.className = 'btn btn-secondary';
+        aBtn.textContent = formatPortalUiLabel('q_photo_guide');
+        card.appendChild(aBtn);
+      } else if (src.sectionId) {
+        var sBtn = document.createElement('button');
+        sBtn.type = 'button';
+        sBtn.className = 'btn btn-secondary';
+        sBtn.textContent = formatPortalUiLabel('q_photo_guide');
+        sBtn.addEventListener('click', function() {
+          portalState.guideReturnView = returnViewName;
+          showSection(src.sectionId);
+        });
+        card.appendChild(sBtn);
+      }
+
+      wrap.appendChild(card);
+    })(list[i]);
+  }
+
+  return wrap;
+}
+
+function renderPortalAnswerCard(hostEl, ansData, returnViewName) {
+  if (!hostEl) return;
+  clearPortalElement(hostEl);
+  if (!ansData) return;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'source-card';
+  wrap.style.marginTop = '14px';
+
+  if (ansData.question && String(ansData.question).trim() !== '') {
+    var qLine = document.createElement('div');
+    qLine.className = 'meta-line';
+    qLine.style.fontWeight = 'bold';
+    qLine.textContent = String(ansData.question);
+    wrap.appendChild(qLine);
+  }
+
+  if (ansData.kind === 'ai') {
+    var badge = document.createElement('div');
+    badge.className = 'ai-badge';
+    badge.textContent = formatPortalUiLabel('q_ai_badge');
+    wrap.appendChild(badge);
+  }
+
+  var bodyEl = document.createElement('div');
+  bodyEl.className = 'pre-text';
+  var ansText = String(ansData.text === null || ansData.text === undefined ? '' : ansData.text);
+  bodyEl.textContent = ansText.trim() !== '' ? ansText : getPortalScreenText('answer_error');
+  wrap.appendChild(bodyEl);
+
+  if (ansData.kind === 'ai' || ansData.kind === 'faq') {
+    var srcBlock = buildPortalSourceCardsBlock(ansData.sources, 'q_sources', returnViewName);
+    if (srcBlock) {
+      wrap.appendChild(srcBlock);
+    }
+
+    var recordId = String(ansData.recordId || '');
+    if (ansData.sentToOperator === true) {
+      wrap.appendChild(buildPortalOperatorSendBlock(recordId, true));
+    } else if (ansData.resolved === 'はい') {
+      var thkEl = document.createElement('div');
+      thkEl.className = 'status-box status-ok';
+      thkEl.textContent = formatPortalUiLabel('resolved_thanks');
+      wrap.appendChild(thkEl);
+    } else if (ansData.resolved === 'いいえ') {
+      wrap.appendChild(buildPortalOperatorSendBlock(recordId, false));
+    } else if (recordId) {
+      var resWrap = document.createElement('div');
+      resWrap.style.marginTop = '14px';
+
+      var resTitle = document.createElement('div');
+      resTitle.className = 'meta-line';
+      resTitle.style.fontWeight = 'bold';
+      resTitle.textContent = formatPortalUiLabel('q_resolved');
+      resWrap.appendChild(resTitle);
+
+      var btnRow = document.createElement('div');
+      btnRow.className = 'btn-row';
+
+      var yesBtn = document.createElement('button');
+      yesBtn.type = 'button';
+      yesBtn.className = 'btn btn-secondary';
+      yesBtn.textContent = formatPortalUiLabel('q_yes');
+
+      var noBtn = document.createElement('button');
+      noBtn.type = 'button';
+      noBtn.className = 'btn btn-secondary';
+      noBtn.textContent = formatPortalUiLabel('q_no');
+
+      var resErrBox = document.createElement('div');
+      resErrBox.className = 'status-box status-err';
+      resErrBox.hidden = true;
+
+      var afterSlot = document.createElement('div');
+      var isMarking = false;
+
+      function sendResolvedChoice(isYes) {
+        if (isMarking) return;
+        isMarking = true;
+        yesBtn.disabled = true;
+        noBtn.disabled = true;
+        resErrBox.hidden = true;
+
+        portalRun('markResolved', [portalState.activeKey, String(recordId === null || recordId === undefined ? '' : recordId), isYes === true], function(mRes) {
+          if (mRes && mRes.ok) {
+            resTitle.hidden = true;
+            btnRow.hidden = true;
+            clearPortalElement(afterSlot);
+            if (isYes) {
+              var okBox = document.createElement('div');
+              okBox.className = 'status-box status-ok';
+              okBox.textContent = formatPortalUiLabel('resolved_thanks');
+              afterSlot.appendChild(okBox);
+            } else {
+              afterSlot.appendChild(buildPortalOperatorSendBlock(recordId, false));
+            }
+            return;
+          }
+          if (mRes && mRes.reasonKey === 'denied') {
+            removePortalStorage(PORTAL_KEY_STORAGE);
+            showPortalLoginView();
+            return;
+          }
+          isMarking = false;
+          yesBtn.disabled = false;
+          noBtn.disabled = false;
+          resErrBox.textContent = formatPortalUiLabel('op_failed');
+          resErrBox.hidden = false;
+        }, function() {
+          isMarking = false;
+          yesBtn.disabled = false;
+          noBtn.disabled = false;
+          resErrBox.textContent = formatPortalUiLabel('op_failed');
+          resErrBox.hidden = false;
+        });
+      }
+
+      yesBtn.addEventListener('click', function() { sendResolvedChoice(true); });
+      noBtn.addEventListener('click', function() { sendResolvedChoice(false); });
+
+      btnRow.appendChild(yesBtn);
+      btnRow.appendChild(noBtn);
+      resWrap.appendChild(btnRow);
+      resWrap.appendChild(resErrBox);
+      resWrap.appendChild(afterSlot);
+      wrap.appendChild(resWrap);
+    }
+  } else if (ansData.kind === 'related') {
+    var relBlock = buildPortalSourceCardsBlock(ansData.sources, 'related_head', returnViewName);
+    if (relBlock) {
+      wrap.appendChild(relBlock);
+    }
+    wrap.appendChild(buildPortalOperatorSendBlock(String(ansData.recordId || ''), Boolean(ansData.sentToOperator)));
+  } else if (ansData.kind === 'tax' || ansData.kind === 'error' || ansData.kind === 'limit') {
+    wrap.appendChild(buildPortalOperatorSendBlock(String(ansData.recordId || ''), Boolean(ansData.sentToOperator)));
+  }
+
+  hostEl.appendChild(wrap);
+}
+
+function updatePortalRemainingBox(remainingVal) {
+  var remEl = document.getElementById('help-remaining-box');
+  if (!remEl) return;
+  if (remainingVal !== null && remainingVal !== undefined && Number.isFinite(Number(remainingVal))) {
+    remEl.textContent = formatPortalUiLabel('q_remaining', { n: Math.max(0, Math.floor(Number(remainingVal))) });
+    remEl.hidden = false;
+  } else {
+    remEl.textContent = '';
+    remEl.hidden = true;
+  }
+}
+
+function handleAuthenticatedFaqClick(faqItem, targetViewName) {
+  if (portalState.isAskingFaq || portalState.isAskingQuestion) return;
+  portalState.isAskingFaq = true;
+
+  var isHelp = (targetViewName === 'help');
+  var statusBox = document.getElementById(isHelp ? 'help-q-status-box' : 'faq-status-box');
+  var hostEl = document.getElementById(isHelp ? 'help-answer-host' : 'faq-answer-host');
+
+  if (statusBox) {
+    statusBox.className = 'status-box status-info';
+    statusBox.textContent = formatPortalUiLabel('loading');
+    statusBox.hidden = false;
+  }
+
+  portalRun('askFaq', [portalState.activeKey, String(faqItem.id)], function(res) {
+    portalState.isAskingFaq = false;
+    if (!res || !res.ok) {
+      if (statusBox) statusBox.hidden = true;
+      renderPortalAnswerCard(hostEl, {
+        question: faqItem.question,
+        kind: 'error',
+        text: (res && res.text) ? res.text : getPortalScreenText('answer_error'),
+        sources: [],
+        recordId: (res && res.recordId) ? res.recordId : ''
+      }, targetViewName);
+      return;
+    }
+
+    if (res.kind === 'noaccess') {
+      if (statusBox) statusBox.hidden = true;
+      removePortalStorage(PORTAL_KEY_STORAGE);
+      showPortalLoginView();
+      return;
+    }
+
+    if (res.kind === 'busy') {
+      if (statusBox) {
+        statusBox.className = 'status-box status-warn';
+        statusBox.textContent = formatPortalUiLabel('faq_busy');
+        statusBox.hidden = false;
+      }
+      return;
+    }
+
+    if (statusBox) statusBox.hidden = true;
+    if (isHelp) {
+      portalState.hasShownAnswerInHelp = true;
+    }
+    renderPortalAnswerCard(hostEl, {
+      question: faqItem.question,
+      kind: res.kind,
+      text: res.text,
+      sources: res.sources || [],
+      recordId: res.recordId || ''
+    }, targetViewName);
+    if (hostEl && typeof hostEl.scrollIntoView === 'function') {
+      hostEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, function() {
+    portalState.isAskingFaq = false;
+    if (statusBox) {
+      statusBox.className = 'status-box status-err';
+      statusBox.textContent = getPortalScreenText('answer_error');
+      statusBox.hidden = false;
+    }
+  });
+}
+
+function openPortalFaqView() {
+  stopPortalBusyTimer();
+  var headEl = document.getElementById('faq-view-heading');
+  var statusBox = document.getElementById('faq-status-box');
+  if (headEl) headEl.textContent = formatPortalUiLabel('home_faq');
+  if (statusBox) {
+    statusBox.textContent = '';
+    statusBox.hidden = true;
+  }
+  applyPortalLatestAiBanner('faq-latest-ai');
+  renderPortalFaqList(document.getElementById('faq-auth-container'), true, 'faq');
+  switchPortalView('faq');
+  renderPortalFooter();
+}
+
+function openPortalHelpView() {
+  stopPortalBusyTimer();
+  var headEl = document.getElementById('help-view-heading');
+  var noticeEl = document.getElementById('help-question-notice');
+  var qInp = document.getElementById('inp-help-question');
+  var qBtn = document.getElementById('btn-help-send');
+  var faqHead = document.getElementById('help-faq-heading');
+
+  if (headEl) headEl.textContent = formatPortalUiLabel('home_help');
+  if (noticeEl) noticeEl.textContent = getPortalScreenText('question_notice');
+  if (qInp) qInp.placeholder = formatPortalUiLabel('q_ph');
+  if (qBtn) qBtn.textContent = formatPortalUiLabel('q_send');
+  if (faqHead) faqHead.textContent = formatPortalUiLabel('home_faq');
+
+  renderPortalFaqList(document.getElementById('help-faq-container'), true, 'help');
+  switchPortalView('help');
+  renderPortalFooter();
+
+  if (!portalState.lastAnswerLoaded) {
+    portalState.lastAnswerLoaded = true;
+    portalRun('getLastAnswer', [portalState.activeKey], function(lastRes) {
+      if (lastRes && !lastRes.ok && lastRes.reasonKey === 'denied') {
+        removePortalStorage(PORTAL_KEY_STORAGE);
+        showPortalLoginView();
+        return;
+      }
+      if (portalState.hasShownAnswerInHelp) return;
+      if (lastRes && lastRes.ok && !lastRes.none) {
+        renderPortalAnswerCard(document.getElementById('help-answer-host'), {
+          question: lastRes.question || '',
+          kind: lastRes.kind,
+          text: lastRes.text,
+          sources: lastRes.sources || [],
+          recordId: lastRes.recordId || '',
+          resolved: lastRes.resolved || '',
+          sentToOperator: Boolean(lastRes.sentToOperator)
+        }, 'help');
+      }
+    }, function() {
+      // 直近の記録取得に失敗しても入力操作はそのまま行えるようにする
+    });
+  }
+}
+
+// 処理中・通信失敗のとき、同じ requestId で3秒後に聞き直す（20回まで）。届いたらエラーのカードを出す
+// noRetry が真（何度送っても同じ結果になる拒否）のときは聞き直さず、すぐエラーのカードへ進む
+function retryAskOrGiveUp_(questionText, requestId, qBtn, statusBox, hostEl, noRetry) {
+  if (!noRetry && portalState.busyPollCount < 20) {
+    portalState.busyPollCount += 1;
+    portalState.busyPollTimer = setTimeout(function() {
+      portalState.busyPollTimer = null;
+      sendAskQuestionRequest(questionText, requestId);
+    }, 3000);
+    return;
+  }
+  stopPortalBusyTimer();
+  portalState.isAskingQuestion = false;
+  if (qBtn) qBtn.disabled = false;
+  if (statusBox) statusBox.hidden = true;
+  portalState.hasShownAnswerInHelp = true;
+  renderPortalAnswerCard(hostEl, {
+    question: questionText,
+    kind: 'error',
+    text: getPortalScreenText('answer_error'),
+    sources: [],
+    recordId: requestId
+  }, 'help');
+}
+
+function sendAskQuestionRequest(questionText, requestId) {
+  var qBtn = document.getElementById('btn-help-send');
+  var statusBox = document.getElementById('help-q-status-box');
+  var hostEl = document.getElementById('help-answer-host');
+  var qMax = (portalState.publicInfo && Number(portalState.publicInfo.qMax) > 0)
+    ? Math.floor(Number(portalState.publicInfo.qMax))
+    : 300;
+
+  portalRun('askQuestion', [portalState.activeKey, questionText, requestId], function(res) {
+    if (res && res.ok && res.kind === 'busy') {
+      retryAskOrGiveUp_(questionText, requestId, qBtn, statusBox, hostEl);
+      return;
+    }
+
+    stopPortalBusyTimer();
+    portalState.isAskingQuestion = false;
+    if (qBtn) qBtn.disabled = false;
+
+    if (res && res.ok && res.kind === 'noaccess') {
+      if (statusBox) statusBox.hidden = true;
+      removePortalStorage(PORTAL_KEY_STORAGE);
+      showPortalLoginView();
+      return;
+    }
+
+    if (res && res.ok && res.kind === 'blocked') {
+      if (statusBox) {
+        statusBox.className = 'status-box status-warn';
+        if (res.reasonKey === 'pii') {
+          statusBox.textContent = res.text ? String(res.text) : getPortalScreenText('pii_notice');
+        } else {
+          statusBox.textContent = formatPortalUiLabel('q_length', { n: qMax });
+        }
+        statusBox.hidden = false;
+      }
+      return;
+    }
+
+    if (statusBox) statusBox.hidden = true;
+    if (res && res.remaining !== undefined) {
+      updatePortalRemainingBox(res.remaining);
+    }
+
+    portalState.hasShownAnswerInHelp = true;
+    var resolvedKind = (res && res.ok && res.kind) ? res.kind : 'error';
+    var resolvedText = (res && res.text) ? res.text : getPortalScreenText('answer_error');
+    renderPortalAnswerCard(hostEl, {
+      question: questionText,
+      kind: resolvedKind,
+      text: resolvedText,
+      sources: (res && Array.isArray(res.sources)) ? res.sources : [],
+      recordId: (res && res.recordId) ? res.recordId : requestId
+    }, 'help');
+  }, function(failInfo) {
+    var failReason = (failInfo && typeof failInfo.reason === 'string') ? failInfo.reason : '';
+    var noRetry = (failReason === 'unknown_fn' || failReason === 'bad_request' || failReason === 'not_ready');
+    retryAskOrGiveUp_(questionText, requestId, qBtn, statusBox, hostEl, noRetry);
+  });
+}
+
+function handlePortalQuestionSendClick() {
+  if (portalState.isAskingQuestion || portalState.isAskingFaq) return;
+  var inp = document.getElementById('inp-help-question');
+  var qBtn = document.getElementById('btn-help-send');
+  var statusBox = document.getElementById('help-q-status-box');
+  var rawText = inp ? String(inp.value || '') : '';
+  var trimmed = rawText.trim();
+  var qMax = (portalState.publicInfo && Number(portalState.publicInfo.qMax) > 0)
+    ? Math.floor(Number(portalState.publicInfo.qMax))
+    : 300;
+
+  if (trimmed.length < 1 || trimmed.length > qMax) {
+    if (statusBox) {
+      statusBox.className = 'status-box status-warn';
+      statusBox.textContent = formatPortalUiLabel('q_length', { n: qMax });
+      statusBox.hidden = false;
+    }
+    return;
+  }
+
+  var estimateSec = (portalState.publicInfo && Number(portalState.publicInfo.estimateSec) > 0)
+    ? Math.floor(Number(portalState.publicInfo.estimateSec))
+    : 10;
+
+  stopPortalBusyTimer();
+  portalState.isAskingQuestion = true;
+  portalState.busyPollCount = 0;
+  if (qBtn) qBtn.disabled = true;
+  if (statusBox) {
+    statusBox.className = 'status-box status-info';
+    statusBox.textContent = formatPortalUiLabel('q_busy', { n: estimateSec });
+    statusBox.hidden = false;
+  }
+
+  var reqId = makePortalRequestId();
+  sendAskQuestionRequest(trimmed, reqId);
+}
+
+function bindPortalStaticEvents() {
+  var btnLoginSend = document.getElementById('btn-login-send');
+  if (btnLoginSend) btnLoginSend.addEventListener('click', handlePortalLoginSendClick);
+
+  var btnMenuCopy = document.getElementById('btn-menu-copy');
+  if (btnMenuCopy) btnMenuCopy.addEventListener('click', openPortalCopyConfirmView);
+
+  var btnMenuGuide = document.getElementById('btn-menu-guide');
+  if (btnMenuGuide) btnMenuGuide.addEventListener('click', openPortalGuideListView);
+
+  var btnMenuFaq = document.getElementById('btn-menu-faq');
+  if (btnMenuFaq) btnMenuFaq.addEventListener('click', openPortalFaqView);
+
+  var btnMenuHelp = document.getElementById('btn-menu-help');
+  if (btnMenuHelp) btnMenuHelp.addEventListener('click', openPortalHelpView);
+
+  var btnMenuMf = document.getElementById('btn-menu-mf');
+  if (btnMenuMf) btnMenuMf.addEventListener('click', openPortalMfView);
+
+  var btnCopyOpen = document.getElementById('btn-copy-open');
+  if (btnCopyOpen) btnCopyOpen.addEventListener('click', handlePortalCopyOpenClick);
+
+  var btnCopyCancel = document.getElementById('btn-copy-cancel');
+  if (btnCopyCancel) btnCopyCancel.addEventListener('click', showPortalHomeView);
+
+  var btnMfBack = document.getElementById('btn-mf-back');
+  if (btnMfBack) btnMfBack.addEventListener('click', showPortalHomeView);
+
+  var btnMfCopyConfirm = document.getElementById('btn-mf-copy-confirm');
+  if (btnMfCopyConfirm) btnMfCopyConfirm.addEventListener('click', openPortalMfCopyConfirmView);
+
+  var btnMfCopyOpen = document.getElementById('btn-mf-copy-open');
+  if (btnMfCopyOpen) btnMfCopyOpen.addEventListener('click', handlePortalMfCopyOpenClick);
+
+  var btnMfCopyCancel = document.getElementById('btn-mf-copy-cancel');
+  if (btnMfCopyCancel) btnMfCopyCancel.addEventListener('click', backToPortalMfView);
+
+  var btnGuideBack = document.getElementById('btn-guide-back');
+  if (btnGuideBack) {
+    btnGuideBack.addEventListener('click', function() {
+      if (portalState.guideMode === 'detail') {
+        if (portalState.guideReturnView === 'help') {
+          portalState.guideReturnView = '';
+          switchPortalView('help');
+          renderPortalFooter();
+          return;
+        }
+        if (portalState.guideReturnView === 'faq') {
+          portalState.guideReturnView = '';
+          switchPortalView('faq');
+          renderPortalFooter();
+          return;
+        }
+        renderPortalGuideList();
+        window.scrollTo(0, 0);
+        return;
+      }
+      showPortalHomeView();
+    });
+  }
+
+  var btnFaqBack = document.getElementById('btn-faq-back');
+  if (btnFaqBack) btnFaqBack.addEventListener('click', showPortalHomeView);
+
+  var btnHelpBack = document.getElementById('btn-help-back');
+  if (btnHelpBack) btnHelpBack.addEventListener('click', showPortalHomeView);
+
+  var btnHelpSend = document.getElementById('btn-help-send');
+  if (btnHelpSend) btnHelpSend.addEventListener('click', handlePortalQuestionSendClick);
+}
+
+function initPortalPage() {
+  var loadingEl = document.getElementById('loading-text');
+  if (loadingEl) loadingEl.textContent = formatPortalUiLabel('loading');
+  var prepEl = document.getElementById('preparing-text');
+  if (prepEl) prepEl.textContent = formatPortalUiLabel('preparing');
+
+  // 実行URLが準備できていなければ、通信せず「準備中です」を出して終わる
+  if (!isPortalApiReady_()) {
+    var titleNotReady = document.getElementById('portal-title');
+    if (titleNotReady) titleNotReady.hidden = true;
+    switchPortalView('preparing');
+    renderPortalFooter();
+    return;
+  }
+
+  var loginInp = document.getElementById('inp-login-email');
+  if (loginInp) loginInp.placeholder = formatPortalUiLabel('login_email_ph');
+  var loginBtn = document.getElementById('btn-login-send');
+  if (loginBtn) loginBtn.textContent = formatPortalUiLabel('login_send');
+
+  var copyOpenBtn = document.getElementById('btn-copy-open');
+  if (copyOpenBtn) copyOpenBtn.textContent = formatPortalUiLabel('copy_confirm_open');
+  var copyCancelBtn = document.getElementById('btn-copy-cancel');
+  if (copyCancelBtn) copyCancelBtn.textContent = formatPortalUiLabel('copy_confirm_cancel');
+
+  var mfCopyConfirmBtn = document.getElementById('btn-mf-copy-confirm');
+  if (mfCopyConfirmBtn) mfCopyConfirmBtn.textContent = formatPortalUiLabel('mf_copy_open');
+  var mfCopyOpenBtn = document.getElementById('btn-mf-copy-open');
+  if (mfCopyOpenBtn) mfCopyOpenBtn.textContent = formatPortalUiLabel('copy_confirm_open');
+  var mfCopyCancelBtn = document.getElementById('btn-mf-copy-cancel');
+  if (mfCopyCancelBtn) mfCopyCancelBtn.textContent = formatPortalUiLabel('copy_confirm_cancel');
+
+  var backIds = ['btn-guide-back', 'btn-faq-back', 'btn-help-back', 'btn-mf-back'];
+  for (var b = 0; b < backIds.length; b++) {
+    var bEl = document.getElementById(backIds[b]);
+    if (bEl) bEl.textContent = formatPortalUiLabel('back');
+  }
+
+  var params = parsePortalInitialParams();
+  portalState.initK = params.k;
+  portalState.initS = params.s;
+  portalState.initV = params.v;
+
+  var gotInfo = false;
+  var gotFaqs = false;
+
+  function proceedWhenInitialReady() {
+    if (!gotInfo || !gotFaqs) return;
+
+    var info = portalState.publicInfo;
+    if (info && !info.ok && info.reasonKey === 'call_names_missing') {
+      var titleHide = document.getElementById('portal-title');
+      if (titleHide) titleHide.hidden = true;
+      switchPortalView('preparing');
+      renderPortalFooter();
+      return;
+    }
+
+    var titleEl = document.getElementById('portal-title');
+    var portalName = (info && info.callNames && info.callNames['専用ページの名前'])
+      ? String(info.callNames['専用ページの名前']).trim()
+      : '';
+    if (titleEl && portalName) {
+      titleEl.textContent = portalName;
+      document.title = portalName;
+      titleEl.hidden = false;
+    }
+
+    var candidateKey = portalState.initK ? portalState.initK : readPortalStorage(PORTAL_KEY_STORAGE);
+    if (!candidateKey) {
+      showPortalLoginView();
+      return;
+    }
+
+    portalRun('enter', [candidateKey], function(enterRes) {
+      if (enterRes && enterRes.status === 'ok') {
+        portalState.activeKey = candidateKey;
+        portalState.authenticated = true;
+        portalState.buyerName = String(enterRes.name || '').trim();
+        portalState.menu = Array.isArray(enterRes.menu) ? enterRes.menu : ['copy', 'guide', 'faq', 'help', 'mf'];
+        portalState.mfOption = Boolean(enterRes.mfOption);
+        writePortalStorage(PORTAL_KEY_STORAGE, candidateKey);
+
+        ensurePortalSectionsLoaded(function(canProceed) {
+          if (!canProceed) return;
+          // 節の指定（s）が有効ならそれが先。無い・有効でないときだけ、v=help で「困ったとき」を開く
+          var sectionFound = false;
+          if (portalState.initS && Array.isArray(portalState.sections)) {
+            for (var si = 0; si < portalState.sections.length; si++) {
+              if (portalState.sections[si] && portalState.sections[si].id === portalState.initS) {
+                sectionFound = true;
+                break;
+              }
+            }
+          }
+          if (portalState.initS && (sectionFound || portalState.initV !== 'help')) {
+            showSection(portalState.initS);
+          } else if (portalState.initV === 'help') {
+            openPortalHelpView();
+          } else {
+            showPortalHomeView();
+          }
+        });
+        return;
+      }
+
+      removePortalStorage(PORTAL_KEY_STORAGE);
+      showPortalLoginView();
+    }, function() {
+      showPortalLoginView();
+    });
+  }
+
+  portalRun('getPublicInfo', [], function(infoRes) {
+    portalState.publicInfo = infoRes || null;
+    gotInfo = true;
+    proceedWhenInitialReady();
+  }, function() {
+    portalState.publicInfo = null;
+    gotInfo = true;
+    proceedWhenInitialReady();
+  });
+
+  portalRun('getFaqList', [], function(faqRes) {
+    portalState.faqs = (faqRes && faqRes.ok && Array.isArray(faqRes.faqs)) ? faqRes.faqs : [];
+    gotFaqs = true;
+    proceedWhenInitialReady();
+  }, function() {
+    portalState.faqs = [];
+    gotFaqs = true;
+    proceedWhenInitialReady();
+  });
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  applyMobileScale();
+  bindPortalStaticEvents();
+  initPortalPage();
+});
+
+window.addEventListener('resize', applyMobileScale);
+</script>
+</body>
+</html>
