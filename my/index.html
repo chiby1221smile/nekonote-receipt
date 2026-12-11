@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>買った方専用ページ</title>
+<title>購入者専用ページ</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <script src="/my/config.js"></script>
@@ -66,11 +66,19 @@ body.mobile .card {
   border-bottom: 1px solid #e2e7ef;
   word-break: break-word;
 }
-.hello-line {
-  font-size: 16px;
-  font-weight: bold;
-  color: #1a2b49;
-  margin: 0 0 12px 0;
+.help-hint {
+  font-size: 15px;
+  font-weight: normal;
+  color: #555;
+  margin: 0 0 6px 0;
+  word-break: break-word;
+}
+.help-notice {
+  font-size: 15px;
+  font-weight: normal;
+  color: #555;
+  margin: 12px 0 0 0;
+  white-space: pre-line;
   word-break: break-word;
 }
 .pre-text {
@@ -204,15 +212,6 @@ body.mobile .card {
   padding: 12px;
   margin-top: 10px;
 }
-.quote-block {
-  background: #fff;
-  border-left: 3px solid #1f5fbf;
-  padding: 8px 10px;
-  margin-top: 8px;
-  font-size: 16px;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
 .faq-open-box {
   background: #f8fafd;
   border: 1px solid #d8e1ee;
@@ -250,6 +249,7 @@ body.mobile .card {
 
   <div id="view-preparing" class="card" hidden>
     <div id="preparing-text" class="pre-text"></div>
+    <button id="btn-preparing-reload" type="button" class="btn btn-primary" hidden></button>
   </div>
 
   <div id="view-login" hidden>
@@ -273,12 +273,17 @@ body.mobile .card {
       <div id="home-device-text" class="status-box"></div>
     </div>
     <div class="card">
-      <div id="home-hello" class="hello-line" hidden></div>
       <button id="btn-menu-copy" type="button" class="btn btn-primary" hidden></button>
+      <div id="home-copy-sub" class="meta-line" hidden></div>
       <button id="btn-menu-guide" type="button" class="btn btn-secondary" hidden></button>
       <button id="btn-menu-faq" type="button" class="btn btn-secondary" hidden></button>
       <button id="btn-menu-help" type="button" class="btn btn-secondary" hidden></button>
       <button id="btn-menu-mf" type="button" class="btn btn-secondary" hidden></button>
+      <div id="home-pending-text" class="meta-line" hidden></div>
+      <div id="home-reload-box" hidden>
+        <div id="home-reload-text" class="status-box status-warn"></div>
+        <button id="btn-home-reload" type="button" class="btn btn-primary"></button>
+      </div>
     </div>
   </div>
 
@@ -328,12 +333,16 @@ body.mobile .card {
     <div class="card">
       <button id="btn-help-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
       <h2 id="help-view-heading" class="sub-heading"></h2>
-      <div id="help-question-notice" class="status-box"></div>
-      <div id="help-remaining-box" class="meta-line" hidden></div>
-      <textarea id="inp-help-question" class="textarea-input" rows="4"></textarea>
-      <button id="btn-help-send" type="button" class="btn btn-primary"></button>
+      <div id="help-ask-wrap">
+        <div id="help-question-hint" class="help-hint"></div>
+        <textarea id="inp-help-question" class="textarea-input" rows="4"></textarea>
+        <div id="help-remaining-box" class="meta-line" hidden></div>
+        <button id="btn-help-send" type="button" class="btn btn-primary"></button>
+        <div id="help-question-notice" class="help-notice"></div>
+      </div>
       <div id="help-q-status-box" class="status-box" hidden></div>
       <div id="help-answer-host"></div>
+      <button id="btn-help-again" type="button" class="btn btn-secondary" hidden></button>
     </div>
     <div id="help-faq-section" class="card">
       <h3 id="help-faq-heading" class="sub-heading"></h3>
@@ -349,6 +358,7 @@ body.mobile .card {
       <div id="mf-status-box" class="status-box" hidden></div>
       <div id="mf-after-wrap" hidden>
         <div id="mf-after-text" class="pre-text" hidden></div>
+        <div id="mf-copy-pc-only" class="status-box status-info" hidden></div>
         <button id="btn-mf-copy-confirm" type="button" class="btn btn-primary"></button>
       </div>
       <div id="mf-before-wrap" hidden>
@@ -395,7 +405,11 @@ var UI_LABELS = {
   mf_refund_head: '返金の条件',
   mf_none: 'いまは準備中です',
   mf_fail: '読み込めませんでした。少し時間をおいて、もう一度開いてください',
-  hello: '{name} 様',
+  open_fail: '読み込めませんでした。少し時間をおいて、［もう一度読み込む］を押してください。',
+  home_pending: '最新の内容を読み込んでいます。少しお待ちください。',
+  reload: 'もう一度読み込む',
+  title_logged_in: '{name}様専用ページ',
+  q_again: '別の質問をする',
   back: '戻る',
   loading: '読み込んでいます',
   preparing: '準備中です',
@@ -417,7 +431,7 @@ var UI_LABELS = {
   q_length: '質問は1文字以上{n}文字以内で書いてください',
   q_busy: '答えを作っています（{n}秒ほど）',
   q_ai_badge: 'AIによる自動回答です',
-  q_sources: '答えのもとになった使い方の文',
+  q_sources: '参考にした使い方のページ',
   q_photo_guide: '画面の写真つきの手順はこちら',
   q_resolved: '解決しましたか？',
   q_yes: 'はい',
@@ -437,8 +451,29 @@ var UI_LABELS = {
 
 var PORTAL_KEY_STORAGE = 'nekonote_receipt_portal_key';
 var PORTAL_SEEN_STORAGE = 'portal_seen';
+// 端末の覚え（公開の情報・よくある質問・使い方の節だけ。お名前・メニュー・MF の状態・合鍵は入れない）
+var PORTAL_CACHE_STORAGE = 'nekonote_receipt_portal_cache';
+var PORTAL_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+var PORTAL_CACHE_MAX_CHARS = 2000000;
+var PORTAL_TITLE_NAME_MAX = 40;
+var PORTAL_SOURCE_BUTTON_MAX = 5;
+var PORTAL_DEFAULT_MENU = ['copy', 'guide', 'faq', 'help', 'mf'];
 
 var portalState = {
+  copyBlocked: false,
+  routed: false,
+  renderSig: '',
+  helpAnswered: false,
+  buyerReady: false,
+  sectionsFromCache: false,
+  firstBoxPending: false,
+  seenWritten: false,
+  homeMarked: false,
+  framed: false,
+  openFailed: false,
+  isReloading: false,
+  openKey: '',
+  openUsedCache: false,
   initK: '',
   initS: '',
   initV: '',
@@ -578,6 +613,103 @@ function removePortalStorage(storageKey) {
   }
 }
 
+// スマホ・タブレットか（画面の幅は見ない）。読めない・例外のときはパソコン扱い
+function isPortalPhoneOrTablet() {
+  try {
+    var nav = window.navigator;
+    if (!nav) return false;
+    if (nav.userAgentData && nav.userAgentData.mobile === true) return true;
+    if (typeof nav.userAgent === 'string' && /Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)) return true;
+    if (nav.platform === 'MacIntel' && Number(nav.maxTouchPoints) > 1) return true;
+  } catch (e) {
+    return false;
+  }
+  return false;
+}
+
+// 合鍵の指紋（FNV-1a 32bit の16進8文字）。「この覚えはこの合鍵の物」を確かめるだけに使う。空の合鍵は空文字
+function portalKeyFingerprint(key) {
+  var s = String(key === null || key === undefined ? '' : key);
+  if (s === '') return '';
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  var hex = (h >>> 0).toString(16);
+  while (hex.length < 8) {
+    hex = '0' + hex;
+  }
+  return hex;
+}
+
+// 端末の覚えを読む。使える物だけ {info, faqs, sections} で返す。壊れている・古い物は消して null
+function readPortalCache(candidateKey) {
+  var raw = readPortalStorage(PORTAL_CACHE_STORAGE);
+  if (!raw) return null;
+  var data = null;
+  try {
+    data = JSON.parse(raw);
+  } catch (parseErr) {
+    removePortalStorage(PORTAL_CACHE_STORAGE);
+    return null;
+  }
+  var nowMs = Date.now();
+  var sane = Boolean(data) && typeof data === 'object' && data.v === 1
+    && typeof data.savedAt === 'number' && isFinite(data.savedAt)
+    && data.savedAt <= nowMs && (nowMs - data.savedAt) <= PORTAL_CACHE_MAX_AGE_MS
+    && Boolean(data.info) && typeof data.info === 'object' && data.info.ok === true
+    && Array.isArray(data.faqs)
+    && (data.sections === null || Array.isArray(data.sections));
+  if (!sane) {
+    removePortalStorage(PORTAL_CACHE_STORAGE);
+    return null;
+  }
+  var useSections = null;
+  if (candidateKey && typeof data.fp === 'string' && data.fp !== '' && data.fp === portalKeyFingerprint(candidateKey) && Array.isArray(data.sections)) {
+    useSections = data.sections;
+  }
+  return { info: data.info, faqs: data.faqs, sections: useSections };
+}
+
+// 端末の覚えを書く。入れるのは v・savedAt・fp・info・faqs・sections だけ。大きすぎる・書けないときは何もしない
+function writePortalCache(candidateKey, info, faqs, sections) {
+  try {
+    var hasSections = Boolean(candidateKey) && Array.isArray(sections);
+    var payload = JSON.stringify({
+      v: 1,
+      savedAt: Date.now(),
+      fp: hasSections ? portalKeyFingerprint(candidateKey) : '',
+      info: info,
+      faqs: Array.isArray(faqs) ? faqs : [],
+      sections: hasSections ? sections : null
+    });
+    if (payload.length > PORTAL_CACHE_MAX_CHARS) return;
+    writePortalStorage(PORTAL_CACHE_STORAGE, payload);
+  } catch (e) {
+    // 覚えが無くても動くので無視する
+  }
+}
+
+// 合鍵と、覚えの「買った人の部分」（指紋と節）を消す。合鍵を消す所は全部ここを通す
+function clearPortalBuyerData() {
+  removePortalStorage(PORTAL_KEY_STORAGE);
+  portalState.buyerReady = false;
+  portalState.sectionsFromCache = false;
+  var raw = readPortalStorage(PORTAL_CACHE_STORAGE);
+  if (!raw) return;
+  try {
+    var data = JSON.parse(raw);
+    if (data && typeof data === 'object') {
+      data.fp = '';
+      data.sections = null;
+      writePortalStorage(PORTAL_CACHE_STORAGE, JSON.stringify(data));
+    }
+  } catch (e) {
+    removePortalStorage(PORTAL_CACHE_STORAGE);
+  }
+}
+
 function isPortalStandaloneDisplay() {
   try {
     if (window.navigator && window.navigator.standalone === true) return true;
@@ -628,6 +760,10 @@ function stopPortalBusyTimer() {
 }
 
 function switchPortalView(viewName) {
+  // ホームから別の画面へ移るとき、初回の案内は役目を終える
+  if (portalState.currentView === 'home' && viewName !== 'home') {
+    portalState.firstBoxPending = false;
+  }
   portalState.currentView = viewName;
   var viewMap = {
     loading: 'view-loading',
@@ -764,9 +900,73 @@ function renderPortalFaqList(containerEl, withAuth, targetViewName) {
   }
 }
 
+// 見出し：この回の結果が届いてお名前があれば「{お名前}様専用ページ」。それ以外は呼び名の値。<title> は常に呼び名の値
+function renderPortalHeading() {
+  var titleEl = document.getElementById('portal-title');
+  var info = portalState.publicInfo;
+  var portalName = (info && info.callNames && info.callNames['専用ページの名前'])
+    ? String(info.callNames['専用ページの名前']).trim()
+    : '';
+  var headingText = portalName;
+  if (portalState.buyerReady === true && portalState.buyerName) {
+    var nameChars = Array.from(String(portalState.buyerName));
+    var shownName = nameChars.length > PORTAL_TITLE_NAME_MAX
+      ? nameChars.slice(0, PORTAL_TITLE_NAME_MAX).join('') + '…'
+      : nameChars.join('');
+    headingText = formatPortalUiLabel('title_logged_in', { name: shownName });
+  }
+  if (titleEl && headingText) {
+    titleEl.textContent = headingText;
+    titleEl.hidden = false;
+  }
+  if (portalName) {
+    document.title = portalName;
+  }
+}
+
+// ホームの押せる・押せないをそろえる（この回の結果が届くまで、買った人の操作は押せない）
+function updatePortalBuyerLock() {
+  var ready = (portalState.buyerReady === true);
+  var lockIds = ['btn-menu-copy', 'btn-menu-faq', 'btn-menu-help', 'btn-menu-mf'];
+  for (var i = 0; i < lockIds.length; i++) {
+    var lockEl = document.getElementById(lockIds[i]);
+    if (lockEl) lockEl.disabled = !ready;
+  }
+  var guideBtn = document.getElementById('btn-menu-guide');
+  if (guideBtn) guideBtn.disabled = !(ready || portalState.sectionsFromCache === true);
+
+  var pendingEl = document.getElementById('home-pending-text');
+  var showPending = !ready && (!portalState.openFailed || portalState.isReloading);
+  if (pendingEl) {
+    pendingEl.textContent = showPending ? formatPortalUiLabel('home_pending') : '';
+    pendingEl.hidden = !showPending;
+  }
+  var reloadBox = document.getElementById('home-reload-box');
+  var showReload = !ready && portalState.openFailed === true;
+  if (reloadBox) {
+    var reloadTextEl = document.getElementById('home-reload-text');
+    var reloadBtn = document.getElementById('btn-home-reload');
+    if (reloadTextEl) reloadTextEl.textContent = showReload ? formatPortalUiLabel('open_fail') : '';
+    if (reloadBtn) {
+      reloadBtn.textContent = formatPortalUiLabel('reload');
+      reloadBtn.disabled = (portalState.isReloading === true);
+    }
+    reloadBox.hidden = !showReload;
+  }
+
+  var copyOpenBtn = document.getElementById('btn-copy-open');
+  if (copyOpenBtn) copyOpenBtn.disabled = !ready || portalState.isOpeningCopy === true;
+  var mfOpenBtn = document.getElementById('btn-mf-copy-open');
+  if (mfOpenBtn) mfOpenBtn.disabled = !ready || portalState.isOpeningMfCopy === true;
+  var sendBtn = document.getElementById('btn-help-send');
+  if (sendBtn) sendBtn.disabled = !ready || portalState.isAskingQuestion === true;
+}
+
 function showPortalLoginView() {
   stopPortalBusyTimer();
   portalState.authenticated = false;
+  portalState.renderSig = JSON.stringify([portalState.publicInfo, portalState.faqs]);
+  renderPortalHeading();
   applyPortalLatestAiBanner('login-latest-ai');
   var scrEl = document.getElementById('login-screen-text');
   if (scrEl) scrEl.textContent = getPortalScreenText('login_screen');
@@ -781,23 +981,14 @@ function showPortalLoginView() {
 
 function showPortalHomeView() {
   stopPortalBusyTimer();
-  var helloEl = document.getElementById('home-hello');
-  if (helloEl) {
-    if (portalState.buyerName) {
-      helloEl.textContent = formatPortalUiLabel('hello', { name: portalState.buyerName });
-      helloEl.hidden = false;
-    } else {
-      helloEl.textContent = '';
-      helloEl.hidden = true;
-    }
-  }
+  renderPortalHeading();
 
   var firstBox = document.getElementById('home-first-box');
   var a2hsEl = document.getElementById('home-a2hs-text');
   var devEl = document.getElementById('home-device-text');
-  var alreadySeen = readPortalStorage(PORTAL_SEEN_STORAGE);
 
-  if (!alreadySeen) {
+  // 初回の案内は起動時に1回決めた値（firstBoxPending）で出す。ホームを2回描いても消えない
+  if (portalState.firstBoxPending) {
     if (a2hsEl) {
       if (!isPortalStandaloneDisplay()) {
         a2hsEl.textContent = getPortalScreenText('a2hs_guide');
@@ -813,7 +1004,10 @@ function showPortalHomeView() {
     if (firstBox) {
       firstBox.hidden = false;
     }
-    writePortalStorage(PORTAL_SEEN_STORAGE, '1');
+    if (!portalState.seenWritten) {
+      portalState.seenWritten = true;
+      writePortalStorage(PORTAL_SEEN_STORAGE, '1');
+    }
   } else if (firstBox) {
     firstBox.hidden = true;
   }
@@ -834,8 +1028,33 @@ function showPortalHomeView() {
     btnEl.hidden = (menuArr.indexOf(mb.key) === -1);
   }
 
+  // スマホ・タブレットでは、コピーの項目の下に「コピーはパソコンで」の1行を出す
+  var copySubEl = document.getElementById('home-copy-sub');
+  if (copySubEl) {
+    if (portalState.copyBlocked && menuArr.indexOf('copy') !== -1) {
+      copySubEl.textContent = getPortalScreenText('home_copy_sub');
+      copySubEl.hidden = false;
+    } else {
+      copySubEl.textContent = '';
+      copySubEl.hidden = true;
+    }
+  }
+
   switchPortalView('home');
+  updatePortalBuyerLock();
   renderPortalFooter();
+
+  // 起動の速さの印（performance が無い・例外のときは何もしない）
+  if (!portalState.homeMarked) {
+    portalState.homeMarked = true;
+    try {
+      if (window.performance && typeof window.performance.mark === 'function') {
+        window.performance.mark('portal_home_shown');
+      }
+    } catch (markErr) {
+      // 印が付かなくても画面には関係しない
+    }
+  }
 }
 
 function renderPortalGuideList() {
@@ -888,7 +1107,7 @@ function ensurePortalSectionsLoaded(callback) {
       return;
     }
     if (res && res.reasonKey === 'denied') {
-      removePortalStorage(PORTAL_KEY_STORAGE);
+      clearPortalBuyerData();
       showPortalLoginView();
       callback(false);
       return;
@@ -1001,8 +1220,8 @@ function openPortalCopyConfirmView() {
   var fbBox = document.getElementById('copy-fallback-box');
   var goLink = document.getElementById('link-copy-go');
   var btnOpen = document.getElementById('btn-copy-open');
+  var btnCancel = document.getElementById('btn-copy-cancel');
 
-  if (refundEl) refundEl.textContent = getPortalScreenText('refund_text');
   if (errBox) {
     errBox.textContent = '';
     errBox.hidden = true;
@@ -1012,14 +1231,29 @@ function openPortalCopyConfirmView() {
     goLink.textContent = '';
   }
   if (fbBox) fbBox.hidden = true;
-  if (btnOpen) btnOpen.disabled = false;
   portalState.isOpeningCopy = false;
+
+  if (portalState.copyBlocked) {
+    // スマホ・タブレット：返金の文と［開く］は出さず、「パソコンで」の文と［戻る］だけ
+    if (refundEl) refundEl.textContent = getPortalScreenText('copy_pc_only');
+    if (btnOpen) btnOpen.hidden = true;
+    if (btnCancel) btnCancel.textContent = formatPortalUiLabel('back');
+  } else {
+    if (refundEl) refundEl.textContent = getPortalScreenText('refund_text');
+    if (btnOpen) {
+      btnOpen.hidden = false;
+      btnOpen.disabled = !portalState.buyerReady;
+    }
+    if (btnCancel) btnCancel.textContent = formatPortalUiLabel('copy_confirm_cancel');
+  }
 
   switchPortalView('copy');
   renderPortalFooter();
 }
 
 function handlePortalCopyOpenClick() {
+  if (portalState.copyBlocked) return;
+  if (!portalState.buyerReady) return;
   if (portalState.isOpeningCopy) return;
   portalState.isOpeningCopy = true;
 
@@ -1075,7 +1309,7 @@ function handlePortalCopyOpenClick() {
     }
 
     if (res && res.reasonKey === 'denied') {
-      removePortalStorage(PORTAL_KEY_STORAGE);
+      clearPortalBuyerData();
       showPortalLoginView();
       return;
     }
@@ -1139,6 +1373,22 @@ function renderPortalMfOffer(res) {
       } else {
         afterTextEl.textContent = '';
         afterTextEl.hidden = true;
+      }
+    }
+    // スマホ・タブレットでは［送るシートのコピー用リンクを開く］を出さず、「パソコンで」の文を出す
+    var mfCopyBtn = document.getElementById('btn-mf-copy-confirm');
+    var mfPcBox = document.getElementById('mf-copy-pc-only');
+    if (portalState.copyBlocked) {
+      if (mfCopyBtn) mfCopyBtn.hidden = true;
+      if (mfPcBox) {
+        mfPcBox.textContent = getPortalScreenText('mf_copy_pc_only');
+        mfPcBox.hidden = false;
+      }
+    } else {
+      if (mfCopyBtn) mfCopyBtn.hidden = false;
+      if (mfPcBox) {
+        mfPcBox.textContent = '';
+        mfPcBox.hidden = true;
       }
     }
     if (afterWrap) afterWrap.hidden = false;
@@ -1271,7 +1521,7 @@ function openPortalMfView() {
     if (loadingEl) loadingEl.hidden = true;
 
     if (res && res.reasonKey === 'denied') {
-      removePortalStorage(PORTAL_KEY_STORAGE);
+      clearPortalBuyerData();
       showPortalLoginView();
       return;
     }
@@ -1299,6 +1549,7 @@ function openPortalMfView() {
 }
 
 function openPortalMfCopyConfirmView() {
+  if (portalState.copyBlocked) return;
   stopPortalBusyTimer();
   var refundEl = document.getElementById('mf-copy-refund-text');
   var errBox = document.getElementById('mf-copy-error-box');
@@ -1322,7 +1573,7 @@ function openPortalMfCopyConfirmView() {
     goLink.textContent = '';
   }
   if (fbBox) fbBox.hidden = true;
-  if (btnOpen) btnOpen.disabled = false;
+  if (btnOpen) btnOpen.disabled = !portalState.buyerReady;
   portalState.isOpeningMfCopy = false;
 
   switchPortalView('mf-copy');
@@ -1336,6 +1587,8 @@ function backToPortalMfView() {
 }
 
 function handlePortalMfCopyOpenClick() {
+  if (portalState.copyBlocked) return;
+  if (!portalState.buyerReady) return;
   if (portalState.isOpeningMfCopy) return;
   portalState.isOpeningMfCopy = true;
 
@@ -1391,7 +1644,7 @@ function handlePortalMfCopyOpenClick() {
     }
 
     if (res && res.reasonKey === 'denied') {
-      removePortalStorage(PORTAL_KEY_STORAGE);
+      clearPortalBuyerData();
       showPortalLoginView();
       return;
     }
@@ -1534,7 +1787,7 @@ function buildPortalOperatorSendBlock(recordId, alreadySent) {
       sendBtn.disabled = false;
 
       if (res && res.reasonKey === 'denied') {
-        removePortalStorage(PORTAL_KEY_STORAGE);
+        clearPortalBuyerData();
         showPortalLoginView();
         return;
       }
@@ -1578,8 +1831,6 @@ function buildPortalOperatorSendBlock(recordId, alreadySent) {
 
 function buildPortalSourceCardsBlock(sources, headLabelKey, returnViewName) {
   var list = Array.isArray(sources) ? sources : [];
-  if (list.length === 0) return null;
-
   var wrap = document.createElement('div');
   wrap.style.marginTop = '14px';
 
@@ -1588,62 +1839,111 @@ function buildPortalSourceCardsBlock(sources, headLabelKey, returnViewName) {
   headEl.textContent = formatPortalUiLabel(headLabelKey);
   wrap.appendChild(headEl);
 
-  for (var i = 0; i < list.length; i++) {
-    (function(src) {
-      var card = document.createElement('div');
-      card.className = 'source-card';
+  // もとになった節は、見出しのボタンだけを最大5つ並べる（本文・抜き出した文は出さない）
+  var buttonCount = 0;
+  for (var i = 0; i < list.length && buttonCount < PORTAL_SOURCE_BUTTON_MAX; i++) {
+    var src = list[i];
+    if (!src || typeof src !== 'object') continue;
+    var sectionIdStr = String(src.sectionId === null || src.sectionId === undefined ? '' : src.sectionId).trim();
+    var extLink = String(src.externalLink || '').trim();
 
-      var titleEl = document.createElement('div');
-      titleEl.style.fontWeight = 'bold';
-      titleEl.textContent = String(src.heading || '');
-      card.appendChild(titleEl);
-
-      var quotes = Array.isArray(src.quotes) ? src.quotes : [];
-      if (quotes.length > 0) {
-        for (var q = 0; q < quotes.length; q++) {
-          var qStr = String(quotes[q] || '').trim();
-          if (!qStr) continue;
-          var qBox = document.createElement('div');
-          qBox.className = 'quote-block';
-          qBox.textContent = qStr;
-          card.appendChild(qBox);
+    if (sectionIdStr !== '') {
+      var labelText = String(src.heading || '');
+      if (portalState.sectionsLoaded) {
+        var foundSec = null;
+        var secList = Array.isArray(portalState.sections) ? portalState.sections : [];
+        for (var s = 0; s < secList.length; s++) {
+          if (secList[s] && secList[s].id === sectionIdStr) {
+            foundSec = secList[s];
+            break;
+          }
         }
-      } else if (src.body && String(src.body).trim() !== '') {
-        var bBox = document.createElement('div');
-        bBox.className = 'quote-block';
-        bBox.textContent = String(src.body);
-        card.appendChild(bBox);
+        // 節の一覧は読めているのに同じ id が無いときは、ボタンにしない
+        if (!foundSec) continue;
+        labelText = String(foundSec.heading || '');
       }
-
-      var extLink = String(src.externalLink || '').trim();
-      if (extLink.indexOf(HTTPS_SCHEME) === 0) {
-        var aBtn = document.createElement('a');
-        aBtn.href = extLink;
-        aBtn.target = '_blank';
-        aBtn.rel = 'noopener';
-        aBtn.className = 'btn btn-secondary';
-        aBtn.textContent = formatPortalUiLabel('q_photo_guide');
-        card.appendChild(aBtn);
-      } else if (src.sectionId) {
-        var sBtn = document.createElement('button');
-        sBtn.type = 'button';
-        sBtn.className = 'btn btn-secondary';
-        sBtn.textContent = formatPortalUiLabel('q_photo_guide');
-        sBtn.addEventListener('click', function() {
-          portalState.guideReturnView = returnViewName;
-          showSection(src.sectionId);
-        });
-        card.appendChild(sBtn);
-      }
-
-      wrap.appendChild(card);
-    })(list[i]);
+      var secBtn = document.createElement('button');
+      secBtn.type = 'button';
+      secBtn.className = 'btn btn-outline btn-left';
+      secBtn.textContent = labelText;
+      secBtn.addEventListener('click', makePortalSourceClickHandler(returnViewName, sectionIdStr));
+      wrap.appendChild(secBtn);
+      buttonCount++;
+    } else if (extLink.indexOf(HTTPS_SCHEME) === 0) {
+      var extBtn = document.createElement('a');
+      extBtn.href = extLink;
+      extBtn.target = '_blank';
+      extBtn.rel = 'noopener';
+      extBtn.className = 'btn btn-outline btn-left';
+      extBtn.textContent = String(src.heading || '') || formatPortalUiLabel('q_photo_guide');
+      wrap.appendChild(extBtn);
+      buttonCount++;
+    }
   }
 
+  if (buttonCount === 0) return null;
   return wrap;
 }
 
-function renderPortalAnswerCard(hostEl, ansData, returnViewName) {
+// もとになった節のボタンを押したときの動き（戻り先の画面を覚えてから節を開く）
+function makePortalSourceClickHandler(returnViewName, sectionIdStr) {
+  return function() {
+    portalState.guideReturnView = returnViewName;
+    showSection(sectionIdStr);
+  };
+}
+
+// 困ったときの答えが「答え」の種類か（この4つのときだけ、書く欄を空にして隠す）
+function isHelpFinalAnswerKind(kind) {
+  return kind === 'ai' || kind === 'faq' || kind === 'related' || kind === 'tax';
+}
+
+// 答えが出たあとの困ったとき：書く欄を空にして隠し、［別の質問をする］を出す
+function enterHelpAnsweredState(shouldScroll) {
+  var inp = document.getElementById('inp-help-question');
+  var wrap = document.getElementById('help-ask-wrap');
+  var againBtn = document.getElementById('btn-help-again');
+  var statusBox = document.getElementById('help-q-status-box');
+  var hostEl = document.getElementById('help-answer-host');
+  if (inp) inp.value = '';
+  if (wrap) wrap.hidden = true;
+  if (statusBox) {
+    statusBox.textContent = '';
+    statusBox.hidden = true;
+  }
+  if (againBtn) {
+    againBtn.textContent = formatPortalUiLabel('q_again');
+    againBtn.hidden = false;
+  }
+  portalState.helpAnswered = true;
+  if (shouldScroll === true && hostEl && typeof hostEl.scrollIntoView === 'function') {
+    hostEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// ［別の質問をする］：答えを消して、書く欄を元に戻す（自動でフォーカスしない）
+function resetHelpAskState() {
+  var inp = document.getElementById('inp-help-question');
+  var wrap = document.getElementById('help-ask-wrap');
+  var againBtn = document.getElementById('btn-help-again');
+  var statusBox = document.getElementById('help-q-status-box');
+  var hostEl = document.getElementById('help-answer-host');
+  clearPortalElement(hostEl);
+  if (wrap) wrap.hidden = false;
+  if (inp) inp.value = '';
+  if (statusBox) {
+    statusBox.textContent = '';
+    statusBox.hidden = true;
+  }
+  if (againBtn) againBtn.hidden = true;
+  portalState.hasShownAnswerInHelp = false;
+  portalState.helpAnswered = false;
+  window.scrollTo(0, 0);
+}
+
+// opts.helpMode：'ask'（質問の答え・新しい答えなので画面を動かす）／'last'（前回の答え・画面は動かさない）／
+// 'faq'（困ったとき内のよくある質問の答え・書く欄は触らない）。戻り先が help でない／省略のときはカードだけ
+function renderPortalAnswerCard(hostEl, ansData, returnViewName, opts) {
   if (!hostEl) return;
   clearPortalElement(hostEl);
   if (!ansData) return;
@@ -1742,7 +2042,7 @@ function renderPortalAnswerCard(hostEl, ansData, returnViewName) {
             return;
           }
           if (mRes && mRes.reasonKey === 'denied') {
-            removePortalStorage(PORTAL_KEY_STORAGE);
+            clearPortalBuyerData();
             showPortalLoginView();
             return;
           }
@@ -1781,6 +2081,12 @@ function renderPortalAnswerCard(hostEl, ansData, returnViewName) {
   }
 
   hostEl.appendChild(wrap);
+
+  // 「答え」（ai・faq・related・tax）のときだけ、書く欄を空にして隠す。それ以外はカードだけ
+  var helpMode = (opts && typeof opts.helpMode === 'string') ? opts.helpMode : '';
+  if (returnViewName === 'help' && (helpMode === 'ask' || helpMode === 'last') && isHelpFinalAnswerKind(ansData.kind)) {
+    enterHelpAnsweredState(helpMode === 'ask');
+  }
 }
 
 function updatePortalRemainingBox(remainingVal) {
@@ -1819,13 +2125,13 @@ function handleAuthenticatedFaqClick(faqItem, targetViewName) {
         text: (res && res.text) ? res.text : getPortalScreenText('answer_error'),
         sources: [],
         recordId: (res && res.recordId) ? res.recordId : ''
-      }, targetViewName);
+      }, targetViewName, { helpMode: 'faq' });
       return;
     }
 
     if (res.kind === 'noaccess') {
       if (statusBox) statusBox.hidden = true;
-      removePortalStorage(PORTAL_KEY_STORAGE);
+      clearPortalBuyerData();
       showPortalLoginView();
       return;
     }
@@ -1849,7 +2155,7 @@ function handleAuthenticatedFaqClick(faqItem, targetViewName) {
       text: res.text,
       sources: res.sources || [],
       recordId: res.recordId || ''
-    }, targetViewName);
+    }, targetViewName, { helpMode: 'faq' });
     if (hostEl && typeof hostEl.scrollIntoView === 'function') {
       hostEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1881,15 +2187,22 @@ function openPortalFaqView() {
 function openPortalHelpView() {
   stopPortalBusyTimer();
   var headEl = document.getElementById('help-view-heading');
+  var hintEl = document.getElementById('help-question-hint');
   var noticeEl = document.getElementById('help-question-notice');
   var qInp = document.getElementById('inp-help-question');
   var qBtn = document.getElementById('btn-help-send');
+  var againBtn = document.getElementById('btn-help-again');
   var faqHead = document.getElementById('help-faq-heading');
 
   if (headEl) headEl.textContent = formatPortalUiLabel('home_help');
+  if (hintEl) hintEl.textContent = getPortalScreenText('question_hint');
   if (noticeEl) noticeEl.textContent = getPortalScreenText('question_notice');
   if (qInp) qInp.placeholder = formatPortalUiLabel('q_ph');
-  if (qBtn) qBtn.textContent = formatPortalUiLabel('q_send');
+  if (qBtn) {
+    qBtn.textContent = formatPortalUiLabel('q_send');
+    if (!portalState.buyerReady) qBtn.disabled = true;
+  }
+  if (againBtn) againBtn.textContent = formatPortalUiLabel('q_again');
   if (faqHead) faqHead.textContent = formatPortalUiLabel('home_faq');
 
   renderPortalFaqList(document.getElementById('help-faq-container'), true, 'help');
@@ -1900,12 +2213,18 @@ function openPortalHelpView() {
     portalState.lastAnswerLoaded = true;
     portalRun('getLastAnswer', [portalState.activeKey], function(lastRes) {
       if (lastRes && !lastRes.ok && lastRes.reasonKey === 'denied') {
-        removePortalStorage(PORTAL_KEY_STORAGE);
+        clearPortalBuyerData();
         showPortalLoginView();
         return;
       }
       if (portalState.hasShownAnswerInHelp) return;
       if (lastRes && lastRes.ok && !lastRes.none) {
+        // 書いている途中（フォーカスがある・1文字でも入っている）や質問を送っている最中は、前回の答えを出さない
+        var lastInp = document.getElementById('inp-help-question');
+        var isFocused = Boolean(lastInp) && document.activeElement === lastInp;
+        var hasTyped = Boolean(lastInp) && String(lastInp.value || '').length > 0;
+        if (isFocused || hasTyped || portalState.isAskingQuestion) return;
+        portalState.hasShownAnswerInHelp = true;
         renderPortalAnswerCard(document.getElementById('help-answer-host'), {
           question: lastRes.question || '',
           kind: lastRes.kind,
@@ -1914,7 +2233,7 @@ function openPortalHelpView() {
           recordId: lastRes.recordId || '',
           resolved: lastRes.resolved || '',
           sentToOperator: Boolean(lastRes.sentToOperator)
-        }, 'help');
+        }, 'help', { helpMode: 'last' });
       }
     }, function() {
       // 直近の記録取得に失敗しても入力操作はそのまま行えるようにする
@@ -1944,7 +2263,7 @@ function retryAskOrGiveUp_(questionText, requestId, qBtn, statusBox, hostEl, noR
     text: getPortalScreenText('answer_error'),
     sources: [],
     recordId: requestId
-  }, 'help');
+  }, 'help', { helpMode: 'ask' });
 }
 
 function sendAskQuestionRequest(questionText, requestId) {
@@ -1967,7 +2286,7 @@ function sendAskQuestionRequest(questionText, requestId) {
 
     if (res && res.ok && res.kind === 'noaccess') {
       if (statusBox) statusBox.hidden = true;
-      removePortalStorage(PORTAL_KEY_STORAGE);
+      clearPortalBuyerData();
       showPortalLoginView();
       return;
     }
@@ -1999,7 +2318,7 @@ function sendAskQuestionRequest(questionText, requestId) {
       text: resolvedText,
       sources: (res && Array.isArray(res.sources)) ? res.sources : [],
       recordId: (res && res.recordId) ? res.recordId : requestId
-    }, 'help');
+    }, 'help', { helpMode: 'ask' });
   }, function(failInfo) {
     var failReason = (failInfo && typeof failInfo.reason === 'string') ? failInfo.reason : '';
     var noRetry = (failReason === 'unknown_fn' || failReason === 'bad_request' || failReason === 'not_ready');
@@ -2008,6 +2327,7 @@ function sendAskQuestionRequest(questionText, requestId) {
 }
 
 function handlePortalQuestionSendClick() {
+  if (!portalState.buyerReady) return;
   if (portalState.isAskingQuestion || portalState.isAskingFaq) return;
   var inp = document.getElementById('inp-help-question');
   var qBtn = document.getElementById('btn-help-send');
@@ -2114,6 +2434,15 @@ function bindPortalStaticEvents() {
 
   var btnHelpSend = document.getElementById('btn-help-send');
   if (btnHelpSend) btnHelpSend.addEventListener('click', handlePortalQuestionSendClick);
+
+  var btnHelpAgain = document.getElementById('btn-help-again');
+  if (btnHelpAgain) btnHelpAgain.addEventListener('click', resetHelpAskState);
+
+  var btnHomeReload = document.getElementById('btn-home-reload');
+  if (btnHomeReload) btnHomeReload.addEventListener('click', reloadPortal);
+
+  var btnPreparingReload = document.getElementById('btn-preparing-reload');
+  if (btnPreparingReload) btnPreparingReload.addEventListener('click', reloadPortal);
 }
 
 function initPortalPage() {
@@ -2159,33 +2488,264 @@ function initPortalPage() {
   portalState.initS = params.s;
   portalState.initV = params.v;
 
+  // 端末の判定と初回の案内は、起動時に1回だけ決める
+  portalState.copyBlocked = isPortalPhoneOrTablet();
+  portalState.firstBoxPending = !readPortalStorage(PORTAL_SEEN_STORAGE);
+
+  var candidateKey = portalState.initK ? portalState.initK : readPortalStorage(PORTAL_KEY_STORAGE);
+  portalState.openKey = candidateKey;
+
+  // 端末の覚えが使えれば、通信を待たずに先に画面を出す（そのあとも必ず1回、結果を取りに行く）
+  var cache = readPortalCache(candidateKey);
+  var usedCache = applyPortalCacheFirstPaint(cache, candidateKey);
+  portalState.openUsedCache = usedCache;
+
+  callOpenPortal(candidateKey, usedCache);
+}
+
+// 「準備中です」の画面。withReload が真のときは、読み込めなかった文と［もう一度読み込む］を出す
+function showPortalPreparingView(withReload) {
+  var titleEl = document.getElementById('portal-title');
+  if (titleEl) titleEl.hidden = true;
+  var prepEl = document.getElementById('preparing-text');
+  if (prepEl) prepEl.textContent = withReload ? formatPortalUiLabel('open_fail') : formatPortalUiLabel('preparing');
+  var reloadBtn = document.getElementById('btn-preparing-reload');
+  if (reloadBtn) {
+    reloadBtn.textContent = formatPortalUiLabel('reload');
+    reloadBtn.hidden = !withReload;
+    reloadBtn.disabled = (portalState.isReloading === true);
+  }
+  switchPortalView('preparing');
+  renderPortalFooter();
+}
+
+// 覚えで先に画面を出す。出せたら真。合鍵なし→入れない画面、合鍵あり→ホームの枠（まだ押せない・お名前なし）
+function applyPortalCacheFirstPaint(cache, candidateKey) {
+  if (!cache) return false;
+  portalState.publicInfo = cache.info;
+  portalState.faqs = cache.faqs;
+  if (candidateKey && Array.isArray(cache.sections)) {
+    portalState.sections = cache.sections;
+    portalState.sectionsLoaded = true;
+    portalState.sectionsFromCache = true;
+  }
+  if (!candidateKey) {
+    showPortalLoginView();
+    return true;
+  }
+  portalState.menu = PORTAL_DEFAULT_MENU.slice();
+  portalState.framed = true;
+  showPortalHomeView();
+  return true;
+}
+
+// 裏への入口は1回の呼び出し。古い入口（openPortal が無い）のときだけ今までの4回の道へ
+function callOpenPortal(candidateKey, usedCache) {
+  portalRun('openPortal', [candidateKey || ''], function(res) {
+    applyOpenPortalResult(res, candidateKey, usedCache);
+  }, function(failInfo) {
+    if (failInfo && failInfo.reason === 'unknown_fn') {
+      legacyOpenPortal(candidateKey, usedCache);
+      return;
+    }
+    applyOpenPortalFailure(candidateKey, usedCache);
+  });
+}
+
+// 読み込めなかったとき：この回は押せないまま。覚えの枠があれば枠のまま、無ければ「準備中」の画面で［もう一度読み込む］
+function applyOpenPortalFailure(candidateKey, usedCache) {
+  portalState.buyerReady = false;
+  portalState.openFailed = true;
+  portalState.isReloading = false;
+  if (usedCache && !candidateKey) {
+    // 覚えで出した「入れない画面」はそのまま使える
+    return;
+  }
+  if (portalState.framed) {
+    if (portalState.currentView === 'home') updatePortalBuyerLock();
+    return;
+  }
+  showPortalPreparingView(true);
+}
+
+// 結果が届いたとき
+function applyOpenPortalResult(res, candidateKey, usedCache) {
+  if (!res || res.ok !== true || !res.info || typeof res.info !== 'object') {
+    applyOpenPortalFailure(candidateKey, usedCache);
+    return;
+  }
+  var info = res.info;
+  if (info.ok !== true) {
+    if (info.reasonKey === 'call_names_missing') {
+      portalState.publicInfo = info;
+      portalState.buyerReady = false;
+      portalState.openFailed = false;
+      portalState.isReloading = false;
+      portalState.framed = false;
+      removePortalStorage(PORTAL_CACHE_STORAGE);
+      showPortalPreparingView(false);
+      return;
+    }
+    applyOpenPortalFailure(candidateKey, usedCache);
+    return;
+  }
+
+  var enterRes = (res.enter && typeof res.enter === 'object') ? res.enter : null;
+  var enterIsOk = Boolean(enterRes) && enterRes.status === 'ok';
+  if (enterRes && !enterIsOk && enterRes.reasonKey === 'error') {
+    // 裏側の一時的な失敗。合鍵は消さない
+    applyOpenPortalFailure(candidateKey, usedCache);
+    return;
+  }
+
+  portalState.openFailed = false;
+  portalState.isReloading = false;
+  var faqsRes = res.faqs;
+  var newFaqs = (faqsRes && faqsRes.ok === true && Array.isArray(faqsRes.faqs)) ? faqsRes.faqs : portalState.faqs;
+  var newSig = JSON.stringify([info, newFaqs]);
+  var sameLogin = (portalState.currentView === 'login' && portalState.renderSig === newSig);
+  portalState.publicInfo = info;
+  portalState.faqs = newFaqs;
+
+  if (enterIsOk) {
+    applyOpenPortalEnterOk(res, enterRes, candidateKey, info, newFaqs);
+    return;
+  }
+
+  // 入れない（合鍵なし・無効）：公開の情報とよくある質問だけを覚える
+  portalState.buyerReady = false;
+  portalState.authenticated = false;
+  portalState.sections = [];
+  portalState.sectionsLoaded = false;
+  if (enterRes) {
+    clearPortalBuyerData();
+  }
+  portalState.sectionsFromCache = false;
+  portalState.framed = false;
+  writePortalCache(candidateKey, info, newFaqs, null);
+  if (sameLogin) {
+    renderPortalHeading();
+    return;
+  }
+  showPortalLoginView();
+}
+
+// 入れたとき：お名前・メニュー・MF の状態は画面の中だけに持つ（端末には覚えない）
+function applyOpenPortalEnterOk(res, enterRes, candidateKey, info, newFaqs) {
+  portalState.activeKey = candidateKey;
+  portalState.authenticated = true;
+  portalState.buyerName = String(enterRes.name || '').trim();
+  portalState.menu = Array.isArray(enterRes.menu) ? enterRes.menu : PORTAL_DEFAULT_MENU.slice();
+  portalState.mfOption = Boolean(enterRes.mfOption);
+  portalState.buyerReady = true;
+  writePortalStorage(PORTAL_KEY_STORAGE, candidateKey);
+
+  var secRes = res.sections;
+  var sectionsForCache = null;
+  if (secRes && secRes.ok === true && Array.isArray(secRes.sections)) {
+    portalState.sections = secRes.sections;
+    portalState.sectionsLoaded = true;
+    portalState.sectionsFromCache = false;
+    sectionsForCache = secRes.sections;
+  } else if (portalState.sectionsFromCache && Array.isArray(portalState.sections)) {
+    // 使い方の読み込みだけ失敗：覚えの節を残して使う
+    sectionsForCache = portalState.sections;
+  } else {
+    portalState.sections = [];
+    portalState.sectionsLoaded = false;
+  }
+  writePortalCache(candidateKey, info, newFaqs, sectionsForCache);
+  afterPortalBuyerReady();
+}
+
+// 買った人として入れたあとの画面の動き。操作中の画面は作り直さない
+function afterPortalBuyerReady() {
+  renderPortalHeading();
+  var viewNow = portalState.currentView;
+  if (viewNow === 'home') {
+    if (!portalState.routed) {
+      routePortalAfterEnter();
+    } else {
+      showPortalHomeView();
+    }
+    return;
+  }
+  if (viewNow === 'loading' || viewNow === 'preparing' || viewNow === 'login') {
+    routePortalAfterEnter();
+    return;
+  }
+  portalState.routed = true;
+  if (viewNow === 'guide' && portalState.guideMode === 'list') {
+    renderPortalGuideList();
+  }
+  if (viewNow === 'faq') {
+    renderPortalFaqList(document.getElementById('faq-auth-container'), true, 'faq');
+  }
+  updatePortalBuyerLock();
+}
+
+// 入ったあとの行き先（?s= の節が先・無ければ ?v=help で困ったとき・それ以外はホーム）。1回だけ動く
+function routePortalAfterEnter() {
+  portalState.routed = true;
+  ensurePortalSectionsLoaded(function(canProceed) {
+    if (!canProceed) return;
+    var sectionFound = false;
+    if (portalState.initS && Array.isArray(portalState.sections)) {
+      for (var si = 0; si < portalState.sections.length; si++) {
+        if (portalState.sections[si] && portalState.sections[si].id === portalState.initS) {
+          sectionFound = true;
+          break;
+        }
+      }
+    }
+    if (portalState.initS && (sectionFound || portalState.initV !== 'help')) {
+      showSection(portalState.initS);
+    } else if (portalState.initV === 'help') {
+      openPortalHelpView();
+    } else {
+      showPortalHomeView();
+    }
+  });
+}
+
+// ［もう一度読み込む］：ページの再読み込みではなく、入口の呼び出しを1回やり直すだけ
+function reloadPortal() {
+  if (portalState.isReloading) return;
+  portalState.isReloading = true;
+  if (portalState.framed && portalState.currentView === 'home') {
+    updatePortalBuyerLock();
+  } else if (portalState.currentView === 'preparing') {
+    var prepEl = document.getElementById('preparing-text');
+    if (prepEl) prepEl.textContent = formatPortalUiLabel('home_pending');
+    var reloadBtn = document.getElementById('btn-preparing-reload');
+    if (reloadBtn) reloadBtn.disabled = true;
+  }
+  callOpenPortal(portalState.openKey, portalState.openUsedCache);
+}
+
+// 古い入口（openPortal が無い）のときの、今までの4回の道（getPublicInfo・getFaqList → enter → getSections）
+function legacyOpenPortal(candidateKey, usedCache) {
   var gotInfo = false;
   var gotFaqs = false;
 
   function proceedWhenInitialReady() {
     if (!gotInfo || !gotFaqs) return;
+    portalState.openFailed = false;
+    portalState.isReloading = false;
 
     var info = portalState.publicInfo;
     if (info && !info.ok && info.reasonKey === 'call_names_missing') {
-      var titleHide = document.getElementById('portal-title');
-      if (titleHide) titleHide.hidden = true;
-      switchPortalView('preparing');
-      renderPortalFooter();
+      portalState.framed = false;
+      removePortalStorage(PORTAL_CACHE_STORAGE);
+      showPortalPreparingView(false);
       return;
     }
 
-    var titleEl = document.getElementById('portal-title');
-    var portalName = (info && info.callNames && info.callNames['専用ページの名前'])
-      ? String(info.callNames['専用ページの名前']).trim()
-      : '';
-    if (titleEl && portalName) {
-      titleEl.textContent = portalName;
-      document.title = portalName;
-      titleEl.hidden = false;
-    }
+    renderPortalHeading();
 
-    var candidateKey = portalState.initK ? portalState.initK : readPortalStorage(PORTAL_KEY_STORAGE);
     if (!candidateKey) {
+      portalState.framed = false;
+      if (info && info.ok === true) writePortalCache(candidateKey, info, portalState.faqs, null);
       showPortalLoginView();
       return;
     }
@@ -2195,56 +2755,49 @@ function initPortalPage() {
         portalState.activeKey = candidateKey;
         portalState.authenticated = true;
         portalState.buyerName = String(enterRes.name || '').trim();
-        portalState.menu = Array.isArray(enterRes.menu) ? enterRes.menu : ['copy', 'guide', 'faq', 'help', 'mf'];
+        portalState.menu = Array.isArray(enterRes.menu) ? enterRes.menu : PORTAL_DEFAULT_MENU.slice();
         portalState.mfOption = Boolean(enterRes.mfOption);
+        portalState.buyerReady = true;
+        portalState.sectionsLoaded = false;
+        portalState.sectionsFromCache = false;
         writePortalStorage(PORTAL_KEY_STORAGE, candidateKey);
 
         ensurePortalSectionsLoaded(function(canProceed) {
           if (!canProceed) return;
-          // 節の指定（s）が有効ならそれが先。無い・有効でないときだけ、v=help で「困ったとき」を開く
-          var sectionFound = false;
-          if (portalState.initS && Array.isArray(portalState.sections)) {
-            for (var si = 0; si < portalState.sections.length; si++) {
-              if (portalState.sections[si] && portalState.sections[si].id === portalState.initS) {
-                sectionFound = true;
-                break;
-              }
-            }
+          if (info && info.ok === true) {
+            var secForCache = (Array.isArray(portalState.sections) && portalState.sections.length > 0) ? portalState.sections : null;
+            writePortalCache(candidateKey, info, portalState.faqs, secForCache);
           }
-          if (portalState.initS && (sectionFound || portalState.initV !== 'help')) {
-            showSection(portalState.initS);
-          } else if (portalState.initV === 'help') {
-            openPortalHelpView();
-          } else {
-            showPortalHomeView();
-          }
+          afterPortalBuyerReady();
         });
         return;
       }
 
-      removePortalStorage(PORTAL_KEY_STORAGE);
+      portalState.framed = false;
+      clearPortalBuyerData();
       showPortalLoginView();
     }, function() {
+      portalState.framed = false;
       showPortalLoginView();
     });
   }
 
   portalRun('getPublicInfo', [], function(infoRes) {
-    portalState.publicInfo = infoRes || null;
+    portalState.publicInfo = infoRes || (usedCache ? portalState.publicInfo : null);
     gotInfo = true;
     proceedWhenInitialReady();
   }, function() {
-    portalState.publicInfo = null;
+    portalState.publicInfo = usedCache ? portalState.publicInfo : null;
     gotInfo = true;
     proceedWhenInitialReady();
   });
 
   portalRun('getFaqList', [], function(faqRes) {
-    portalState.faqs = (faqRes && faqRes.ok && Array.isArray(faqRes.faqs)) ? faqRes.faqs : [];
+    portalState.faqs = (faqRes && faqRes.ok && Array.isArray(faqRes.faqs)) ? faqRes.faqs : (usedCache ? portalState.faqs : []);
     gotFaqs = true;
     proceedWhenInitialReady();
   }, function() {
-    portalState.faqs = [];
+    portalState.faqs = usedCache ? portalState.faqs : [];
     gotFaqs = true;
     proceedWhenInitialReady();
   });
