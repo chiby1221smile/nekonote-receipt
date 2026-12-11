@@ -5,10 +5,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>レシート整理シート 利用規約</title>
+<meta name="description" content="レシート整理シートの利用規約です。対象・支払い・返金・禁止事項・サポートの範囲を定めています。">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
+<style>
+html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f2;color:#1d1d1f;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.95;overflow-wrap:anywhere}
+.top{display:flex;align-items:center;min-height:64px;padding:0 max(20px,calc((100% - 760px)/2 + 20px));background:#0a0a1a;border-bottom:1px solid #3a3a6a}
+.brand{display:flex;align-items:center;gap:12px;margin:0;font-weight:800;color:#f3f2ee;white-space:nowrap}
+.brand::before,.mark{content:"";flex:none;display:block;width:14px;height:14px;border-radius:3px;background:#f5b800}
+.brand a{color:#f3f2ee;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 72px}
+h1{margin:0 0 16px;font-size:32px;font-weight:800;line-height:1.4}
+.updated{margin:0 0 32px;color:#5a5a60}
+h2{margin:56px 0 16px;padding-top:32px;border-top:1px solid #d9d7cf;font-size:24px;font-weight:800;line-height:1.5}
+h3{margin:32px 0 12px;font-size:20px;font-weight:700;line-height:1.5}
+p,ul,ol{margin:0 0 16px}
+ul,ol{padding-left:1.6em}
+li{margin:0 0 6px}
+a{color:#1d1d1f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid #1d1d1f;outline-offset:3px}
+.toc{margin:0 0 24px;padding:20px 24px 8px;border:1px solid #dcdad2;border-radius:12px;background:#fff}
+.toc p{margin:0 0 8px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0;border-top:1px solid #dcdad2}
+.toc li:first-child{border-top:0}
+.toc a{display:flex;align-items:center;min-height:44px;color:#1d1d1f;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance;line-break:strict}
+@media (min-width:700px){.toc ul{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.toc li:nth-child(2){border-top:0}}
+table{width:100%;margin:0 0 24px;border-collapse:collapse;border:1px solid #dcdad2;background:#fff}
+th,td{padding:12px 14px;border:1px solid #dcdad2;text-align:left;vertical-align:top}
+th{background:#efede6;font-weight:700}
+.foot{background:#06060f;border-top:1px solid #3a3a6a;color:#a8a8cc;font-size:13px}
+.foot-in{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto;padding:24px 20px}
+.foot p{margin:0}
+.foot-brand{font-weight:700;color:#f3f2ee}
+.foot-brand::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:2px;background:#f5b800}
+.foot-seller{display:block;font-weight:400;color:#a8a8cc}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot a{display:inline-flex;align-items:center;min-height:32px;color:#a8a8cc}
+@media (min-width:900px){.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;max-width:1000px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}}
+@media (max-width:600px){.wrap{padding:36px 20px 56px}table.stack{border:0;background:transparent}table.stack,.stack tbody,.stack tr,.stack th,.stack td{display:block;width:100%}.stack thead{display:none}.stack tr{margin:0 0 12px;border:1px solid #dcdad2;border-radius:8px;overflow:hidden;background:#fff}.stack th{border:0}.stack td{border:0;border-top:1px solid #dcdad2}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#5a5a60}}
+</style>
 </head>
-<body style="font-family:sans-serif;font-size:16px;line-height:1.7;padding:24px">
-<p>利用規約は準備中です。</p>
+<body>
+<header class="top"><p class="brand"><a href="/">レシート整理シート</a></p></header>
+<main class="wrap">
+<h1>利用規約：レシート整理シート</h1>
+<p class="updated">最終更新：2026年12月11日</p>
+<nav class="toc" aria-label="目次"><p><strong>目次</strong></p>
+<ul>
+<li><a href="#preamble">前文</a></li>
+<li><a href="#art1">第1条（対象）</a></li>
+<li><a href="#art2">第2条（動作の前提）</a></li>
+<li><a href="#art3">第3条（データの扱い）</a></li>
+<li><a href="#art4">第4条（読み取りの鍵と料金）</a></li>
+<li><a href="#art5">第5条（税金・会計の判断）</a></li>
+<li><a href="#art6">第6条（保証と免責）</a></li>
+<li><a href="#art7">第7条（マネーフォワードについて）</a></li>
+<li><a href="#art8">第8条（代金・支払い）</a></li>
+<li><a href="#art9">第9条（返金）</a></li>
+<li><a href="#art10">第10条（禁止事項）</a></li>
+<li><a href="#art11">第11条（サポートの範囲と返信）</a></li>
+<li><a href="#art12">第12条（機能の変更・提供の終了）</a></li>
+<li><a href="#art13">第13条（規約の変更）</a></li>
+<li><a href="#art14">第14条（準拠法・管轄）</a></li>
+<li><a href="#seller">販売元</a></li>
+</ul>
+</nav>
+
+<h2 id="preamble">前文</h2>
+<p>この利用規約（以下「本規約」）は、ネコノテ（以下「販売元」）が販売する「レシート整理シート」とそのオプションの利用条件を定めるものです。<br>「レシート整理シート」を購入した方（以下「お客さま」）は本規約に同意したものとします。</p>
+
+<h2 id="art1">第1条（対象）</h2>
+<p>本規約は次の商品・サービス（以下「本商品」）に適用します。2から4はオプションです。</p>
+<ol>
+<li><strong>レシート整理シート（本体）</strong>：Googleスプレッドシートで提供するシート一式と使い方の案内です。買い切りの商品です。1つのご購入で、ご本人の事業に使えます。ご家族など別の方が使うときは、別にお申し込みください。</li>
+<li><strong>初期設定サポート</strong>：画面を共有しながらレシート整理シートの初期設定を一緒に進めるサービスです。回数は1回、時間は60分までです。</li>
+<li><strong>MF自動送信サポート</strong>：マネーフォワード クラウド確定申告へ送るための「送るシート」を提供し、画面を共有しながらマネーフォワードの準備を手伝うサービスです。回数は1回、時間は60分までです。</li>
+<li><strong>サポートセット</strong>：初期設定サポートとMF自動送信サポートを合わせた内容です。</li>
+</ol>
+
+<h2 id="art2">第2条（動作の前提）</h2>
+<ol>
+<li>本商品はお客さまご自身のGoogleアカウントとGoogleドライブ上で動きます。シートのコピーもご自身のGoogleドライブに作られます。</li>
+<li>写真を送る機能は、シートのメニュー「はじめに」の手順で写真を送るアプリを使える状態にしたあとに使えます。</li>
+<li>本商品はレシート・領収書を読み取ってシートに並べ、確認した内容を会計ソフトに取り込むためのファイルにまとめる道具です。会計ソフトを使わない場合は科目ごとの合計をシートで確かめられます。</li>
+<li>Google・マネーフォワード・freee・弥生などの外部サービスで仕様・料金・画面に変更があると、本商品の動きが変わったり使えなくなったりすることがあります。</li>
+</ol>
+
+<h2 id="art3">第3条（データの扱い）</h2>
+<ol>
+<li>写真・読み取り結果・シートの内容はお客さまのGoogleドライブにあります。販売元はこれらを預かりません。</li>
+<li>販売元が受け取る情報と個人情報の扱いはプライバシーポリシー（<a href="https://receipt.nekonote.help/privacy/" rel="noopener">https://receipt.nekonote.help/privacy/</a>）に定めるとおりです。</li>
+<li>シートや写真の消失・破損について、販売元は復旧の義務を負いません。大切なものはお客さまご自身でバックアップを取って保管してください。</li>
+</ol>
+
+<h2 id="art4">第4条（読み取りの鍵と料金）</h2>
+<ol>
+<li>写真の読み取りにはGoogleのページで作る「読み取りの鍵」が必要です。鍵はお客さまご自身で作ってシートに貼ってください。販売元は鍵を代わりに作ったり預かったりしません。</li>
+<li>読み取りは無料の枠で使えます。無料の枠には1日の上限があります。上限の数はGoogleが決めていて、変わることがあります。上限に達した日の残りはGoogleの1日の数え直しのあとに自動で読み取ります。</li>
+<li>無料の枠で送った写真とAIの返答はGoogleのサービス改善に使われたり人に読まれたりすることがあります。お客さまはこの点に同意したうえで利用してください。</li>
+<li>有料の枠を使う場合はGoogleが定める料金がかかることがあります。この料金はお客さまとGoogleのあいだで発生するものです。</li>
+<li>読み取りに使うGoogleのAIが新しいものに替わり、シートの「設定」にあるAIの名前が使えなくなったときは、販売元が新しい名前をメールでお知らせします。お客さまはそのお知らせに従って「設定」にあるAIの名前を書き換えてください。</li>
+<li>読み取り機能の提供・仕様・料金はGoogleが決めます。販売元はこれらを変更できません。</li>
+</ol>
+
+<h2 id="art5">第5条（税金・会計の判断）</h2>
+<ol>
+<li>販売元は、経費になるか・何費にするか・消費税の扱い・申告の方法といった税金の判断には答えません。税務署や税理士などにご相談ください。</li>
+<li>読み取り結果の科目はAIによる仮の振り分けです。最終的な判断はお客さまご自身で行ってください。</li>
+<li>本商品は会計ソフトの代わりではありません。会計ソフトへの取り込みはお客さまご自身で行ってください。</li>
+<li>本商品は電子帳簿保存法のスキャナ保存には対応していません。紙のレシート・領収書の原本はお客さまご自身で保管してください。</li>
+</ol>
+
+<h2 id="art6">第6条（保証と免責）</h2>
+<ol>
+<li>本商品は現状のままで提供します。読み取りの正確さと申告の結果は保証しません。書き出すファイルは、マネーフォワード・freee・弥生（やよいの青色申告 オンライン）の取り込み形式に合わせて作ります。ただし、会計ソフト側の変更で取り込めなくなることがあります。</li>
+<li>Google・マネーフォワード・freee・弥生などの外部サービスの障害・仕様変更・停止によって生じた損害について、販売元は責任を負いません。</li>
+<li>販売元の責任は法律で認められる範囲に限ります。データの消失を含め、本商品の利用によってお客さまに生じた損害について、販売元は故意または重大な過失による場合を除き、賠償の額は支払った代金を上限とします。お客さまが消費者契約法上の消費者にあたり、この条の免責が法律上認められないときは、その範囲で販売元は免責されません。</li>
+<li>本商品が表示と明らかに異なる場合は、販売元が内容を直すか代金を返金します。</li>
+</ol>
+
+<h2 id="art7">第7条（マネーフォワードについて）</h2>
+<ol>
+<li>MF自動送信サポートにはマネーフォワード クラウド確定申告の有料プランが必要です。</li>
+<li>本商品はマネーフォワード社が提供・認定したものではありません。</li>
+<li>マネーフォワード側の変更やサーバメンテナンスなど、販売元では止められない理由により、送れない時間帯が生じたり送れなくなったりすることがあります。送る前の内容確認はお客さまご自身で行ってください。送った内容の訂正・削除はマネーフォワードの画面で行ってください。</li>
+</ol>
+
+<h2 id="art8">第8条（代金・支払い）</h2>
+<ol>
+<li>支払い方法はクレジットカードだけです。申し込みのときに、販売元が指定するStripeの決済画面から一括で支払います。</li>
+<li>オプションはレシート整理シート（本体）を購入したお客さまが申し込めます。本体を購入したときと同じメールアドレスで支払ってください。違うメールアドレスで支払った場合は、販売元からご連絡し、本体の購入を確認します。確認できないときは、オプションの代金を全額返金します。</li>
+<li>同じ内容を重ねて支払った場合は、重なった分を全額返金します。</li>
+</ol>
+
+<h2 id="art9">第9条（返金）</h2>
+<ol>
+<li><strong>レシート整理シート（本体）</strong>：購入者専用ページで「コピー用リンクを開く」を押すと返金の条件の画面が出ます。この画面で「開く」を押す前であれば期限なく返金します。「開く」を押したあとは返金できません。ただし本商品が表示と明らかに異なるときは販売元が内容を直すか代金を返金します。本体を返金するときは、まだ始まっていないオプションも一緒に全額返金します。</li>
+<li><strong>初期設定サポート</strong>：手伝いを始める前であれば税込11,000円を全額返金します。手伝いを始めたあとは返金できません。ただし本商品が表示と明らかに異なるときは販売元が内容を直すか代金を返金します。</li>
+<li><strong>MF自動送信サポート</strong>：「送るシートのコピー用リンクを開く」の次の画面で「開く」を押す前であれば期限なく税込11,000円を全額返金します。リンクを開いたあとは、サポートを受ける前にやめた場合も返金できません。画面を共有してマネーフォワードの準備を手伝った日から14日以内に、マネーフォワードの条件で使えなかったことを写真つきで販売元へご連絡いただいた場合に返金します。対象は、マネーフォワード クラウド確定申告の有料プランを契約していて、案内どおりに準備しても送れなかったときです。無料プランのときや、マネーフォワード側のサーバメンテナンスなど、販売元では止められない理由で送れなかったときは対象外です。</li>
+<li><strong>サポートセット</strong>：初期設定サポートの分は2と同じ条件で、MF自動送信サポートの分は3と同じ条件で返金します。初期設定サポートの手伝いを始める前で、送るシートの「開く」も押す前であればセット全額の税込16,500円を返金します。片方だけ受けて、もう片方を返金するときは、受けた方を単体の料金（税込11,000円）で計算し、差額の税込5,500円を返金します。</li>
+<li>「開く」を押したかどうかは販売元に残る日時の記録で確かめます。コピーを作り終えたかどうかは問いません。</li>
+<li>返金のお申し出は、お支払いに使ったメールアドレスから、「特定商取引法に基づく表記」のページに載せているメールアドレスへお送りください。写真もこちらへお送りください。返金できることを確かめてから10営業日以内にカードへの返金手続きをします。カード会社での反映はそのあとになります。カードに返金できないときは、販売元が指定する方法で返金します。</li>
+</ol>
+
+<h2 id="art10">第10条（禁止事項）</h2>
+<p>お客さまは次の行為をしてはいけません。</p>
+<ol>
+<li>本商品のシートやコピー、写真を送る仕組みを第三者に配る・売る・貸す・譲ること。</li>
+<li>シートを他の人と共有すること。人に見せるときは、書き出したファイルを渡してください。</li>
+<li>本商品の仕組み（メニューの動きを決めている部分）を書き換えたものを第三者に渡すこと。</li>
+<li>読み取りの鍵や、マネーフォワードに送るための「送る鍵」を他の人に見せたり渡したりすること。</li>
+<li>購入メールを他の方に転送したり、ご本人以外に購入メールのボタンを使わせたりすること。</li>
+<li>販売元や他のお客さまの運用を妨げること、または不正なアクセスをすること。</li>
+<li>法令や公序良俗に反する行為。</li>
+</ol>
+<p>お客さまがこれらに違反したと販売元が判断したときは、購入者専用ページに入れないようにするなど、本商品の利用を止めることがあります。お客さまのGoogleドライブにコピー済みのシートは販売元からは止められません。</p>
+
+<h2 id="art11">第11条（サポートの範囲と返信）</h2>
+<ol>
+<li>お問い合わせでは、使い方・設定・不具合について文章でお答えします。画面を共有して一緒に操作するのは、初期設定サポートとMF自動送信サポートだけです。</li>
+<li>第5条に定める税金の判断には答えません。お客さまのデータの復旧にも対応しません。初期設定サポートとMF自動送信サポートで手伝う範囲を除き、会計ソフトの操作や仕様、Google・マネーフォワードなど外部サービスの操作について詳しい説明はしません。</li>
+<li>お問い合わせは特定商取引法に基づく表記のページに記載したメールアドレスへお送りください。購入後は購入者専用ページの「困ったとき」またはシートのメニュー「お問い合わせ」からも行えます。</li>
+<li>返信の目安は3営業日です。</li>
+<li>初期設定サポートとMF自動送信サポートは、画面を共有しながら一緒に進めるサービスです。回数は1回、時間は60分までです。申し込みから3営業日以内に、販売元から日程のご連絡をします。画面を共有している間は、画面に出ているもの（シートの中身など）が販売元に見えます。販売元は録画も保存もしません。</li>
+<li>本商品の仕組みを書き換えたシートの不具合は、サポート・返金の対象外です。</li>
+</ol>
+
+<h2 id="art12">第12条（機能の変更・提供の終了）</h2>
+<ol>
+<li>Googleやマネーフォワードなどの仕様変更により、本商品の機能を変更または停止することがあります。その際は分かる範囲の内容をメールなどでお知らせします。</li>
+<li>本商品の提供を終了する場合は30日前までにメールでお知らせします。購入済みのシートはお客さまのGoogleドライブ内にあります。提供を終えたあとも、お手元のシートは使えます。購入者専用ページとお問い合わせは終わります。読み取りに使うGoogleのAIが終了すると、写真を読み取れなくなることがあります。提供を終えたあとは、AIの名前を変える案内が届きません。</li>
+</ol>
+
+<h2 id="art13">第13条（規約の変更）</h2>
+<ol>
+<li>販売元は必要に応じて本規約を変更することがあります。</li>
+<li>変更後の規約は、効く日を決めたうえで、その日より前にこのページに載せます。重要な変更はお客さまにメールでもお知らせします。</li>
+<li>規約の変更後も本商品を使い続けたときは、変更後の規約に同意したものとします。</li>
+</ol>
+
+<h2 id="art14">第14条（準拠法・管轄）</h2>
+<ol>
+<li>本規約は日本の法律に従って解釈します。</li>
+<li>本規約や本商品に関して紛争が生じたときは、お客さまの住所地を管轄する地方裁判所または簡易裁判所を第一審の管轄裁判所とします。</li>
+</ol>
+
+<h2 id="seller">販売元</h2>
+<ul>
+<li>販売元：ネコノテ（屋号）</li>
+<li>申し込みのページ：<a href="https://receipt.nekonote.help/" rel="noopener">https://receipt.nekonote.help/</a></li>
+<li>特定商取引法に基づく表記：<a href="https://nekonote.help/legal/tokushoho/" rel="noopener">https://nekonote.help/legal/tokushoho/</a></li>
+<li>プライバシーポリシー：<a href="https://receipt.nekonote.help/privacy/" rel="noopener">https://receipt.nekonote.help/privacy/</a></li>
+<li>お問い合わせ：特定商取引法に基づく表記のページに記載したメールアドレス。購入後は購入者専用ページの「困ったとき」またはシートのメニュー「お問い合わせ」からも送れます。</li>
+</ul>
+</main>
+<footer class="foot"><div class="foot-in">
+<p class="foot-brand">レシート整理シート<span class="foot-seller">販売元：ネコノテ（屋号）</span></p>
+<nav aria-label="ご案内"><a href="https://receipt.nekonote.help/#price" rel="noopener">料金・お申し込み</a><a href="https://nekonote.help/legal/tokushoho/" rel="noopener">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a></nav></div></footer>
 </body>
 </html>
