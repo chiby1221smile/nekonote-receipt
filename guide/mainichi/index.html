@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>レシート整理シート 使い方ガイド（毎日編）｜ネコノテ</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;
+    color:#1f2328;line-height:1.85;background:#fff;font-size:16px;
+    padding:36px 24px 72px;max-width:1000px;margin-inline:auto;
+  }
+  h1{font-size:26px;color:#fff;background:#4a6572;padding:20px 22px;border-radius:8px;line-height:1.5}
+  .sub{color:#5b6270;font-size:15px;margin:10px 0 28px}
+  h2{font-size:21px;margin:48px 0 14px;padding:0 0 8px;border-bottom:3px solid #4a6572}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{margin-bottom:12px}
+  ul,ol{padding-left:26px;margin-bottom:14px}
+  li{margin-bottom:8px}
+
+  .mark{position:relative;display:block}
+  .mark::after{content:'';position:absolute;inset:-5px;border:3px solid #e53935;border-radius:6px;pointer-events:none;z-index:4}
+  .mark-in::after{inset:1px}
+
+  .step{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;padding:28px 0;border-top:1px solid #e3e6ea}
+  .step:first-of-type{border-top:none}
+  .step-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:#e53935;color:#fff;font-size:18px;font-weight:700;margin-right:10px;flex:none}
+  .step-h{font-size:20px;font-weight:700;margin-bottom:12px;display:flex;align-items:center}
+  .step-h .t{flex:1}
+  .ok{background:#e8f5e9;padding:10px 14px;font-size:15px;margin-top:12px}
+  .ok b{color:#2e7d32}
+  .note{background:#fff8e1;padding:11px 15px;font-size:15px;margin-top:12px}
+  .note b{color:#b26a00}
+  .ng{color:#c0392b;font-weight:700}
+  .scr{color:#c0392b;font-weight:700}
+  .cap{font-size:13px;color:#6b7280;margin-top:7px;text-align:center}
+
+  table.t{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 18px}
+  table.t th,table.t td{border:1px solid #d7dbe0;padding:9px 11px;text-align:left;vertical-align:top}
+  table.t th{background:#f4f6f8;font-weight:700;white-space:nowrap}
+  table.t td.c{font-weight:700;background:#fafafa}
+
+  .gs{border:1px solid #c9ced6;border-radius:6px;overflow:hidden;background:#fff;container-type:inline-size;
+      box-shadow:0 2px 10px rgba(0,0,0,.14);font-size:12px;color:#202124;line-height:1.5}
+  .gs-name{padding:8px 12px 2px;font-size:14px;font-weight:600}
+  .gs-bar{display:flex;flex-wrap:nowrap;overflow:hidden;gap:.7em;padding:5px 12px 8px;font-size:clamp(7px,calc((100cqi - 34px) / 40),12.5px);color:#3c4043;border-bottom:1px solid #e8eaed}
+  .gs-bar .mi{white-space:nowrap}
+  .gs-bar .mi.on{background:#e8f0fe;border-radius:4px;padding:1px 7px;margin:-1px -3px;font-weight:700;color:#0b57d0}
+  .gs-drop{width:232px;background:#fff;border:1px solid #dadce0;border-radius:4px;
+           box-shadow:0 3px 10px rgba(0,0,0,.24);padding:6px 0;margin:8px 8px 10px auto;font-size:12.5px}
+  .gs-drop div{padding:7px 16px}
+  .gs-drop div.hl{background:#f1f3f4;font-weight:700}
+  .gs-grid{width:100%;border-collapse:collapse;table-layout:fixed}
+  .gs-grid th,.gs-grid td{border:1px solid #e0e0e0;padding:5px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .gs-grid thead th{background:#f8f9fa;color:#5f6368;font-weight:400;text-align:center;font-size:11px}
+  .gs-grid .rn{background:#f8f9fa;color:#5f6368;text-align:center;width:24px;font-size:11px}
+  .gs-grid .hd td{font-weight:700}
+  .gs-grid .num{text-align:right}
+  .gs-tabs{display:flex;gap:1px;padding:5px 6px 0;border-top:1px solid #e8eaed;background:#f8f9fa;font-size:clamp(7px,calc((100cqi - 20px) / 44.5),11.5px);flex-wrap:nowrap;overflow:hidden}
+  .gs-tabs span{padding:5px .55em;color:#5f6368;border-radius:4px 4px 0 0;white-space:nowrap}
+  .gs-tabs span.on{background:#fff;color:#0b57d0;font-weight:700}
+
+  .dlg{background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.22);border:1px solid #dadce0;
+       padding:18px 20px;font-size:13.5px;line-height:1.7}
+  .dlg .t{font-size:15px;font-weight:700;margin-bottom:9px}
+  .dlg .b{text-align:right;margin-top:14px;font-weight:700;color:#0b57d0}
+  .dlg .b em{font-style:normal;margin-left:22px}
+
+  .gc{border:1px solid #c9ced6;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14);font-size:13px}
+  .gc-head{padding:12px 16px;border-bottom:1px solid #e8eaed;font-size:15px;color:#3c4043}
+  .gc-body{display:flex}
+  .gc-side{width:44%;border-right:1px solid #e8eaed;padding:10px 0;font-size:12.5px;color:#3c4043}
+  .gc-side div{padding:6px 16px}
+  .gc-side div.on{background:#e8f0fe;color:#0b57d0;font-weight:700;border-radius:0 16px 16px 0;margin-right:10px}
+  .gc-main{flex:1;padding:14px 16px}
+  .gc-label{font-size:11px;color:#5f6368}
+  .gc-id{border:1px solid #dadce0;border-radius:4px;padding:8px 10px;font-size:12px;word-break:break-all;background:#f8f9fa;margin-top:4px}
+
+  .cb{display:inline-block;width:13px;height:13px;border:1.5px solid #5f6368;border-radius:2px;vertical-align:-2px}
+  .cb.on{background:#0b57d0;border-color:#0b57d0;position:relative}
+  .cb.on::after{content:'';position:absolute;left:3.5px;top:.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+  .toc{background:#f5f7f8;border:1px solid #cfd8dc;border-radius:8px;padding:18px 22px 10px;margin:22px 0 34px}
+  .toc ol{padding-left:24px;margin:10px 0 0}
+  .toc li{margin-bottom:11px}
+  .toc a{color:#2a4a58}
+  .lead{background:#f5f7f8;border:1px solid #cfd8dc;border-radius:8px;padding:16px 20px;margin:20px 0}
+  .lead b{display:block;margin-bottom:6px}
+  .back{display:inline-block;margin-top:16px;font-size:14px;color:#5b6270;border-bottom:1px solid #c9ced6;text-decoration:none}
+  .foot{margin-top:56px;padding-top:18px;border-top:1px solid #ddd;font-size:14px;color:#777}
+  .big{background:#4a6572;color:#fff;border-radius:8px;padding:16px 20px;margin:26px 0;font-size:16px}
+  .big b{font-size:18px;display:block;margin-bottom:4px}
+
+  @media (max-width:860px){
+    body{font-size:15px;padding:24px 16px 56px}
+    .step{grid-template-columns:1fr;gap:18px}
+    h1{font-size:22px}
+    .gc-body{flex-direction:column}
+    .gc-side{width:100%;border-right:none;border-bottom:1px solid #e8eaed}
+    table.t th{white-space:normal}
+  }
+  @media print{
+    body{padding:0;font-size:13px}
+    h2{page-break-after:avoid}
+    .step,table.t,.gs,.gc,.dlg{page-break-inside:avoid}
+  }
+
+  .see{background:#f5f7f8;padding:10px 14px;font-size:15px;margin-top:12px}
+  .see b{color:#37474f}
+  .shot{display:block;width:auto;max-width:100%;height:auto;border:1px solid #c9ced6;border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+  .wide .shot{margin-top:16px}
+  .shot-gap,.wide .shot-gap{margin-top:22px}
+  .chlead{background:#f5f7f8;border-radius:6px;padding:8px 14px;margin:0 0 6px;font-size:15px;color:#37474f}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:stretch}
+  .flow .fb{flex:1 1 110px;background:#fff;border:1px solid #cfd8dc;border-radius:6px;padding:8px;font-size:13.5px;line-height:1.5;text-align:center}
+  .flow .fb.sp{border-top-color:#90a4ae}
+  .flow .fb small{display:block;color:#5b6270;font-size:12px}
+  .flow .fa{display:flex;align-items:center;color:#90a4ae;font-weight:700;font-size:15px}
+  .toc h3{font-size:15px;margin:16px 0 2px;color:#2a4a58}
+  .toc .d{display:block;font-size:14px;color:#5b6270;line-height:1.6}
+  .freq{display:inline-block;font-size:12px;line-height:1.6;border:1px solid #90a4ae;color:#37474f;background:#fff;border-radius:10px;padding:0 8px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+  .no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:1;margin-right:5px;vertical-align:-3px;flex:none}
+  .stack > * + *{margin-top:14px}
+  .qa{border:1px solid #d7dbe0;border-radius:8px;padding:12px 16px;margin:12px 0}
+  .qa .q{font-weight:700;margin-bottom:6px}
+  .qa .a p{margin-bottom:4px}
+  .qa .to{font-size:14px;color:#5b6270;margin-top:4px}
+  .wide{padding:22px 0 6px;border-top:1px solid #e3e6ea}
+  .wide .step-h{margin-bottom:8px}
+
+  .win{border:1px solid #c9ced6;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+  .win-top{background:#eef1f4;border-bottom:1px solid #dadce0;padding:6px 10px 0;font-size:12px;color:#5f6368;display:flex;gap:5px;align-items:flex-end}
+  .win-top i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c4c9cf;margin-bottom:8px}
+  .win-top span{margin-left:8px;background:#fff;border-radius:6px 6px 0 0;padding:3px 12px;color:#3c4043}
+  .phone{width:272px;max-width:100%;margin:0 auto;border:9px solid #2b2f33;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+  .phone-top{height:14px;background:#2b2f33}
+  .dv-h{padding:9px 12px;font-size:13.5px;font-weight:700;color:#202124;border-bottom:1px solid #e8eaed}
+  .dv-row{display:flex;gap:9px;align-items:center;padding:7px 12px;border-top:1px solid #f0f1f3;font-size:13px;color:#202124}
+  .dv-row:first-of-type{border-top:none}
+  .fi{display:inline-block;width:17px;height:13px;background:#8d9aa6;border-radius:2px;flex:none}
+  .pi{display:inline-block;width:14px;height:16px;background:#cfd8dc;border:1px solid #90a4ae;border-radius:2px;flex:none}
+  .dv-body{display:flex}
+  .dv-side{width:150px;flex:none;border-right:1px solid #e8eaed;padding:10px 8px;font-size:12.5px;color:#3c4043}
+  .dv-side div{padding:5px 8px}
+  .dv-new{display:inline-block;background:#fff;border:1px solid #dadce0;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.18);padding:6px 16px;font-weight:700;color:#202124;margin-bottom:8px}
+  .dv-main{flex:1;min-width:0}
+  .dv-crumb{padding:9px 12px;font-size:13px;color:#3c4043;border-bottom:1px solid #e8eaed}
+  .ed-drop{width:200px;margin:6px 8px 8px auto;background:#fff;border:1px solid #dadce0;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.24);padding:6px 0;font-size:12.5px}
+  .ed-drop div{padding:7px 14px}
+  .ed-drop div.hl{background:#f1f3f4;font-weight:700}
+  .lnk{color:#1a73e8;text-decoration:underline;word-break:break-all}
+
+  .gs-scroll{overflow-x:auto}
+  .gs-grid .rn{padding-left:1px;padding-right:1px;text-overflow:clip}
+  .gs-grid.wd{min-width:760px}
+  .gs-grid.wd th,.gs-grid.wd td{padding:4px 5px;font-size:11px}
+  .gs-grid.wd td{white-space:normal;word-break:break-all}
+  .gs-grid tr.h0 td{font-weight:700;background:#eef2f7}
+  .gs-grid td.ed{background:#f8fbff}
+  .gs-grid tr.yl td{background:#fff2cc}
+  .gs-grid tr.or td{background:#fce5cd}
+  .gs-grid tr.ex td{background:#f3f4f6;color:#888}
+  .gs-grid td.cy{background:#fff2cc}
+  .gs-grid td.w{white-space:normal;word-break:break-all}
+  .gs-grid td.cc{text-align:center}
+  .gs-grid .lk{color:#1155cc;text-decoration:underline}
+  .gs-grid tr.ex .lk{color:#888}
+  .dd{display:inline-block;font-size:10.5px;color:#5f6368;margin-left:3px}
+  .gs-run{padding:6px 12px;font-size:12px;color:#5f6368;border-bottom:1px solid #e8eaed;background:#fff}
+
+
+  .sh{border:1px solid #dadce0;border-radius:8px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.22);padding:14px 16px;font-size:13px;color:#202124}
+  .sh-t{font-size:16px;margin-bottom:10px}
+  .sh-l{font-size:12.5px;font-weight:700;color:#3c4043;margin:8px 0 4px}
+  .sh-p{display:flex;align-items:center;gap:8px;padding:6px 0}
+  .sh-p .av{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#90a4ae;color:#fff;font-size:12px;flex:none}
+  .sh-p .nm{flex:1;line-height:1.4}
+  .sh-p .nm small{display:block;color:#5f6368;font-size:11.5px}
+  .sh-p .rl{color:#3c4043;white-space:nowrap}
+
+  @media (max-width:860px){
+    .flow .fa{display:none}
+    .dv-side{display:none}
+  }
+  @media print{
+    .win,.phone,.qa,.sh{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<h1>レシート整理シート<br>使い方ガイド（毎日編）</h1>
+<p class="sub">ご購入いただいた方へ／ネコノテ／2026年12月</p>
+
+<div class="lead">
+  <b>この冊子でできること</b>
+  <p>「はじめて編」の準備が終わったあとの、ふだんの使い方の案内です。</p>
+  <p>レシートの写真を送ります。読み取った行を確かめます。会計ソフトに取り込むファイルを作ります。この順に説明します。会計ソフトを使っていない方は、「合計」シートで集計します。</p>
+  <p style="margin-bottom:0">困ったときに、画面に出た文字から引ける早見表も後ろに付いています。</p>
+</div>
+
+<div class="big">
+  <b>毎日するのは「1」だけです。</b>
+  写真を送れば、読み取りは自動で進みます。4は、レシートがたまったときに行います。5〜8は、申告の前と年が変わったときに開きます。9〜12は、困ったときに引く早見表です。全部を読まなくても大丈夫です。
+</div>
+
+<div class="lead">
+  <b>この冊子の見方</b>
+  <p>画面の写真や絵の <span class="ng">赤い枠</span> が、押す場所・見る場所です。<span class="scr">赤い太字</span> の言葉は、画面にその文字がそのまま出ます。文の中の「○」には画面で実際の数や行の番号が入ります。</p>
+  <p>最初に<a href="#d11">第11章</a>を一度お読みください。</p>
+  <p>印刷するときは先にページをいちばん下まで動かし、写真が全部出てから印刷してください。</p>
+  <p style="margin-bottom:0">スプレッドシートのコピーや「はじめに」の準備がまだの方は、先にもう1冊の <a href="/guide/hajimete/#s0">使い方ガイド（はじめて編）</a> を読んでください。</p>
+</div>
+
+<div class="flow" aria-label="ふだんの使い方の流れ">
+  <div class="fb">写真を送る<small>毎日（1・2）</small></div>
+  <div class="fa">→</div>
+  <div class="fb sp">自動で読む<small>何もしなくて大丈夫（3）</small></div>
+  <div class="fa">→</div>
+  <div class="fb">色が付いた行を直す<small>たまったら（4）</small></div>
+  <div class="fa">→</div>
+  <div class="fb">書き出す・集計する<small>申告の前（5〜7）</small></div>
+</div>
+<p class="cap">ふだんの使い方の流れ。線の色が薄い箱は、スプレッドシートが自動で行うところです。</p>
+
+<div class="toc" id="d0">
+  <b>目次（やりたいことから選べます）</b>
+  <h3>毎日</h3>
+  <ol>
+    <li><a href="#d1">スマホでレシートの写真を送る</a><span class="freq">毎日</span><span class="d">写真を送るアプリで写真やPDFを選んで送る方法です。送れなかった写真を送り直す方法も書いてあります</span></li>
+    <li><a href="#d2">パソコンやドライブから写真を入れる</a><span class="freq">スマホで送れないとき</span><span class="d">パソコンの写真を送るアプリで選ぶ方法と、Googleドライブのフォルダに入れる方法です</span></li>
+    <li><a href="#d3">読み取りの進み具合を見る</a><span class="freq">気になったとき</span><span class="d">読み取りが終わったかを確かめる方法です。「今日はここまでです。」と出たときの意味も書いてあります</span></li>
+  </ol>
+  <h3>たまったら</h3>
+  <ol start="4">
+    <li><a href="#d4">「確認して」の印が付いた行を直す</a><span class="freq">週に1回くらい</span><span class="d">色の付いた行を写真と見比べて、「確認済み」にチェックを入れる方法です。色の付いていない行も写真と見比べておくと安心です</span></li>
+  </ol>
+  <h3>申告の前</h3>
+  <ol start="5">
+    <li><a href="#d5">会計ソフトの科目名に合わせる（対応表）</a><span class="freq">最初の書き出しの前に1回</span><span class="d">スプレッドシートの科目名を、会計ソフトの科目名に合わせる方法です。会計ソフトを使っている方だけの章です</span></li>
+    <li><a href="#d6">確認して書き出す → 会計ソフトに取り込む</a><span class="freq">申告の前に1回</span><span class="d">取り込み用のファイルを作って、会計ソフトに取り込む方法です</span></li>
+    <li><a href="#d7">会計ソフトを使っていない方の集計</a><span class="freq">申告の前に1回</span><span class="d">「合計」シートを整えて、申告書に写す方法です</span></li>
+  </ol>
+  <h3>年が変わったら</h3>
+  <ol start="8">
+    <li><a href="#d8">年が変わったら（1月にすること）</a><span class="freq">年に1回</span><span class="d">「対象の年」を書き換える時期の案内です</span></li>
+  </ol>
+  <h3>困ったら</h3>
+  <ol start="9">
+    <li><a href="#d9">共有・紙のレシートの保管・困ったとき</a><span class="freq">必要なとき</span><span class="d">人にスプレッドシートを見せるとき、原本の扱い、質問の送り方です</span></li>
+    <li><a href="#d10">こんな画面が出たときは</a><span class="freq">早見表</span><span class="d">画面に出た文字から、どうすればよいかを引けます</span></li>
+    <li><a href="#d11">やらないでいただきたいこと</a><span class="freq">最初に1回読む</span><span class="d">ふだんの使い方で気をつけてほしいことと、しなくて大丈夫なことの一覧です</span></li>
+    <li><a href="#d12">よくあるご質問</a><span class="freq">早見表</span><span class="d">写真・直し方・書き出し・困ったときの質問への答えです</span></li>
+  </ol>
+</div>
+
+<!-- ===== 1 ===== -->
+<h2 id="d1">1. スマホでレシートの写真を送る</h2>
+<p class="chlead">写真を送るアプリで、撮ったレシートの写真やPDFを送ってください。送った写真・PDFは、自動で読み取られます。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">1</span><span class="t">写真を送るアプリを開く</span></div>
+    <p>はじめて編の7で、スマホのホーム画面に置いた写真を送るアプリを開いてください。</p>
+    <p>いちばん上に <span class="scr">レシートの写真を送る</span> と出ます。下に動かすと <span class="scr">写真の状況</span> があり、いまの枚数が出ます。</p>
+    <p>開くと、まず題名の下に回る印と一緒に <span class="scr">読み込み中です。数秒から十数秒かかることがあります。このままお待ちください。</span> と出ます。数秒から十数秒で、ボタンの画面に変わります。読み込めないときは、<a href="#d10">10</a>を見てください。</p>
+    <div class="see"><b>確認：</b>青い <span class="scr">カメラで撮る</span> のボタンと、その下の <span class="scr">写真を選ぶ</span>・<span class="scr">PDFを選ぶ</span> のボタンが出ていれば大丈夫です</div>
+    <div class="see"><b>ホーム画面にアイコンがないとき</b>（消してしまった、スマホを替えた）は、送り直してください。パソコンでスプレッドシートを開き、メニュー <span class="scr">レシート整理</span> → <span class="scr">写真を送るアプリを開く</span> → <span class="scr">スマホにメールでもう一度送る</span> を押してください。メニュー <span class="scr">写真を送るアプリを開く</span> を押してから小さい画面が出るまで30秒ほどかかります。押した直後に、画面の右下に数秒、<span class="scr">画面を用意しています。少しかかります。もう一度押さなくて大丈夫です。</span> と出ます（メニューの「困ったとき」「お問い合わせ」でも同じです）。一度だけ押して待ってください。スマホに届いたメールのリンクから開いて、もう一度ホーム画面に追加してください。<a href="/guide/hajimete/#s7">はじめて編の7</a></div>
+    <div class="see">アプリの上に <span class="scr">このアプリケーションは Google Apps Script のユーザーによって作成されたものです</span> という帯が出ることがあります。Googleから出るお知らせです。<b>不具合ではありません。</b>右の「×」で閉じて大丈夫です。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d1_1_app_top.png" alt="スマホで写真を送るアプリを開いた画面。上に「このアプリケーションは Google Apps Script のユーザーによって作成されたものです」という帯が出ている。見出し「レシートの写真を送る」の下に「ホーム画面に追加しておくと、次からすぐ開けます。」の文があり、青いボタン「カメラで撮る」と「写真を選ぶ」「PDFを選ぶ」が並んでいる。赤い枠はない。">
+    <p class="cap">写真を送るアプリを開いたところ</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">2</span><span class="t">「カメラで撮る」「写真を選ぶ」「PDFを選ぶ」のどれかを押して、送る</span></div>
+    <p><span class="scr">カメラで撮る</span> を押すと、スマホのいつものカメラが開きます。レシートを1枚撮ったあと、画面に出るボタンを押すとそのまま送られます。ボタンの名前はスマホの種類によって違うことがあります。続けて撮るときは、もう一度 <span class="scr">カメラで撮る</span> を押してください。</p>
+    <p><span class="scr">写真を選ぶ</span> を押すと、アルバムが開きます。写真を何枚か選ぶと、送れます。</p>
+    <p><span class="scr">PDFを選ぶ</span> を押すと、スマホにあるPDFを選べます。PDFは小さくせずにそのまま送るので、大きすぎると送れません。請求書は読みません。ただし「お支払い済み」「Paid」などの印がある請求書は領収書として読みます。</p>
+    <p>PDFで読み取れていないかもしれないページがあると、「レシート」シートの「要確認の理由」に <span class="scr">PDFの19・20ページ目が読み取れていないかもしれません。そのページを開いて、レシートが写っていれば、写真で撮って送るか、手で入力してください。</span> と出ます。直し方は<a href="#d4">4</a>にあります。</p>
+    <ul>
+      <li>1回に選べるのは<b>30枚まで</b>です。</li>
+      <li>31枚以上を選ぶと、最初の30枚だけを送ります。画面に <span class="scr">1回に選べるのは30枚までです。残りは送り終わってから選んでください。</span> と出ます。</li>
+      <li>1枚の写真には、レシートを<b>3枚まで</b>写してください。4枚以上写っているときは、1枚ずつ撮り直してください。そのほうが読み取りやすくなります。</li>
+    </ul>
+  </div>
+  <div class="step-shot">
+    <svg viewBox="0 0 440 236" width="100%" role="img" aria-label="1枚の写真に写すレシートは3枚まで。4枚以上は1枚ずつ撮り直す">
+      <rect x="10" y="10" width="200" height="170" rx="8" fill="#f5f7f8" stroke="#90a4ae" stroke-width="2"/>
+      <g fill="#fff" stroke="#b0bec5" stroke-width="1.5">
+        <rect x="28" y="30" width="48" height="130" rx="2"/>
+        <rect x="86" y="30" width="48" height="130" rx="2"/>
+        <rect x="144" y="30" width="48" height="130" rx="2"/>
+      </g>
+      <g stroke="#cfd8dc" stroke-width="2">
+        <line x1="36" y1="48" x2="68" y2="48"/><line x1="36" y1="62" x2="62" y2="62"/><line x1="36" y1="76" x2="68" y2="76"/><line x1="36" y1="140" x2="68" y2="140"/>
+        <line x1="94" y1="48" x2="126" y2="48"/><line x1="94" y1="62" x2="120" y2="62"/><line x1="94" y1="76" x2="126" y2="76"/><line x1="94" y1="140" x2="126" y2="140"/>
+        <line x1="152" y1="48" x2="184" y2="48"/><line x1="152" y1="62" x2="178" y2="62"/><line x1="152" y1="76" x2="184" y2="76"/><line x1="152" y1="140" x2="184" y2="140"/>
+      </g>
+      <text x="110" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#37474f">3枚まで</text>
+      <text x="110" y="226" text-anchor="middle" font-size="13" fill="#5b6270">このまま送れます</text>
+      <rect x="230" y="10" width="200" height="170" rx="8" fill="#fff8e1" stroke="#f9ab00" stroke-width="2"/>
+      <g fill="#fff" stroke="#b0bec5" stroke-width="1.5">
+        <rect x="242" y="30" width="40" height="130" rx="2"/>
+        <rect x="288" y="30" width="40" height="130" rx="2"/>
+        <rect x="334" y="30" width="40" height="130" rx="2"/>
+        <rect x="380" y="30" width="40" height="130" rx="2"/>
+      </g>
+      <g stroke="#cfd8dc" stroke-width="2">
+        <line x1="249" y1="48" x2="275" y2="48"/><line x1="249" y1="62" x2="270" y2="62"/><line x1="249" y1="140" x2="275" y2="140"/>
+        <line x1="295" y1="48" x2="321" y2="48"/><line x1="295" y1="62" x2="316" y2="62"/><line x1="295" y1="140" x2="321" y2="140"/>
+        <line x1="341" y1="48" x2="367" y2="48"/><line x1="341" y1="62" x2="362" y2="62"/><line x1="341" y1="140" x2="367" y2="140"/>
+        <line x1="387" y1="48" x2="413" y2="48"/><line x1="387" y1="62" x2="408" y2="62"/><line x1="387" y1="140" x2="413" y2="140"/>
+      </g>
+      <text x="330" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#b26a00">4枚以上</text>
+      <text x="330" y="226" text-anchor="middle" font-size="13" fill="#b26a00">1枚ずつ撮り直すと読みやすくなります</text>
+    </svg>
+    <p class="cap">1枚の写真に写すレシートの枚数</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">3</span><span class="t">送れたかを見る</span></div>
+    <p>選んだ写真が並び、1枚ずつ <span class="scr">送っています</span> → <span class="scr">送れました</span> と変わります。</p>
+    <p>全部送り終わると、緑の枠に <span class="scr">送れました3枚・送れませんでした0枚</span> と出ます。</p>
+    <p><span class="scr">送っています</span> が長く続くことがあります。電波が弱いなどで返事が来ないと、アプリが自動で1回だけ送り直すため、長いと数分かかることがあります。そのまま待てば、最後は必ず <span class="scr">送れました</span> か <span class="scr">送れませんでした。</span> になります。全部が <span class="scr">送れました</span> か <span class="scr">送れませんでした。</span> になると、<span class="scr">カメラで撮る</span> などがまた押せるようになります。</p>
+    <p><b>全部が <span class="scr">送れました</span> か <span class="scr">送れませんでした。</span> になるまで、画面を閉じたり、ほかのアプリに切り替えたり、画面を消したりしないでください。</b></p>
+    <p>「送れました」になった写真は自動で読み取られます。全部が「送れました」か「送れませんでした。」になったあとはこの画面を閉じても大丈夫です。送れなかった写真は選び直して送ってください。</p>
+    <p><span class="scr">送れました</span> と出ると、下の <span class="scr">写真の状況</span> の <span class="scr">待ち</span> の数が、送った枚数だけ増えます。<span class="scr">まだ読み終わっていない写真・PDFがあります。</span> と出ているあいだは、まだ読んでいる途中です。<span class="scr">読み取りが終わりました。</span> と出たら、全部読み終わっています。この文は自動では切り替わりません。確かめたいときは、下の <span class="scr">更新</span> を押してください。</p>
+    <p>画面を閉じてしまったときは開き直して、<span class="scr">写真の状況</span> の <span class="scr">待ち</span> の数を見てください。送る前の <span class="scr">待ち</span> の数より、送れた枚数だけ増えていれば送れています。（読み取りが進むと <span class="scr">待ち</span> は減ります。）</p>
+    <div class="see"><b>確認：</b>緑の枠に「送れませんでした0枚」と出ていれば、全部送れています</div>
+    <div class="note"><b>読み取ったあとも、紙のレシート・領収書の原本は必ず保管してください。</b></div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d1_3_sent_list.png" alt="写真を送ったあとの一覧。3つのボタンの下に、写真の名前（9901.jpg・9902.jpg・9904.jpg）が並び、それぞれの横に「送れました」と出ている。その下の緑の枠に「送れました3枚・送れませんでした0枚」と出ていて、枠の中の文は「写真・PDFは自動で読みます。読み終わったら「レシート」シートで、色が付いていて「要確認の理由」に文が入っている行だけ見てください。見終わったら「確認済み」にチェックを入れてください。」。赤い枠はない。">
+    <p class="cap">3枚とも送れたところ（「写真の状況」は、手順5の画面にあります）</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">4</span><span class="t">送れなかった写真を送り直す</span></div>
+    <p>送れなかった写真には <span class="scr">送れませんでした。</span> と出ます。オレンジの <span class="scr">もう一度送る</span> のボタンは、黄色い枠の上に出ます。</p>
+    <p><span class="scr">もう一度送る</span> を押すと、送れなかった写真だけを送り直します。</p>
+    <p>何度押しても送れないときは、<a href="#d10">10「こんな画面が出たときは」</a>で、出た文字を探してください。</p>
+    <div class="see"><b>同じ写真を2回送ってしまったとき：</b>「同じ写真・PDFです。」となって行は増えないか、行が増えても「同じ日付・同じ金額の行があります。同じレシートかもしれません。」の印が付きます。印が付いた行の直し方は<a href="#d4">4</a>にあります。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d1_4_failed_list.png" alt="送れなかった写真がある一覧。3つのボタンの下に、写真の名前（9909.jpg）が出ていて、その横に「送れませんでした。」と出ている。その下にオレンジの［もう一度送る］ボタン（赤い枠）があり、その下の黄色い枠に「送れました0枚・送れませんでした1枚」と出ている。">
+    <p class="cap">1枚だけ送れなかったところ</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">5</span><span class="t">急ぐときだけ「読み取りを今すぐ始める」</span></div>
+    <p>写真は、送ったあとに自動で順番に読まれます。<b>ふだんは押さなくて大丈夫です。</b></p>
+    <p>すぐに読みたいときは、下の <span class="scr">読み取りを今すぐ始める</span> を押してください。<span class="scr">読み取りを始めました。終わるまでこの画面を開いたままにしてください。</span> と出ます。そのまま待ってください。</p>
+    <p>写真の数が多いときは無理に <span class="scr">読み取りを今すぐ始める</span> を押さなくても大丈夫です。写真は自動で順番に読まれます。</p>
+    <p>自動で読み取られた分は、この画面の数に自動では出ません。今の数を見たいときは <span class="scr">更新</span> を押してください。<span class="scr">読み取りを今すぐ始める</span> が終わったときは、数が自動で新しくなります。<span class="scr">要確認</span> の数は、確かめてほしい行の数です。直し方は<a href="#d4">4</a>にあります。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d1_5_app_bottom.png" alt="写真を送るアプリの下半分。「写真の状況」の欄は、待ち0枚・読み取り中0枚・読み取り済み25枚・要確認80件・失敗0枚。その下に「読み取りが終わりました。」の文と［更新］ボタンがあり、赤い枠のついた［読み取りを今すぐ始める］ボタンがある。まだ押す前の画面。">
+    <p class="cap">アプリの下半分。「読み取りを今すぐ始める」を押す前の画面</p>
+  </div>
+</div>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 2 ===== -->
+<h2 id="d2">2. パソコンやドライブから写真を入れる</h2>
+<p class="chlead">スマホの写真を送るアプリで送るのがうまくいかないときに使う方法です。2つの方法があります。方法Aは、パソコンで写真を送るアプリを開いて、写真・PDFを選ぶ方法です。方法Bは、Googleドライブのフォルダに写真やPDFを入れる方法です。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">A1</span><span class="t">方法A：パソコンで写真を送るアプリを開いて、写真・PDFを選ぶ</span></div>
+    <p>パソコンでスプレッドシートを開き、いちばん上のメニュー <b>レシート整理</b> → <b>写真を送るアプリを開く</b> を押してください。</p>
+    <p>メニュー <b>写真を送るアプリを開く</b> を押してから小さい画面が出るまで25〜30秒ほどかかります。一度だけ押して待ってください。</p>
+    <p>写真のような小さい画面が出ます。<span class="scr">写真を送るアプリを開く</span> のリンクを押すと、ブラウザの新しいタブで写真を送るアプリが開きます。</p>
+    <p>パソコンでは、ボタンは <span class="scr">写真・PDFを選ぶ</span> の1つだけです。押すと、パソコンの中の写真やPDFを選ぶ画面が開きます。写真もPDFも選べます。</p>
+    <div class="see"><b>スマホに届いたメールが見つからないとき</b>は、同じ画面の <span class="scr">スマホにメールでもう一度送る</span> を押してください。スマホで写真を送るアプリを開くためのメールが、あなたのGoogleアカウント宛てに、もう一度届きます。</div>
+    <div class="see"><b>リンクの代わりに <span class="scr">まだ公開していません。パソコンで「はじめに」の3/4を開いてください。</span> と出たとき：</b>写真を送るアプリの公開がまだです。<a href="/guide/hajimete/#s6">はじめて編</a>の「3/4ページ 写真を送るアプリを公開する」をご覧ください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d2_a1_app.png" alt="「写真を送るアプリを開く」の画面。見出し「写真を送るアプリ」の下に、文「パソコンで開くときは、下のリンクを使ってください。スマホで開くときは、下のボタンで自分宛てにメールをもう一度送れます。メールを消した・スマホを替えたときに使ってください。」が出ている。リンク「写真を送るアプリを開く」に赤い枠がついていて、その下のURLはぼかしてある。青いボタン「スマホにメールでもう一度送る」と、右下の「閉じる」がある。">
+    <p class="cap">メニューの「写真を送るアプリを開く」を押すと出る画面</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">B1</span><span class="t">方法B：Googleドライブで、写真を入れるフォルダを開く</span></div>
+    <p>パソコンのブラウザでGoogleドライブを開き、<b>マイドライブ</b> → <b>レシート整理シート</b> のフォルダを開いてください。コピーは1つだけ使い、要らないコピーはゴミ箱へ入れてください。</p>
+    <p>中に4つのフォルダがあります。写真を入れるのは <span class="scr">①ここにレシートの写真を入れる</span> です。このフォルダを開いてください。</p>
+    <div class="note"><b><span class="scr">読み取り済み（触らない）</span> の中は触らないでください。</b>読み終わった写真が自動で移ってくるフォルダです。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h18_folders.png" alt="Googleドライブの「レシート整理シート」フォルダの中。「マイドライブ ＞ レシート整理シート」の表示の「レシート整理シート」に赤い枠がついていて、中に4つのフォルダ（①ここにレシートの写真を入れる、インポート用ファイル、読めなかった（確認用）、読み取り済み（触らない））がある。持ち主の絵はぼかしてある">
+    <p class="cap">「レシート整理シート」のフォルダの中</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">B2</span><span class="t">方法B：写真やPDFを入れる</span></div>
+    <p>左上の <b>＋ 新規</b> → <b>ファイルのアップロード</b> を押してください。レシートの写真かPDFを選んでください。写真やPDFを画面に引っぱって落としても入れられます。</p>
+    <p>入れた写真は、自動で読まれます。読み取りが済んだ写真は、<span class="scr">読み取り済み（触らない）</span> のフォルダに移ります。</p>
+    <ul>
+      <li>1枚の写真に写すレシートは3枚までです（<a href="#d1">1</a>と同じです）。</li>
+      <li>PDFも入れられます。読むのはレシート・領収書だけです。請求書は読みません。ただし、「お支払い済み」「Paid」などの印がある請求書は、領収書として読みます。</li>
+      <li>取引先の口座番号や人の名前・住所が載った書類は、その部分を隠して撮るか、手で入力してください。</li>
+      <li>写真でもPDFでもないファイルを入れると、<span class="scr">読めない形式のファイルが1件あります。写真かPDFを入れ直してください。</span> と出ます（取り込み状況に出ます）。</li>
+    </ul>
+    <div class="see"><b>方法Bで入れた写真は、送る画面での小さくする処理を通りません。</b>そのため、大きい写真は読み取りに時間がかかったり、読めなかったりすることがあります。PDFはどちらの方法でも小さくしません。方法Bで大きすぎるPDFを入れると、取り込み状況に <span class="scr">このPDFは大きすぎるため送れません。ページを分けて保存し直すか、紙のレシートをスマホで撮って送ってください。</span> と出ます。方法Aでは、送る画面に同じ文が出ます。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h24d_new_button.png" alt="画面の左上の「新規」ボタン。赤い枠がついている">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h24e_upload.png" alt="［新規］を押したときの一覧の上のほう。上から「新しいフォルダ」「ファイルのアップロード」（赤い枠）「フォルダのアップロード」">
+    <p class="cap">「①ここにレシートの写真を入れる」を開いて、「新規」を押したところ</p>
+  </div>
+</div>
+
+<p><b>スマホのGoogleドライブのアプリから入れるとき：</b>Googleドライブのアプリで「①ここにレシートの写真を入れる」フォルダを開き、写真を入れてください。入れた写真は、同じように自動で読まれます。</p>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 3 ===== -->
+<h2 id="d3">3. 読み取りの進み具合を見る</h2>
+<p class="chlead">送った写真を読み終わったかは、スプレッドシートの「最初に読んでください」で見られます。写真は自動で読まれるので、気になったときだけ見れば大丈夫です。</p>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">1</span><span class="t">「最初に読んでください」の9〜11行目を見る</span></div>
+  <p>パソコンでスプレッドシートを開き、下の <b>最初に読んでください</b> のシートを開いてください。9〜11行目に、読み取りの様子が出ています。</p>
+  <ul>
+    <li><b>読み取りの状況</b>：<span class="scr">読み取りが終わりました。</span> と出たら、写真は全部読み終わっています。<span class="scr">まだ読み終わっていない写真・PDFがあります。自動で順番に読みます。読み終わると「読み取りが終わりました。」と出ます。</span> と出ているあいだは、まだ読んでいる途中です。</li>
+    <li><b>進み具合の表示</b>：待ち・読み取り中・読み取り済み・要確認・失敗の数です。<b>要確認</b>は、確かめてほしい行のうち、まだ「確認済み」にしていない行の数です。</li>
+    <li><b>自動で読む仕組みの状態</b>：<span class="scr">有効（10分おき）</span> なら、10分おきに自動で読んでいます。<span class="scr">有効（10分おき）</span> と出ていないとき（空欄のとき）はメニュー「レシート整理」→「今すぐ読む」を押してください。自動で読む仕組みが作り直されます。</li>
+  </ul>
+  <p>同じ内容は、「設定」シートの下のほうにも出ています。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d3_1a_tab.png" alt="シートの見出しの並び。一番左の「最初に読んでください」に赤い枠がついている">
+  <img loading="lazy" class="shot shot-gap" src="/guide/img/d3_1b_status.png" alt="「最初に読んでください」シートの7〜11行目。9〜11行目（読み取りの状況・進み具合の表示・自動で読む仕組みの状態）が赤い枠で囲まれている。9行目は「読み取りが終わりました。」、10行目は「待ち0枚／読み取り中0枚／読み取り済み27枚／要確認3件／失敗0枚」、11行目は「有効（10分おき）」">
+  <p class="cap">「最初に読んでください」シートの7〜11行目。9〜11行目を赤い枠で囲んでいます</p>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">2</span><span class="t">急ぐときは、メニューの「今すぐ読む」</span></div>
+    <p>すぐに読みたいときは、メニュー <b>レシート整理</b> → <b>今すぐ読む</b> を押してください。</p>
+    <p>押すと、画面の右下に小さく「読み取りを始めました。終わると結果の画面が出ます。そのままお待ちください。」と出ます。読み終わると、結果の画面が出ます。</p>
+    <p>結果の画面の一番上の見出しは、次のどれかです。「読み取りが終わりました」「途中まで読みました」「読み取りが止まりました」「まだ読み取りが続いています」「読むものがありませんでした」。</p>
+    <p>結果の画面には、次のことが出ます。何枚の写真・PDFを読んで、レシートを何件「レシート」シートに足したか。前に読んだのと同じ写真・PDFで、足していないもの。レシートではないかもしれないもの。読めなかったもの。</p>
+    <p>一度に読み切れなかったときは、まだ読んでいないものの枚数も出ます。そのときは、もう一度「今すぐ読む」を押すと続きを読みます。押さなくても、自動で続きを読みます。</p>
+    <p>自動で読んでいる最中だったときは、見出しが「まだ読み取りが続いています」になります。少したってから、もう一度「今すぐ読む」を押してください。</p>
+    <p>結果の小窓には「新しく足した行は○行目からです。「レシート」シートのその行へ移動しました。」と出ます。そのあと「レシート」シートの新しく足した行へ移ります。新しく足した行が無いときは確認がまだの行へ移ります。</p>
+    <p>写真を送るアプリの <span class="scr">読み取りを今すぐ始める</span>（<a href="#d1">1</a>の5）と同じ働きです。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d3_2_menu.png" alt="メニュー「レシート整理」を開いた一覧（8項目。一覧は上から「はじめに」「今すぐ読む」「確認して書き出す」「前に出した分も含めて書き出す」「設定を検査する」「写真を送るアプリを開く」「困ったとき」「お問い合わせ」）。メニューの名前「レシート整理」に赤い枠と①がつき、一覧の2番目「今すぐ読む」に赤い枠と②がついている">
+    <p class="cap">メニュー「レシート整理」を開いたところ</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d3_2b_result.png" alt="「今すぐ読む」を押したあとの結果の画面。題「読み取りが終わりました」に赤い枠がついている。本文に「写真・PDFを1枚読んで、レシート1件を「レシート」シートに足しました。」と「新しく足した行は119行目からです。「レシート」シートのその行へ移動しました。」が出ている。右下に「閉じる」がある。">
+    <p class="cap">「今すぐ読む」を押したあとの結果の画面です（行の番号は、撮ったときの数字です）</p>
+  </div>
+</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">3</span><span class="t">写真ごとの様子は「取り込み状況」シート</span></div>
+  <p>下の <b>取り込み状況</b> のシートを開くと、写真1枚ごとの <b>状態</b> が見られます。状態の意味は、下の表のとおりです。</p>
+  <p>写真を送るアプリで送った写真の名前は、送った日時と数字が前に付きます（例：20261205-081230_4821_IMG_2481.jpg）。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d3_3a_tab.png" alt="シートの見出しの並び。「取り込み状況」に赤い枠がついている">
+  <img loading="lazy" class="shot shot-gap" src="/guide/img/d3_3b_sheet.png" alt="「取り込み状況」シートのA〜I列。B列の「状態」に赤い枠がついていて、2・3行目は「読み取り済み」、4行目は「重複」、5行目は「待ち」、6行目は「失敗」。C列の「失敗の理由」には「同じ写真・PDFです。」などが出ている。A列のファイル名は、列の幅の都合で途中までしか見えない">
+  <p class="cap">「取り込み状況」シート（A〜I列。A列のファイル名は途中までしか見えません）</p>
+</div>
+
+<table class="t">
+  <tr><th>状態</th><th>意味</th><th>すること</th></tr>
+  <tr><td class="c">待ち</td><td>これから読む写真です。</td><td>何もしなくて大丈夫です。自動で読みます。</td></tr>
+  <tr><td class="c">読み取り中</td><td>いま読んでいる写真です。</td><td>何もしなくて大丈夫です。</td></tr>
+  <tr><td class="c">読み取り済み</td><td>読み終わり、「レシート」シートに行が増えました。写真は「読み取り済み（触らない）」フォルダに移ります。</td><td>色が付いた行があれば、<a href="#d4">4</a>で直します。</td></tr>
+  <tr><td class="c">重複</td><td>すでに読んだ写真と同じ写真です。「失敗の理由」に <span class="scr">同じ写真・PDFです。</span> と出ます。</td><td>不具合ではありません。行は増えません。</td></tr>
+  <tr><td class="c">レシート以外</td><td>読み取りで、レシートではない可能性があると判断した写真です。</td><td>「レシート」シートに「外す」の行が1行入ります。写真は「読めなかった（確認用）」フォルダに移ります。レシートだったときは<a href="#d4">4</a>で直します。その写真は「読めなかった（確認用）」フォルダに残るので、消さないでください。</td></tr>
+  <tr><td class="c">読めない形式</td><td>写真でもPDFでもないファイルです。</td><td>写真かPDFを入れ直してください。</td></tr>
+  <tr><td class="c">失敗</td><td>読めなかった写真です。<span class="scr">この写真は読めませんでした。</span> などと出ます。PDFのときは <span class="scr">このPDFは読めませんでした。</span><small>（このあとに、パスワードの案内が続きます）</small> と出ます。写真やPDFは「読めなかった（確認用）」フォルダに移ります。</td><td>行は増えていません。必要なレシートなら、撮り直して送ってください。</td></tr>
+</table>
+<p>このフォルダの写真を「①ここにレシートの写真を入れる」フォルダに戻しても、もう一度は読まれません。撮り直して送ってください。</p>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">4</span><span class="t">「今日はここまでです。」と出たとき</span></div>
+  <p>読み取りには、1日に読める枚数の上限があります。上限に達した日は、読み取りの状況に <span class="scr">1日の読み取り上限に達したので、今日はここまでです。12月15日 17時10分ごろから続きを自動で読みます。残り12枚です。</span> のように出ます（日時と枚数は、そのときどきで変わります）。</p>
+  <p><b>不具合ではありません。</b>続きは、文に出た日時のころから自動で読みます。写真を送り直す必要はありません。</p>
+  <p>読み取りが混み合っているときは、<span class="scr">読み取りが混み合っているため、少し休みます。12月15日 15時ごろから続きを自動で読みます。残り12枚です。</span> と出ます。これも<b>不具合ではありません。</b>出た日時のころから自動で読みます。何もしなくて大丈夫です。</p>
+  <p>上限は太平洋時間の0時に戻ります。日本時間では夕方の16時か17時ごろです。</p>
+  <p>上限は、Googleが無料で使える分の上限です。上限の枚数は、Googleの側で変わります。いまの回数は、「はじめに」の画面にある <span class="scr">無料の枠の回数を見るページを開く</span> を押すと見られます。開くのは Google の「無料の枠の回数を見るページ」（https://aistudio.google.com/rate-limit）です。</p>
+  <p>自動で読む仕組みにも1日に動かせる時間の上限があります。Googleが決めた上限で、ふつうのGoogleアカウントは1日に90分までです。</p>
+  <div class="see"><b>ほかに出る文：</b><span class="scr">10枚読みました。残り5枚です。続きは10分おきに自動で読みます。</span> は、1回に読む枚数を読み終えたというお知らせです。「10分おき」は「設定」の「読む間隔（分）」の数です。何もしなくて大丈夫です。</div>
+  <img loading="lazy" class="shot" src="/guide/img/d3_4_limit.png" alt="「最初に読んでください」シートの9〜11行目。9行目の「読み取りの状況」の右の欄「1日の読み取り上限に達したので、今日はここまでです。12月15日 17時10分ごろから続きを自動で読みます。残り12枚です。」（2行に折り返している）に赤い枠がついている。10行目は「待ち12枚／読み取り中0枚／読み取り済み40枚／要確認5件／失敗0枚」、11行目は「有効（10分おき）」">
+  <p class="cap">1日の上限に達したときの「最初に読んでください」シート</p>
+</div>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 4 ===== -->
+<h2 id="d4">4. 「確認して」の印が付いた行を直す</h2>
+<p class="chlead">読み取った行のうち、確かめてほしい行には色が付き、「要確認の理由」に文が入ります。色が付いていて「要確認の理由」に文が入っている行は、写真と見比べて直し、「確認済み」にチェックを入れてください。色の付いていない行も写真と見比べておくと安心です。パソコンで行います。</p>
+<div class="note"><b>取り込んだ行をあとで直したり「外す」に変えたりしたときは、会計ソフトの側も直してください。</b>直した行は、新しく書き出したファイルに自動では入りません。</div>
+<div class="see"><b>会計ソフトを選んでいる方は、書き出し済みの行を直したり「外す」に変えたりすると、画面の右下に小さく知らせが出ます。</b>直したときは <span class="scr">書き出し済みの行を直しました</span> と出て、その下に <span class="scr">取り込み済みなら、会計ソフトの側でも直してください。</span> と出ます。「外す」にしたときは <span class="scr">書き出し済みの行を「外す」にしました</span> と出て、その下に <span class="scr">取り込み済みなら、会計ソフトの側で消してください。</span> と出ます。同じ行は30分に1回だけ出ます。出たら、上の黄色い枠のとおり会計ソフトの側も直してください（消してください）。</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">1</span><span class="t">「レシート」シートを開き、色が付いた行を探す</span></div>
+  <p>パソコンでスプレッドシートを開き、下の <b>レシート</b> のシートを開いてください。読み取ったレシートが1枚1行で並んでいます。</p>
+  <p><b>色が付いていて、「要確認の理由」に文が入っている行は、必ず写真と見比べてください。</b>色の付いていない行も写真と見比べておくと安心です。色の付いていない行は、「確認済み」にしなくても書き出せます。</p>
+  <p>「要確認の理由」の列は幅が狭いため、文が途中で切れて見えることがあります。そのときは、その「要確認の理由」のマスを1回押してください。表の上にある横長の細い欄に、全文が出ます。</p>
+  <p>「外す理由」と「メモ」は空のままで大丈夫です。「メモ」は会計ソフトに取り込むファイルには入りません。「文面」シートはアプリが画面に出す文字の一覧です。触らないでください。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d4_1a_tab.png" alt="シートの見出しの並び。左から2番目の「レシート」に赤い枠がついている">
+  <img loading="lazy" class="shot shot-gap" src="/guide/img/d4_1b_left.png" alt="「レシート」シートの左側（A列と、E〜O列）。見出しは「画像リンク」「年」「月」「日」「店名」「金額」「支払い手段」「科目」「書き出し時の科目名」「支払い方の科目」「含める／外す」「外す理由」。2行目は白、3・4行目は黄色、5行目は灰色の文字で「外す」、6行目はオレンジ、8行目は青（年が2025で、対象の年と違う）。4行目は金額が空">
+  <img loading="lazy" class="shot shot-gap" src="/guide/img/d4_1c_right.png" alt="「レシート」シートの右側（I〜R列）。見出しは「金額」「支払い手段」「科目」「書き出し時の科目名」「支払い方の科目」「含める／外す」「外す理由」「要確認の理由」「確認済み」「メモ」。3行目と4行目の「要確認の理由」に文が入り、5行目は「外す」。7行目は「確認済み」にチェックが入っている。8行目は青">
+  <p class="cap">「レシート」シート（対象の年が2026、会計ソフトがfreeeの例）。上は左側（A列とE〜O列）、下は右側（I〜R列）</p>
+</div>
+
+<table class="t">
+  <tr><th>見え方</th><th>どんな行か</th><th>色が消えるとき</th></tr>
+  <tr><td class="c">黄色</td><td>「要確認の理由」に文が入っていて、まだ「確認済み」にしていない行（上の3・4行目）</td><td>「確認済み」にチェックを入れると消えます。</td></tr>
+  <tr><td class="c">オレンジ</td><td>科目が、「対応表」シートの「あなたの会計ソフトの科目名」に無い行（上の6行目）</td><td><b>「確認済み」では消えません。</b>「対応表」シートに科目名を入れる（<a href="#d5">5</a>）か、科目を選び直すと消えます。「設定」シートで利用する会計ソフトを選んでも消えます。会計ソフトを使っていない方は <span class="scr">使っていない</span> を選ぶと消えます。ただし、科目が「その他（要確認）」の行は、どれを選んでも残ります。</td></tr>
+  <tr><td class="c">青<br>（理由の文なし）</td><td>年が、「設定」シートの「対象の年」と違う行（上の8行目）。1〜3月に前の年の申告の準備をしていて、「対象の年」が前の年のときは、新しい年の行もこの色になります。色は、初めは青です。</td><td><b>「確認済み」では消えません。</b>年を直して対象の年と同じになると消えます。年が正しいときは、そのままで大丈夫です。書き出しには入りません（<a href="#d8">8</a>）。色は、次の順で付きます。「外す」の行は灰色の文字が先、次にオレンジ、次に黄色、いちばん最後が青です。なので、年が違っても、「要確認の理由」の文があって「確認済み」にしていない行は、黄色のままです。</td></tr>
+  <tr><td class="c">灰色の文字</td><td>「含める／外す」が「外す」の行（上の5行目）</td><td>書き出しや合計に入りません。</td></tr>
+  <tr><td class="c">色なし</td><td>確かめる必要がない行、または確認済みの行（上の2・7行目）</td><td>「確認済み」にしなくても書き出せます。</td></tr>
+</table>
+<p>色は、「設定」シートの <b>色（要確認）</b>・<b>色（対応表に無い科目）</b>・<b>色（年が違う）</b> で変えられます。<b>色（要確認）</b> は黄色の行の色、<b>色（年が違う）</b> は青の行の色です。</p>
+<p>色が付いた行は行全体に色が付くため、直せる列の薄い青が見えにくいことがあります。直せる列は手順3の「直せるのは」のとおりです。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">2</span><span class="t">「写真を見る」で、レシートの写真を開く</span></div>
+    <p>色が付いた行の、いちばん左の <span class="scr">写真を見る</span> を押してください。小さい窓が出ます。窓の上の青い写真の名前を押すと、ブラウザの新しいタブで、その行のレシートの写真が開きます。</p>
+    <p>「要確認の理由」の文を読み、写真と見比べてください。文の意味とすることは、この章の最後の表にあります。</p>
+    <p>理由が2つ以上あるときは、<span class="scr">／</span> で区切って並んでいます。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d4_2_photo.png" alt="「レシート」シートの4行目（文具のヤマダ）の「写真を見る」を押したところ。4行目の「写真を見る」に赤い枠と①がついていて、出てきた小さい窓の上の青い写真の名前に赤い枠と②がついている。列は A列と、E〜I列（年・月・日・店名・金額）が見える。小さい写真はぼかしてある">
+    <p class="cap">4行目（金額が読めなかった行）の写真を開くところ（小さい写真はぼかしています）</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">3</span><span class="t">写真を見て、違う所を直す</span></div>
+    <p>直せるのは<b>年・月・日・店名・金額・支払い手段・科目</b>、<b>支払い方の科目</b>、<b>含める／外す</b>、<b>外す理由</b>、<b>確認済み</b>、<b>メモ</b>です。薄い青のマスが、直してよいマスです。「文面」シートは触らないでください。</p>
+    <ul>
+      <li>年・月・日・金額は、半角の数字だけを入れてください（例：860）。</li>
+      <li>マイナスの金額や0円（ポイント・クーポンの全額払いなど）は入れないでください。外貨で払ったレシートやポイントを使ったレシートは、写真の金額と払った円の額を見比べてください。</li>
+      <li>支払い手段は、<span class="scr">現金</span>・<span class="scr">カード・電子マネー</span>・<span class="scr">その他</span> から選んでください。</li>
+      <li>科目は、マスの <b>▾</b> を押して一覧から選んでください。</li>
+    </ul>
+    <div class="note"><b>科目はAIによる仮の振り分けです。最終判断は、ご自身でお願いします。</b>経費になるかどうかや、何費にするかの質問には、販売元は答えられません（<a href="#d9">9</a>）。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d4_3_fix.png" alt="「レシート」シートの店名・金額・支払い手段・科目の列。4行目（文具のヤマダ）の金額「860」に赤い枠がついている。科目のマス（消耗品費）に赤い枠がついていて、そこから科目の一覧（租税公課・荷造運賃・水道光熱費・…）が下に続いている">
+    <p class="cap">金額に 860 と入れ、科目の一覧を開いたところ（一覧は下に続きます）</p>
+  </div>
+</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">4</span><span class="t">「確認済み」にチェックを入れる</span></div>
+  <p>直し終わったら（直す所が無かったときも）、その行の <b>確認済み</b> のマスを押して、チェックを入れてください。</p>
+  <p>チェックを入れると、黄色が消えます。「要確認の理由」の文は残りますが、色が消えていれば大丈夫です。</p>
+  <div class="see"><b>確認：</b>直した行の黄色が消えていること</div>
+  <img loading="lazy" class="shot" src="/guide/img/d4_4_check.png" alt="「レシート」シートの右側（H〜R列）。4行目（文具のヤマダ）の「確認済み」のチェックに赤い枠がついている。チェックを入れたので、4行目の黄色は消えて白くなっている">
+  <p class="cap">4行目にチェックを入れたところ。4行目の黄色が消えました</p>
+</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">5</span><span class="t">使わないレシートは「外す」にする</span></div>
+  <p>この写真のレシートを使わないときは、その行の <b>含める／外す</b> の <b>▾</b> を押して、<span class="scr">外す</span> を選んでください。</p>
+  <p>「外す」の行は灰色の文字になり、書き出しや合計に入りません。あとで <span class="scr">含める</span> に戻すこともできます。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d4_5_exclude.png" alt="「レシート」シートの右側（H〜R列）。3行目（東京メトロ）の「含める／外す」のマスに①の赤い枠がついている。開いた一覧の「外す」に②の赤い枠がついている">
+  <p class="cap">「含める／外す」の一覧を開いたところ</p>
+</div>
+
+<h3>「要確認の理由」の文と、すること</h3>
+<table class="t">
+  <tr><th>出ている文</th><th>すること</th></tr>
+  <tr><td><span class="scr">金額が読めません。</span></td><td>写真を見て金額を直し、「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">日付が読めません。</span></td><td>写真を見て年・月・日を直し、「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">年が不明です。</span></td><td>写真を見て年を入れ、「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">読み取りに自信がありません。画像を見て確かめてください。</span></td><td>写真を見て違う所を直し、「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">同じ日付・同じ金額の行があります。同じレシートかもしれません。</span></td><td>同じ写真なら、片方を「外す」にしてください。別のレシートなら、そのまま「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">会計ソフトにカードを連携している方はカード払いの分を取り込むと二重になります。その場合は「設定」の「カード・電子マネーの行」を「書き出さない」にしてください。</span></td><td>この文は、支払い手段（J列）が「カード・電子マネー」の行に、どの会計ソフトでも付きます。会計ソフトにカード・電子マネーをつないでいて、その分がすでに会計ソフトに入っているときは、「設定」シートのいちばん下の「カード・電子マネーの行」を「書き出さない」にしてください（<a href="#d5">5</a>の手順1）。つないでいないときは、「書き出す」のまま、金額を確かめて「確認済み」にチェックを入れてください。会計ソフトを使っていない方は、二重になる心配はありません。</td></tr>
+  <tr><td><span class="scr">レシートではない可能性があります。</span></td><td>この行は、最初から「外す」になっています。レシートでなければ、そのままで大丈夫です。レシートだったときは、写真を見て年・月・日・店名・金額・支払い手段・科目を入れ、「含める」にして「確認済み」にチェックを入れてください。その写真は「読めなかった（確認用）」フォルダに残るので、消さないでください。</td></tr>
+  <tr><td><span class="scr">1枚に違う種類の買い物が混ざっているかもしれません。画像を見て、対象にしないなら「含める／外す」を「外す」にしてください。</span></td><td><b>この行は、「確認済み」だけでは書き出せません。</b>対象にしないときは、「含める／外す」を「外す」にしてください。経費に入れる分があるときはこの行を「外す」にし、空いている行に経費にする金額を手で入力してください。科目が分かれるときは科目ごとに別の行にします。手で入力する方法はこの表の下の「手で入力するとき」を見てください。</td></tr>
+  <tr><td><span class="scr">科目が対応表に無いため、振り分けられませんでした。</span></td><td>科目を一覧から選び直し、「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">写っているレシートの枚数と、読み取った行の数が合いません。</span></td><td>写真を見て、行の数と中身を確かめてください。足りない分は手で入力するか、足りないレシートだけを撮って送ってください。確かめたら「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">1枚の写真に、読み取りの上限を超える枚数のレシートが写っています。1枚ずつ撮り直すと読みやすくなります。</span></td><td>レシートを1枚ずつ撮り直して送ってください。全部を1枚ずつ撮り直して送ったときは、元の写真からできた行をすべて「外す」にしてください。読めていなかったレシートだけを撮り直したときは、元の行の中身を確かめて「確認済み」にチェックを入れてください。</td></tr>
+  <tr><td><span class="scr">PDFの19・20ページ目が読み取れていないかもしれません。そのページを開いて、レシートが写っていれば、写真で撮って送るか、手で入力してください。</span></td><td>この文は「レシート」シートの「要確認の理由」に出ます。<span class="scr">写真を見る</span> を押し、出てきた小さい窓の青い名前を押してPDFを開き、書いてあるページを見てください。PDFはドライブの画面で開きます。左上のページの番号の欄に、書いてあるページの数字を入れると、そのページに移れます（番号の欄は<span class="scr">1 / 20 ページ</span>のように出ます。数字はPDFによって変わります）。レシートが写っていれば、そのレシートを写真で撮って送るか、手で入力してください。写っていなければ、そのままで大丈夫です。最後に、その行の中身を確かめて「確認済み」にチェックを入れてください。同じPDFの行には、すべて同じ文が付きます。1行を確かめれば、同じPDFのほかの行も同じ手順で大丈夫です。</td></tr>
+<tr><td><span class="scr">支払い手段が空です。「設定」の「カード・電子マネーの行」を「書き出さない」にしているので、J列で支払い手段を選ぶまでこの行は書き出せません。</span></td><td>この文は、「設定」の「カード・電子マネーの行」を「書き出さない」にしているときだけ付きます。J列で支払い手段（現金・カード・電子マネー・その他）を選び、「確認済み」にチェックを入れてください。</td></tr>
+</table>
+<p>手で入力するときは、「レシート」シートのいちばん下の空いている行に、年・月・日・店名・金額を入れ、科目を一覧から選び、支払い手段（J列）も一覧から選び、「含める／外す」を「含める」にしてください。合計と書き出しに入ります。読み取った行をコピーして作らないでください。「含める」でない行は、書き出しに入りません。</p>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 5 ===== -->
+<h2 id="d5">5. 会計ソフトの科目名に合わせる（対応表）</h2>
+<p class="chlead">会計ソフトを使っている方だけの章です。スプレッドシートの科目名を、あなたの会計ソフトの科目名に合わせます。最初に書き出す前に1回行えば、あとは同じものを使えます。会計ソフトを使っていない方は、<a href="#d7">7</a>へ進んでください。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">1</span><span class="t">「設定」シートで、利用する会計ソフトを選ぶ</span></div>
+    <p>下の <b>設定</b> のシートを開き、<b>利用する会計ソフト</b> の行の、B列のマスの <b>▾</b> を押してください。</p>
+    <p><span class="scr">マネーフォワード</span>・<span class="scr">freee</span>・<span class="scr">弥生</span>・<span class="scr">使っていない</span> の中から、お使いの会計ソフトを選んでください。</p>
+    <p><b>freeeを選ぶと</b>、「対応表」シートの空いている所に、初期の科目名が入ります。</p>
+    <p><b>マネーフォワード・弥生を選んでも</b>、「対応表」シートの空いている所に、初期の科目名が入ります。会計ソフトの科目名と違うときは、「対応表」シートの右の列を直してください（入れ方は、下の「対応表」シートを開く手順にあります）。</p>
+    <p>会計ソフトを替えると、これまでに書き出した行もすべて新しい行として書き出されます。前の会計ソフトに取り込んだ分と合わせて取り込むと二重になります。</p>
+    <p><b>カード・電子マネーをつないでいる方は、もう1か所選びます。</b>「設定」シートのいちばん下に、<b>カード・電子マネーの行</b> の行があります。B列のマスの <b>▾</b> を押してください。会計ソフトにカード・電子マネーをつないでいる方は、<span class="scr">書き出さない</span> を選んでください。つないでいる分を取り込むと二重に入ります。つないでいないときは、初めの <span class="scr">書き出す</span> のままで大丈夫です。</p>
+    <div class="see"><b>freeeを選んだのに対応表に科目名が入らないとき：</b>メニュー <b>レシート整理</b> → <b>設定を検査する</b> を押してください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d5_1a_tab.png" alt="シートの見出しの並び。「設定」に赤い枠がついている">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d5_1b_soft.png" alt="「設定」シートの1〜11行目。4行目（利用する会計ソフト）のB列に①の赤い枠がついていて、開いた一覧の「freee」に②の赤い枠がついている。一覧は上から「マネーフォワード」「freee」「弥生」「使っていない」の順">
+    <p class="cap">「設定」シートの1〜11行目。4行目「利用する会計ソフト」の一覧を開いたところ（freeeを選んだときの例）</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d5_1c_noncash.png" alt="「設定」シートの63〜74行目（いちばん下の部分）。「カード・電子マネーの行」の行のB列に①の赤い枠がついていて、開いた一覧の「書き出さない」に②の赤い枠がついている。一覧は上から「書き出す」「書き出さない」の順。その下の70行目は「色（年が違う）」（B列は開いた一覧に隠れている）">
+    <p class="cap">「設定」シートのいちばん下の「カード・電子マネーの行」の一覧を開いたところ（つないでいる方は「書き出さない」）</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">2</span><span class="t">「確認」の画面が出たら、どちらかを押す</span></div>
+    <p>前に別の会計ソフトに書き出した行があるときは、先に次の画面が出ます。題は <span class="scr">「利用する会計ソフト」を変えます</span> です。</p>
+    <p><span class="scr">「freee」に書き出した行が5件あります。「マネーフォワード」に変えると、次の書き出しではその行も含めて全部の行を書き出します。「freee」と「マネーフォワード」の両方に取り込むと、同じ買い物が二重に入ります。「マネーフォワード」に変えますか。（「いいえ」を押すと「freee」に戻します）</span></p>
+    <table class="t">
+      <tr><th>押すボタン</th><th>どうなるか</th></tr>
+      <tr><td class="c">OK</td><td>新しい会計ソフトに変わります。次の書き出しでは、前に書き出した行も含めて全部の行を書き出します。前の会計ソフトにも取り込んでいるときは、新しい会計ソフトに同じ行を取り込むと二重になります。</td></tr>
+      <tr><td class="c">いいえ</td><td>前の会計ソフトに戻ります。画面の右下に <span class="scr">「利用する会計ソフト」を「freee」に戻しました。</span> と出ます。</td></tr>
+    </table>
+    <p>確認の画面をそのままにして30秒より長くたってから押すと、設定が戻らないことがあります。</p>
+    <p>スマホのアプリで「利用する会計ソフト」を変えたときは、この画面は出ません。どちらのときも、パソコンで書き出しを押したときに同じ画面が出ます。前の会計ソフトのままにしたいときは、そこで「いいえ」を押してください。何も書き出さず、前の会計ソフトに戻ります。結果の画面に <span class="scr">「利用する会計ソフト」を「freee」に戻しました。</span> と出ます。</p>
+    <p>対応表にすでに科目名が入っているときは、<span class="scr">対応表の科目名を、選んだ会計ソフトの初期値に置き換えますか？</span> と出ます。</p>
+    <table class="t">
+      <tr><th>押すボタン</th><th>どうなるか</th></tr>
+      <tr><td class="c">OK</td><td>対応表の科目名を、選んだ会計ソフトの初期の科目名に全部置き換えます。自分で入れた科目名も置き換わります。マネーフォワード・弥生でも、初期の科目名に置き換わります。</td></tr>
+      <tr><td class="c">いいえ</td><td>自分で入れた科目名は残し、空いている所にだけ初期の科目名を入れます。</td></tr>
+    </table>
+    <p>自分で入れた科目名を残したいときは、<span class="scr">いいえ</span> を押してください。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d5_2_confirm.png" alt="「確認」の画面。文は「対応表の科目名を、選んだ会計ソフトの初期値に置き換えますか？」。下の左の「いいえ」と右の「OK」の両方に赤い枠がついている">
+    <p class="cap">対応表に科目名が入っているときに出る画面</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">3</span><span class="t">「対応表」シートを開き、会計ソフトの科目名と見比べる</span></div>
+    <p>下の <b>対応表</b> のシートを開いてください。</p>
+    <ul>
+      <li>左の列 <b>内部の科目名</b> は、レシート整理シートの科目名です。</li>
+      <li>右の列 <b>あなたの会計ソフトの科目名</b> に、ご自分の会計ソフトの科目名を入れてください。</li>
+    </ul>
+    <p>会計ソフトの中の、科目の一覧の画面で、科目名を確かめられます。一覧の見方は、各社の公式の説明をご覧ください。初期の科目名が入っていない所は、ご自分の会計ソフトの科目名を入れてください。</p>
+    <div class="see"><b>会計ソフトの科目名は、会計ソフト側で変えなくて大丈夫です。</b>この対応表の右の列を、会計ソフトの科目名に合わせてください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d5_3a_tab.png" alt="シートの見出しの並び。「対応表」に赤い枠がついている">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d5_3b_table.png" alt="「対応表」シートのA〜D列の1〜10行目。見出しは「内部の科目名」「あなたの会計ソフトの科目名」。8行目「接待交際費」の右は「交際費」、9行目「損害保険料」の右は「保険料」で、その2つに赤い枠がついている。B列の見出しは幅の都合で途中までしか見えない">
+    <p class="cap">freeeを選んだときの「対応表」シートの1〜10行目。左と右で名前が違う所があります（8行目・9行目）</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">4</span><span class="t">科目名の決まりを確かめて、入れる</span></div>
+    <table class="t">
+      <tr><th>会計ソフト</th><th>科目名の決まり</th></tr>
+      <tr><td class="c">弥生</td><td>科目名は10文字までです。</td></tr>
+      <tr><td class="c">マネーフォワード</td><td>科目名は30文字までです。会計ソフトに無い科目名のまま取り込むと、「未確定勘定」という科目になります。</td></tr>
+      <tr><td class="c">freee</td><td>科目名が会計ソフトに無いと取り込めません。</td></tr>
+    </table>
+    <p>右の列に科目名を入れると、「レシート」シートのオレンジの色が消え、<b>書き出し時の科目名</b> の列に、入れた名前が出ます。</p>
+    <p>いちばん下の <b>その他（要確認）</b> には、初期の科目名が入っていません。この科目の行は、「レシート」シートで科目を選び直すと、色が消えます（<a href="#d4">4</a>の3）。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d5_4_other.png" alt="「対応表」シートの18〜25行目。25行目「その他（要確認）」の右のB列の空いたマスに赤い枠がついている">
+    <p class="cap">「対応表」シートのいちばん下（18〜25行目）。「その他（要確認）」の右は空いています</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">5</span><span class="t">支払い方の科目を確かめる</span></div>
+    <p>マネーフォワード・freee・弥生のどれでも、ファイルの貸方の科目は、その行の <b>支払い方の科目</b>（M列）です。</p>
+    <p>「レシート」シートの <b>支払い方の科目</b> が空の行は、「設定」シートの <b>ふだんの支払い方法の科目</b> の名前で書き出します。初めは <span class="scr">事業主借</span> が入っています。</p>
+    <p>行ごとに変えたいときは、「レシート」シートのその行の <b>支払い方の科目</b>（M列）に科目名を入れてください。</p>
+    <p>どの会計ソフトでも、J列の「支払い手段」を変えても書き出しの貸方の科目は自動では変わりません。店の現金とご自分の財布・カード（事業主借）を両方使う方は、多く使う方を「ふだんの支払い方法の科目」に入れてください。違う払い方の行だけ支払い方の科目（M列）に科目名を入れてください。</p>
+    <p>弥生は10文字までという決まりがこの科目名にもあてはまります。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d5_5_pay.png" alt="「設定」シートの1〜5行目。5行目「ふだんの支払い方法の科目」の「事業主借」に赤い枠がついている">
+    <p class="cap">「設定」シートの1〜5行目（5行目の「事業主借」が初めに入っています）</p>
+  </div>
+</div>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 6 ===== -->
+<h2 id="d6">6. 確認して書き出す → 会計ソフトに取り込む</h2>
+<p class="chlead">会計ソフトを使っている方の章です。メニューの「確認して書き出す」で、会計ソフトに取り込むためのファイル（インポート用のファイル）を作ってください。そのファイルを、会計ソフトに取り込みます。パソコンで行います。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">1</span><span class="t">「設定を検査する」で、設定を確かめる</span></div>
+    <p>書き出す前に「設定」シートの次の項目が入っているか確かめてください。</p>
+    <ul>
+      <li><b>対象の年</b>：書き出すレシートの年です（例：2026）。年が変わったときは<a href="#d8">8</a>も見てください。</li>
+      <li><b>利用する会計ソフト</b>：<a href="#d5">5</a>で選んだものです。</li>
+      <li><b>ふだんの支払い方法の科目</b>：初めは「事業主借」です。「支払い方の科目」が空の行の貸方に使います。空にしないでください。空にすると書き出しの前に止まります。</li>
+      <li><b>書き出しの方法</b>：初めは「ファイルを作る」です。弥生のときだけ使います。マネーフォワードとfreeeではいつもファイルを作ります。</li>
+      <li><b>マネーフォワードのファイルの文字コード</b>：初めは「UTF-8」です。マネーフォワードのときだけ使います。</li>
+    </ul>
+    <div class="note"><b>会計ソフトにカードを連携している方は、カード払いの分を取り込むと二重になります。</b>どの会計ソフトでも、つないでいるときは、書き出す前に「設定」シートのいちばん下の「カード・電子マネーの行」を「書き出さない」にしてください（<a href="#d5">5</a>の手順1）。つないでいないときは「書き出す」のままで大丈夫です。通帳（銀行口座）をつないでいる方は、通帳ですでに会計ソフトに入っている分の行を、書き出す前に「外す」にしてください（<a href="#d4">4</a>の手順5）。「その他」の行は、この設定にかかわらずいつも入ります。</div>
+    <p>メニュー <b>レシート整理</b> → <b>設定を検査する</b> を押してください。設定をまとめて調べられます。<span class="scr">検査が完了しました</span> と出れば大丈夫です。</p>
+    <p><span class="scr">設定に直す所があります</span> と出たときは、出た文字を<a href="#d10">10</a>で探してください。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d6_1_check.png" alt="「設定の検査結果」の画面。見出し「検査が完了しました」に赤い枠がついている。その下に「見出し・数式・保護・入力規則・設定値に問題はありませんでした。」と出ている。右下に「閉じる」がある。">
+    <p class="cap">「設定を検査する」で問題が無かったときの画面</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">2</span><span class="t">メニューの「確認して書き出す」を押す</span></div>
+    <p>メニュー <b>レシート整理</b> → <b>確認して書き出す</b> を押してください。</p>
+    <p>押したあとは結果の画面が出るまで待ってください。</p>
+    <p>「対象の年」と同じ年で「含める／外す」が「含める」の行のうち、まだ書き出していない行を書き出します。前に書き出した行は入りません。</p>
+    <p>マネーフォワード・freee・弥生のどれでも、支払い手段（J列）が「現金」「カード・電子マネー」「その他」のどの行もファイルに入ります。会計ソフトにカード・電子マネーをつないでいる方は、「設定」シートのいちばん下の「カード・電子マネーの行」を「書き出さない」にしてください。カード・電子マネーの行はファイルに入らなくなります（<a href="#d5">5</a>の手順1）。「書き出さない」のときは、J列が空の行も入りません。「その他」の行は、いつも入ります。どの会計ソフトでも、会計ソフトにつないでいる通帳・カード・電子マネーの分を取り込むと二重登録になります。通帳（銀行口座）をつないでいる方は、通帳ですでに会計ソフトに入っている分の行を、書き出す前に「含める／外す」で「外す」にしてください（<a href="#d4">4</a>の手順5）。</p>
+    <p>前に書き出した分を含めてもう一度すべて書き出したいときは、メニューの「<b>前に出した分も含めて書き出す</b>」を押してください。前に書き出した行が1件以上あると次の確認の画面が出ます。</p>
+    <ul>
+      <li>題：<span class="scr">前に出した分も書き出しますか</span></li>
+      <li>本文：<span class="scr">前に書き出した○件があります。これも含めて、もう一度すべてを書き出します。前のファイルを取り込み済みだと、同じ仕訳が二重に入ります。書き出しますか。</span></li>
+      <li>ボタン：「OK」／「いいえ」</li>
+    </ul>
+    <div class="note"><b>「OK」を押すと、前に書き出した行も含めてもう一度すべて書き出します。前のファイルを取り込み済みのときは同じ仕訳が二重に入ります。</b> 取り込み済みのときは「いいえ」を押してください。</div>
+    <div class="note"><b>会計ソフトの年度や会計期間が合わずに1件も取り込めなかったときは、もう一度書き出さないでください。</b>年度や会計期間を合わせてから、「インポート用ファイル」フォルダの同じファイルを選び直してください。</div>
+    <p>前に書き出したあとに新しい行が1つも無いときは、次の画面が出ます。</p>
+    <ul>
+      <li>題・見出し：<span class="scr">新しく書き出す行がありません</span></li>
+      <li>本文：<span class="scr">前に書き出した○件のほかに、新しい行はありません。もう一度全部書き出したいときは、メニューの『前に出した分も含めて書き出す』を使ってください。</span></li>
+    </ul>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d6_2_menu.png" alt="メニュー「レシート整理」を開いた一覧（8項目。一覧は上から「はじめに」「今すぐ読む」「確認して書き出す」「前に出した分も含めて書き出す」「設定を検査する」「写真を送るアプリを開く」「困ったとき」「お問い合わせ」）。メニューの名前「レシート整理」に赤い枠と①がつき、一覧の3番目「確認して書き出す」に赤い枠と②がついている">
+    <p class="cap">メニュー「レシート整理」の「確認して書き出す」</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d6_6_again.png" alt="「前に出した分も書き出しますか」の確認の画面。題に赤い枠がついている。本文に「前に書き出した5件があります。」が出ている。右下に「いいえ」と「OK」のボタンがある。">
+    <p class="cap">前に書き出した分があるときに出る確認の画面です。「OK」を押すと、前に書き出した分も含めてもう一度すべて書き出します。取り込み済みのときは「いいえ」を押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d6_7_nothing.png" alt="「新しく書き出す行がありません」の画面。題に赤い枠がついている。本文に「前に書き出した5件のほかに、新しい行はありません。」が出ている。右下に「閉じる」がある。">
+    <p class="cap">もう一度「確認して書き出す」を押して、新しい行が無かったときの画面です</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">3</span><span class="t">止まったときは、出た行を直して、もう一度押す</span></div>
+    <p>直す行があるとファイルは作らずに止まります。画面には <span class="scr">確認が必要な行があります（3件）</span> のように出ます。</p>
+    <p>下の青いリンクは直す行の一覧です。リンクを押すとブラウザの新しいタブでスプレッドシートが開き、その行に移ります。<a href="#d4">4</a>のとおりに直してから、もう一度「<b>確認して書き出す</b>」を押してください。リンクを押すたびに新しいタブが開きます。直し終わったタブは閉じてください。</p>
+    <ul>
+      <li><span class="scr">※別の年の行が 1 件あります（今回の書き出し対象からは除いています）。</span>：「対象の年」と違う年の行があるというお知らせです。<b>不具合ではありません</b>（<a href="#d8">8</a>）。</li>
+      <li><span class="scr">同じ行が重なっています（○行目）。どちらかを消してから、もう一度書き出してください。</span>：同じ行が2つあります。2つの行の中身が同じときは、どちらか1つを消してください。中身が違うときは、あとから貼った行を消して、空いている行に打ち直してください。行をコピーして作らないでください。行を消すときは、左端の行番号を右クリックして <span class="scr">行を削除</span> を押してください（右クリックのメニューの写真は<a href="#d8">8</a>の手順3にあります）。そのあと、もう一度「確認して書き出す」を押してください。</li>
+      <li>この表示は写真から読み取った行をコピーして貼ったときに出ます。2つの行の中身が違うときは、あとから貼った行を消して空いている行に打ち直してください。行をコピーして作らないでください。</li>
+      <li><span class="scr">複数の買い物が混ざっている疑いがあるため、分割するか「外す」にしてください</span>：その行の「含める／外す」を「外す」にしてください。経費に入れる分は4章の表の下の「手で入力するとき」のとおり、空いている行に手で入力してください。</li>
+    </ul>
+    <p>ほかの文の意味は、<a href="#d10">10</a>の表にあります。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d6_3_stop.png" alt="「書き出し前の確認が必要です」の画面。見出し「確認が必要な行があります（3件）」の下の文に、確認が済んでいない行が2件、科目名が入っていない行が1件、別の年の行が1件あると出ている。その下に行へのリンクが3つ並んでいて、その一覧全体に赤い枠がついている。右下に「閉じる」がある。">
+    <p class="cap"><a href="#d4">4</a>の「レシート」シートのまま書き出そうとしたときの画面</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">4</span><span class="t">ファイルができたことを確かめる</span></div>
+    <p><b>書き出したあとに直した行は新しいファイルには入りません。</b>取り込み済みの行を直したときは会計ソフトの側でも直してください。下のリンク <span class="scr">直した行へ移動</span> から、直した行へ移れます。</p>
+    <p>直す行が無ければ次の画面が出ます。</p>
+    <ul>
+      <li>題・見出し：<span class="scr">ファイルができました</span></li>
+    </ul>
+    <p>画面には次の文が出ます。</p>
+    <ul>
+      <li>freeeのときは、先頭に <span class="scr">freeeの画面右上にある会計期間が○年か確かめてから取り込んでください。会計期間より前の日付の行は登録されません。</span> と出ます。</li>
+      <li><span class="scr">○年分の○件を、取り込み用のファイルにしました。</span></li>
+      <li>freeeのときは <span class="scr">freeeの取り込みの画面で、ダウンロードしたファイルをそのまま選んで取り込みます。ファイルは開かず、貼り付けも要りません。</span> と出ます。</li>
+      <li>前に書き出した行があるときは <span class="scr">前に書き出した行は入れていません（○件）。もう一度入れたいときは、メニューの『前に出した分も含めて書き出す』を使ってください。</span> と出ます。</li>
+      <li>書き出したあとに直した行があるときは <span class="scr">書き出したあとに直した行が○件あります。自動では入れ直していません。取り込み済みなら、会計ソフトの側で直してください。『外す』に変えた行は見つけられないので、取り込み済みなら会計ソフトで消してください。</span> と出ます。</li>
+      <li>別の年の行があるときは <span class="scr">別の年の行が ○ 件あります（今回の書き出し対象からは除いています）。</span> と出ます。</li>
+      <li>「設定」の「カード・電子マネーの行」を「書き出さない」にしているときは（3つの会計ソフトとも）、カード・電子マネーの行があると <span class="scr">『カード・電子マネーの行』を『書き出さない』にしているので、カード・電子マネーで払った○件（合計○円）はファイルに入れていません。会計ソフトにつないでいないときは『設定』の『カード・電子マネーの行』を『書き出す』に戻してもう一度『確認して書き出す』を押してください。</span> と出ます。</li>
+      <li>「カード・電子マネーの行」を「書き出さない」にしていて、支払い手段（J列）が空の行があるときは（3つの会計ソフトとも）<span class="scr">支払い手段（J列）が空か、選べる支払い手段に無い行が○件あります。『カード・電子マネーの行』を『書き出さない』にしているためファイルに入れていません。『レシート』シートのJ列で支払い手段を選んでからもう一度『確認して書き出す』を押してください。行へのリンクは下に出ます。</span> と出ます。</li>
+      <li>弥生のときは、表せない字があると <span class="scr">弥生のファイルで表せない字を『？』に置き換えました（○か所）。字を直したいときは、取り込んだあとに弥生の側で直してください。置き換えた行は下のリンクから開けます。</span> と出ます。</li>
+      <li>マネーフォワードで文字コードを「Shift_JIS」にしているときは、表せない字があると <span class="scr">文字コードが Shift_JIS のため、表せない字を『？』に置き換えました（○か所）。置き換えたくないときは『設定』シートの『マネーフォワードのファイルの文字コード』を UTF-8 にしてください。</span> と出ます。</li>
+    </ul>
+    <p>画面の下のリンクは次のとおりです。</p>
+    <ul>
+      <li><span class="scr">ダウンロードする：（作ったファイルの名前）</span>：ファイルを受け取れます。</li>
+      <li><span class="scr">保存先のフォルダを開く</span>：「インポート用ファイル」フォルダが開きます。</li>
+      <li><span class="scr">直した行へ移動：○行目</span>：直した行があるときだけ出ます。</li>
+      <li><span class="scr">『？』に置き換えた行へ移動：○行目</span>：弥生と、マネーフォワードで文字コードが Shift_JIS のときに、『？』に置き換えた行があるときだけ出ます。押すとその行に移ります。</li>
+      <li><span class="scr">ほかに○行あります（リンクは10行まで出しています）。</span>：『？』に置き換えた行が10行より多いときに出ます。</li>
+    </ul>
+    <p>このファイルに入っている科目と件数は、次のように出ます。件数の多い順に15科目まで出ます。ファイルが2つ以上に分かれたときは出ません。取り込んだあと、会計ソフトの件数と見比べるのに使えます。</p>
+    <ul>
+      <li><span class="scr">このファイルに入っている科目と件数</span></li>
+      <li><span class="scr">消耗品費　3件</span></li>
+      <li><span class="scr">ほかに2科目あります（件数の多い順に15科目まで出しています）。</span>（科目が多いときだけ出ます）</li>
+    </ul>
+    <p>15科目より多いときに出ていない科目の件数は、「インポート用」シートで科目名の列を絞り込むと見られます。</p>
+    <p>最後に <span class="scr">リンクが開けないときは、Googleドライブの『インポート用ファイル』フォルダを開いて、『（作ったファイルの名前）』をダウンロードしてください。</span> と出ます。</p>
+    <p>ファイルは、Googleドライブの <b>インポート用ファイル</b> のフォルダにも残ります。</p>
+    <p>書き出しが終わると、開いているシートが「インポート用」に替わります。</p>
+    <p>freee・弥生のときだけ、次の文も出ます。<span class="scr">消費税の区分は会計ソフトの初期設定に従います。課税事業者の方は取り込み後に会計ソフト上で確認が必要です。</span></p>
+    <p>このファイルには税率ごとの金額（8%と10%）や登録番号は入りません。1枚のレシートは合計金額の1行で書き出します。税率が混ざるレシートを分ける作業や登録番号の確認は、写真を見ながら会計ソフトで行ってください。</p>
+    <p>「閉じる」が見えないときは小窓の中を下へスクロールしてください。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d6_4_done.png" alt="「ファイルができました」の画面。小窓の題「ファイルができました」と右上の×。白い枠の中の見出し「ファイルができました」に赤い枠はない。本文に「freeeの画面右上にある会計期間が2026年か確かめてから取り込んでください。会計期間より前の日付の行は登録されません。」「2026年分の35件を、取り込み用のファイルにしました。」「freeeの取り込みの画面で、ダウンロードしたファイルをそのまま選んで取り込みます。ファイルは開かず、貼り付けも要りません。」「消費税の区分は会計ソフトの初期設定に従います。課税事業者の方は取り込み後に会計ソフト上で確認が必要です。」が出ている。その下に「このファイルに入っている科目と件数」と科目ごとの行（消耗品費　15件／接待交際費　9件／会議費　8件／旅費交通費　1件／荷造運賃　1件／通信費　1件）が出ている。いちばん下に「リンクが開けないときは…」の文の頭が見えている。赤い枠は無い。右に縦のスクロールの棒がある。">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d6_4_done2.png" alt="小窓の中を下まで動かしたところ。上に小窓の題「ファイルができました」と×。「消費税の区分は会計ソフトの初期設定に従います。課税事業者の方は取り込み後に会計ソフト上で確認が必要です。」の文、「このファイルに入っている科目と件数」と科目ごとの行（消耗品費　15件／接待交際費　9件／会議費　8件／旅費交通費　1件／荷造運賃　1件／通信費　1件）。「リンクが開けないときは、Googleドライブの『インポート用ファイル』フォルダを開いて、『2026年分_freee支出取引_0615-1214_35件_20261214-231858.xlsx』をダウンロードしてください。」の文の下のリンク「ダウンロードする：2026年分_freee支出取引_0615-1214_35件_20261214-231858.xlsx」に赤い枠がついている。その下に「保存先のフォルダを開く」のリンクがある。右下に「閉じる」のボタンが写っている。">
+    <p class="cap">書き出しが終わったときの画面（freeeを選んだときの例）。上は開いたときの画面、下は小窓の中を下まで動かしたところです。小窓の中は、下へ動かすと「閉じる」が見えます</p>
+  </div>
+</div>
+
+<div class="note"><b>結果の画面が出なかったときは、もう一度「確認して書き出す」を押してください。</b>結果の画面が出たら、そのとき作ったファイルを使ってください。フォルダに前のファイルが残っていても、使わないでください。<span class="scr">新しく書き出す行がありません</span> と出たときは、書き出しは済んでいます。「インポート用ファイル」フォルダで、名前が「○年分_」で始まるファイルのうち、名前の最後の日時がいちばん新しいものを使ってください（名前の最後に「_1」「_2」が付いて分かれているときは、同じ日時のものを全部使います。「書き出し記録の控え」は使いません）。</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">5</span><span class="t">ファイルを会計ソフトに取り込む</span></div>
+    <p>作られるファイルの名前は次の形です。</p>
+    <table class="t">
+      <tr><th>会計ソフト</th><th>ファイルの名前</th></tr>
+      <tr><td class="c">マネーフォワード</td><td>2026年分_マネーフォワード仕訳帳_（最初の日）-（最後の日）_（件数）件_（作った日時）.csv</td></tr>
+      <tr><td class="c">freee</td><td>2026年分_freee支出取引_（最初の日）-（最後の日）_（件数）件_（作った日時）.xlsx</td></tr>
+      <tr><td class="c">弥生</td><td>2026年分_弥生インポート_（最初の日）-（最後の日）_（件数）件_（作った日時）.csv</td></tr>
+    </table>
+    <ul>
+      <li>最初の日と最後の日は月日の4桁で入ります（例：0712-1212）。作った日時は年月日-時分秒です（例：20261213-142158）。</li>
+      <li>弥生で行が多いときは、1,000行か約1MBごとにファイルが分かれます。名前の最後に _1・_2 が付きます。</li>
+    </ul>
+    <p>取り込みの操作は会計ソフトの公式の説明をご覧ください。ダウンロードしたファイルはExcelなどで開かず、そのまま会計ソフトで選んでください。「インポート用ファイル」フォルダの「書き出し記録の控え（消さないでください）」には触らないでください。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d6_5_import_folder.png" alt="Googleドライブの「インポート用ファイル」フォルダの画面。上に「マイドライブ ＞ レシート整理シート ＞ インポート用ファイル」の道筋が出ている。フォルダの中に、Excelのファイルが1つ入っている。ファイル名「2026年分_freee支出取引_1201-1204_5件_20261213-224256.xlsx」に赤い枠がついている。右のほうに「自分」「22:42 自分」「6 KB」の表示が見える。持ち主の丸い絵はぼかしてある。">
+    <p class="cap">「インポート用ファイル」のフォルダ（freeeで作ったファイルの例）。赤い枠のファイルを、会計ソフトに取り込みます。</p>
+  </div>
+</div>
+
+<h3>マネーフォワード</h3>
+<ul>
+  <li>専用ページの「MF自動送信サポート」は、このファイルを取り込む方法とは別のオプションです。送るシート（別のスプレッドシート）から、マネーフォワード クラウド確定申告に仕訳を送ります。送るのは、メニュー「マネーフォワードに送る」を押したときだけです。画面共有での手伝いが付く有料のオプションで、購入者専用ページから申し込めます。</li>
+  <li>取り込む前にマネーフォワードで対象の年（例：2026年）の年度を開いてください。年度の外の日付の仕訳は取り込めません。</li>
+  <li>年度が合わずに1件も取り込めなかったときは、もう一度書き出さないでください。年度を合わせてから、同じファイルを選び直してください。</li>
+  <li>「会計帳簿」→「仕訳帳」→「インポート」→「仕訳帳」を開き、「ファイルを選択」を押して、ダウンロードしたファイルを選んでください。ファイルを開いたり貼り付けたりする必要はありません。</li>
+  <li>取り込みの画面で<span class="scr">『勘定科目の設定』</span>が出たら今ある科目に<span class="scr">『変換』</span>してください。「追加」は選ばないでください。何も選ばずに次へ進むと「未確定勘定」になります。変換したら、次の書き出しのために「対応表」の「あなたの会計ソフトの科目名」を変換先の科目名に直してください。</li>
+  <li>税区分は入れていません。課税事業者の方は取り込んだあとに「仕訳帳」で税区分を確かめてください。</li>
+  <li>1枚のレシートは合計金額の1行で書き出します。8%と10%の内訳は入りません。</li>
+  <li>取り込んだあとは件数・金額・年度・科目・税区分を確かめてください。</li>
+  <li>取り込んだあとは「対応表」シートの右の列（「あなたの会計ソフトの科目名」）をマネーフォワードの科目名に直してください。</li>
+  <li>マネーフォワードのファイルの貸方の科目は、「レシート」シートのその行の「支払い方の科目」（M列）です。空の行は、「設定」シートの「ふだんの支払い方法の科目」（初めは「事業主借」）になります（<a href="#d5">5</a>の手順5）。</li>
+  <li>日本語の字が化けたときは、「一括削除」の「インポート履歴」で、このシートのファイルから取り込んだ分を全部消してください（前の月に取り込んだ分も消します）。そのあと「設定」シートの「マネーフォワードのファイルの文字コード」を切り替えてください（初めは「UTF-8」です。化けたときは「Shift_JIS」に、「Shift_JIS」で化けたときは「UTF-8」にします）。切り替えたら、メニューの「前に出した分も含めて書き出す」でもう一度書き出してください。</li>
+  <li>取り込みの操作はマネーフォワードの公式の説明「『仕訳帳』をインポートする」をご覧ください（<a href="https://biz.moneyforward.com/support/tax-return/guide/import-books/ib01.html">https://biz.moneyforward.com/support/tax-return/guide/import-books/ib01.html</a>）。</li>
+</ul>
+
+<h3>freee</h3>
+<ul>
+  <li>取り込む前に、freeeの画面右上にある会計期間がファイルの年と同じか確かめてください。ファイルの名前の頭に「2026年分」のように年が入っています。会計期間より前の日付の行は登録されません。</li>
+  <li>左のメニューの「取引入力」→「エクセルインポート」（「データ取込」の見出しの下）を開いてください。「形式の選択」で「支出取引データ」を選び、「ファイルのアップロード」で、ダウンロードしたファイルを選んでください（ドラッグでも選べます）。ファイルは開かず、貼り付けも要りません。</li>
+  <li>途中の「各列の読み込む項目を設定」と「データの処理」は、そのままにして進んでください。</li>
+  <li>最後に画面の下の「登録」の「登録する」を押してください。</li>
+  <li>「エラー箇所」と出て「登録する」が押せないときは、まだ何も登録されていません。「未登録の勘定科目です」と出たら、シートの「対応表」の科目名がfreeeの科目名と違います。次の順で進めてください。まだ一度もfreeeに取り込んでいないときは「登録する」を押さずに閉じてください。「対応表」の科目名を直したあと、メニュー「レシート整理」→「前に出した分も含めて書き出す」を押してください。確認の画面では、取り込み済みでないときは「OK」を押してください。取り込み済みの回があるときだけ下の1〜4を進めてください。
+    <ol>
+      <li>「各列の読み込む項目を設定」の表でエラーの行のいちばん左にある「無視」の列にチェックを入れてください。</li>
+      <li>表の下の「設定」を押してから「登録する」を押し、ほかの行を登録してください。</li>
+      <li>無視した行はfreeeで手で入力してください。</li>
+      <li>次の書き出しのためにシートの「対応表」の科目名をfreeeの科目名に直してください。</li>
+    </ol>
+  </li>
+  <li>「期首日以前の日付が指定されているため登録されません」は、会計期間の始まりより前の日付の行があるときに出ます。その行は登録されません。</li>
+  <li>同じファイルを2回取り込まないでください。登録した行が二重になります。取り込みすぎたときは、freeeの「インポート履歴」の「削除」で、その回に入った分をまとめて消せます。</li>
+  <li>取り込んだ行の税区分には、freeeの科目の初期の区分が入ります（例：課対仕入10%）。課税事業者の方はfreeeで確かめてください。</li>
+  <li>取り込みの操作はfreeeの公式の説明「Excel・販売管理ソフトからデータを取り込む(エクセルインポート)」をご覧ください（<a href="https://support.freee.co.jp/hc/ja/articles/216527163">https://support.freee.co.jp/hc/ja/articles/216527163</a>）。</li>
+</ul>
+
+<h3>弥生</h3>
+<ul>
+  <li>「やよいの青色申告 オンライン」で確かめた手順です。デスクトップ版などほかの弥生の製品の手順はここには書いていません。
+    <ol>
+      <li>メニュー「高度な機能」→「弥生データのインポート」を開いてください。</li>
+      <li>「取引データ」を選んでください。ダウンロードしたファイルを選び、「次へ」を押してください。ファイルが、名前の最後に _1・_2 の付いた何個かに分かれたときは、1つ取り込み終わってから、次のファイルをこの手順の1からくり返して取り込んでください。</li>
+      <li>弥生に無い科目があると「勘定科目の変換」の画面が出ます。「変換」「追加」「登録対象外」から選べます。ふつうは「登録対象外」は選ばず、「変換」で近い弥生の科目を選んでください。選んだら「次へ」を押してください。変換して取り込んだら、次の書き出しのために「対応表」の「あなたの会計ソフトの科目名」を変換先の科目名に直してください。</li>
+      <li>取り込めない取引があるときだけ、その一覧が出ます。「理由」を見てください。その取引を取り込まないときは「無視して次へ」を押してください。取り込まなかった取引は、弥生に手で入力してください。</li>
+      <li>「インポート開始」を押してください。終わりの知らせが出たら「OK」を押してください。</li>
+      <li>「かんたん取引入力」の画面に、取り込んだ取引が出ます。件数と科目を確かめてください。</li>
+    </ol>
+  </li>
+  <li>取り込みで「登録されていない勘定科目」と出たら、「登録対象外」は選ばずに「変換」で近い科目を選んでください。変換して取り込んだら、次の書き出しのために「対応表」の「あなたの会計ソフトの科目名」を変換先の科目名に直してください。</li>
+  <li>取り込んだあとは「対応表」シートの右の列（「あなたの会計ソフトの科目名」）を弥生の科目名に直してください。</li>
+  <li>店名の「～」「①」「㈱」「髙」などは弥生では「?」になって入ります（取り込みは止まりません）。店名は弥生の「摘要」の欄に入ります。</li>
+  <li>取り込みの操作は弥生の公式の説明「インポートデータの記述形式」をご覧ください（<a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=27183">https://support.yayoi-kk.co.jp/subcontents.html?page_id=27183</a>）。</li>
+</ul>
+
+<div class="note"><b>同じファイルを2回取り込まないでください。</b>freeeは同じ行を2回取り込むと重複します。マネーフォワードも取り込むたびに新しく登録されます。弥生も、同じファイルをもう一度取り込むと、上書きされずに重複して取り込まれます。</div>
+<div class="note"><b>次の場合は書き出しの記録があっても二重になることがあります。</b>ファイルをドライブから消しても書き出しの記録は消えません。別のコピーのシートでは記録が別なので、同じ行がもう一度入ります。2つのコピーから同じ行が出ないよう、コピーは1つだけ使い、要らないコピーはゴミ箱へ入れてください。会計ソフトを替えるとすべての行が新しい行になります。同じ店・同じ日・同じ金額でも、別のレシートなら別の行になります。</div>
+<div class="see"><b>科目はAIによる仮の振り分けです。最終判断はご自身でお願いします。</b></div>
+
+<h3>「書き出しの方法」を「シートだけ作る」にしているとき（弥生のみ）</h3>
+<p>ファイルは作らずに「インポート用」のシートだけを作ります。画面には題 <span class="scr">インポート用シートを作成しました</span>・見出し <span class="scr">シートを作成しました</span> に続けて、<span class="scr">「インポート用」シートを作成しました（152件）。</span> と出ます。このときは前に書き出した行も入ります。書き出しの記録は残りません。</p>
+
+<h3>「ファイルを作れませんでした」と出たとき</h3>
+<p>見出しに <span class="scr">ファイルを作れませんでした</span> と出て、次の文が続きます。</p>
+<p><span class="scr">ファイルを作れませんでした。作りかけのファイルは消してあり、書き出しの記録も変わっていません。『インポート用』のシートはそのまま残っています。もう一度試しても同じときは、メニューの『お問い合わせ』からご連絡ください。</span></p>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 7 ===== -->
+<h2 id="d7">7. 会計ソフトを使っていない方の集計</h2>
+<p class="chlead">会計ソフトを使っていない方も、このスプレッドシートだけで集計まで使えます。「合計」シートに科目ごと・月ごとの合計が出るので、申告書の経費の欄に写してください。パソコンで行います。</p>
+<div class="see"><b>空いている行が足りないことがあります。</b>6科目すべてを使うと、収支内訳書の空いている行（5行）では足りないことがあります。写す前に国税庁の案内か税務署・税理士で、空いている行の書き方を確かめてください。</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">1</span><span class="t">「設定」で「使っていない」を選ぶ</span></div>
+    <p>下の <b>設定</b> のシートを開き、<b>利用する会計ソフト</b> の <b>▾</b> から <span class="scr">使っていない</span> を選んでください。</p>
+    <p>選ぶと、メニューの「確認して書き出す」は「確認して合計を更新する」という名前に変わります。名前が変わらないときは、スプレッドシートを開き直すか、メニュー <b>レシート整理</b> → <b>設定を検査する</b> を押してください。</p>
+    <p>「使っていない」を選ぶと、メニューの「前に出した分も含めて書き出す」は出なくなります（メニューは7項目になります）。会計ソフトを選び直すと、また出ます。</p>
+    <p>前に別の会計ソフトを選んだことがある方には、<span class="scr">対応表の科目名を、選んだ会計ソフトの初期値に置き換えますか？</span> という確認の画面が出ます。その画面が出たら、<span class="scr">いいえ</span> を押してください。</p>
+    <p>「対応表」の空いている所に申告書の経費の欄の名前が入ります。「レシート」シートのオレンジ色の行は消えます。科目が「その他（要確認）」の行は残ります。</p>
+    <p>会計ソフトに取り込むファイルは作られません。</p>
+    <ul>
+      <li>対応表は、直さなくて大丈夫です。</li>
+      <li>「ふだんの支払い方法の科目」は、入力しなくて大丈夫です。</li>
+      <li>「インポート用ファイル」フォルダは、あっても問題ありません。</li>
+    </ul>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d7_1a_soft.png" alt="「設定」シートの1〜11行目。4行目（利用する会計ソフト）のB列に①の赤い枠がついていて、開いた一覧の「使っていない」に②の赤い枠がついている">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d7_1b_none.png" alt="「設定」シートの1〜5行目。4行目の「利用する会計ソフト」が「使っていない」になっていて、そのB列に赤い枠がついている">
+    <p class="cap">「利用する会計ソフト」を「使っていない」にしたところ</p>
+  </div>
+</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">2</span><span class="t">「合計」シートで、科目ごと・月ごとの合計を見る</span></div>
+  <p>下の <b>合計</b> のシートを開いてください。「合計」の金額は、<b>「対象の年」の行のうち「含める」の行だけ</b>を足したものです。「合計」シートは、いつ開いても最新の数字が出ます。写す前に必ず手順4の「<b>確認して合計を更新する</b>」を押し、<span class="scr">合計シートを更新しました</span> と出るのを見てください。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d7_2a_tab.png" alt="シートの見出しの並び。「合計」に赤い枠がついている">
+  <img loading="lazy" class="shot shot-gap" src="/guide/img/d7_2b_total.png" alt="「合計」シートの1〜24行目。見出しは「科目」「1月」〜「12月」「合計」。12月の列だけ数字があり、旅費交通費は168、消耗品費は2,360。合計の列も同じ数字で、ほかは0">
+  <p class="cap">「合計」シートの1〜24行目（12月から使い始めた例。科目は24行目の「雑費」まで続きます）</p>
+</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">3</span><span class="t">「合計」シートの下の数字を確かめる</span></div>
+  <p>科目の下に、補足が出ています。次の3つの数字が <b>0でないときは、写す前に「レシート」シートで直してください</b>。「確認が済んでいない行」と「合計に入っていない金額」は、0でないときにマスに色が付きます。</p>
+  <ul>
+    <li><b>確認が済んでいない行</b>：「要確認の理由」に文が入っていて、まだ「確認済み」にしていない行の数です（直し方は<a href="#d4">4</a>にあります）。オレンジの行や、年が違う青の行（理由の文が無い行）は数えません。</li>
+    <li><b>合計に入っていない金額</b>：科目が空・「その他（要確認）」・月が空の行などの金額です。</li>
+    <li><b>その他（要確認）の残り件数</b>：科目が「その他（要確認）」の行の数です。申告書に欄が無いため、科目を選び直してください。</li>
+  </ul>
+  <img loading="lazy" class="shot" src="/guide/img/d7_3_bottom.png" alt="「合計」シートの26〜34行目。A列の項目名は折り返して表示されている。30行目「その他（要確認）の残り件数」の値「1」、31行目「確認が済んでいない行」の値「2」、32行目「合計に入っていない金額（科目が空・「その他（要確認）」・月が空の行など）」の値「650」のB列に赤い枠がついている。31・32行目は色が付いている。33行目のA列には「上の3つの数字が0でないとき（「確認できません」を含む）は写す前にレシートの表で直してください。」で始まる補足が入っている">
+  <p class="cap">「合計」シートの下のほう。31・32行目は0でないので色が付いています</p>
+  <div class="see"><b>カード払いの行</b>は「要確認の理由」に文が入るため、「確認済み」にするまで「確認が済んでいない行」に数えられます。会計ソフトを使っていない方は、二重になる心配はありません。金額を確かめて、「確認済み」にチェックを入れてください。</div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">4</span><span class="t">メニューの「確認して合計を更新する」で、全部の行を調べる</span></div>
+    <p>写す前に、メニュー <b>レシート整理</b> → <b>確認して合計を更新する</b> を押してください。全部の行を調べます。</p>
+    <p>会計ソフトを <span class="scr">使っていない</span> に設定しているときはファイルは書き出しません。全部の行を調べて「合計」シートを更新するだけです。</p>
+    <ul>
+      <li>確認が済んでいない行があるか</li>
+      <li>1枚に違う種類の買い物が混ざっているかもしれない行を、「外す」にしてあるか</li>
+      <li>日付や金額が正しくない行があるか</li>
+      <li>科目が空か「その他（要確認）」の行があるか</li>
+    </ul>
+    <p>1つでも当てはまる行があると、止まって、行へのリンク付きの一覧が出ます。リンクを押してその行を直し、もう一度押してください。「合計」シートは、止まっていてもいつでも開けます。</p>
+    <p>画面に <span class="scr">※対象の年（2026年）以外の行が 1 件あります（集計からは除いています）。</span> と出ることがあります。「対象の年」と違う年の行があるというお知らせです。<b>不具合ではありません</b>（<a href="#d8">8</a>）。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d7_4_stop.png" alt="「合計を出す前の確認が必要です」の画面。見出し「確認が必要な行があります（3件）」の下に、行へのリンクが3つ並んでいて、その一覧全体に赤い枠がついている。一覧の上の文には、科目が空か一覧にない科目の行が1件あることと、「※対象の年（2026年）以外の行が 1 件あります（集計からは除いています）。」が出ている。右端に細いスクロールの棒があり、右下に「閉じる」がある。">
+    <p class="cap">直す行があって止まったときの画面</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">5</span><span class="t">「合計シートを更新しました」と出たら、写す準備ができました</span></div>
+    <p>当てはまる行がなければ、<span class="scr">合計シートを更新しました</span> と出ます。「合計」シートの科目名が、申告書の経費の欄の名前に整います。</p>
+    <p>ファイルは作りません。「インポート用」のシートには、<span class="scr">会計ソフトを「使っていない」に設定しているため、インポート用データは作成しません。「合計」シートをご覧ください。</span> と出ます。</p>
+    <p>画面には <span class="scr">申告書への写し方は（専用ページの名前）から開く使い方ガイド（毎日編）の「合計を申告書に写す」にあります。</span> と出ます。これは、このページのすぐ下にある見出し「合計を申告書に写す」のことです。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d7_5_done.png" alt="「集計を更新しました」の画面。見出し「合計シートを更新しました」に赤い枠がついている。その下に、「「合計」シートを申告書の経費の欄の名称で更新しました（ファイルは作成しません）。」、申告書に印字のない6科目は合計シート下部の補足のとおり空いている行に科目名を書いて写すこと、「申告書への写し方は購入者専用ページから開く使い方ガイド（毎日編）の「合計を申告書に写す」にあります。」が出ている。右上に×、右下に「閉じる」がある。">
+    <p class="cap">集計が終わったときの画面です。赤い枠の「合計シートを更新しました」が出ていれば、写す準備ができています</p>
+  </div>
+</div>
+
+<h3 id="d7-copy">合計を申告書に写す</h3>
+<div class="see">この案内は令和7年分（2025年分）の申告書の様式にもとづいています。専用ページの最新の案内と申告書の欄の名前を確かめてください。</div>
+<p>「合計」シートの科目名は、申告書の経費の欄の名前にそろえてあります。</p>
+<table class="t">
+  <tr><th>科目</th><th>写し方</th></tr>
+  <tr><td class="c">印字あり（17科目）<br><small>租税公課・荷造運賃・水道光熱費・旅費交通費・通信費・広告宣伝費・接待交際費・損害保険料・修繕費・消耗品費・減価償却費・福利厚生費・給料賃金・外注工賃・利子割引料・地代家賃・雑費</small></td><td>青色申告決算書（一般用）と収支内訳書（一般用）の両方に同じ名前で印字されています。青色申告の方は「青色申告決算書（一般用）」の、白色申告の方は「収支内訳書（一般用）」の、同じ名前の欄に写してください。</td></tr>
+  <tr><td class="c">空いている行に書く（6科目）<br><small>会議費・車両費・リース料・支払手数料・研修採用費・新聞図書費</small></td><td>申告書に印字がありません。空いている行に科目名を書いて写してください。空いている行は、令和7年分の様式で、青色申告決算書（一般用）が6行、収支内訳書（一般用）が5行です。空いている行が足りないときの書き方の質問には、販売元は答えられません。</td></tr>
+  <tr><td class="c">その他（要確認）</td><td>申告書に欄がありません。「レシート」シートで科目を選び直してください。</td></tr>
+</table>
+<p>17科目と6科目の区別と、空いている行の数は、令和7年分の様式で確認したものです。この案内は、令和7年分（2025年分）のものです。2026年分の案内は、国税庁が公開したら購入者専用ページに載せます。</p>
+<p>国税庁の案内は、次のとおりです。</p>
+<ul>
+  <li><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/syotoku/r07.htm">確定申告書等の様式・手引き等（令和7年分）</a></li>
+  <li><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/034.pdf">令和7年分 収支内訳書（一般用）の書き方</a></li>
+  <li><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/037.pdf">令和7年分 青色申告決算書（一般用）の書き方</a></li>
+  <li><a href="https://www.e-tax.nta.go.jp/toiawase/faq/gaiyo/07.htm">作成コーナーで決算書・収支内訳書を作る（e-Tax のよくある質問）</a></li>
+</ul>
+<div class="see"><b>青色申告か白色申告か、控除が受けられるかは、販売元は答えられません。</b>迷ったときは、国税庁の案内か、税務署・税理士へご相談ください。</div>
+<div class="note">家と仕事の両方で使った分（電気・電話・車など）は全額を写してよいとは限りません。どう分けるかは税務署・税理士にご相談ください。</div>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 8 ===== -->
+<h2 id="d8">8. 年が変わったら（1月にすること）</h2>
+<p class="chlead">スプレッドシートは、「設定」の「対象の年」で、合計と書き出しに入れる年を決めています。年が変わったら、前の年の書き出し（または集計）が終わってから「対象の年」を書き換えてください。</p>
+
+<table class="t">
+  <tr><th>時期</th><th>「対象の年」</th><th>すること</th></tr>
+  <tr><td class="c">1月から、前の年の書き出し（集計）が終わるまで</td><td>前の年のまま<br>（例：2026）</td><td>新しい年のレシートも、いつもどおり送って大丈夫です。前の年の色が付いた行を直してから、書き出してください（<a href="#d6">6</a>・<a href="#d7">7</a>）。</td></tr>
+  <tr><td class="c">前の年の書き出し（集計）が終わったあと</td><td>新しい年に書き換える<br>（例：2027）</td><td>「設定」の「対象の年」を書き換えてください。ここから先は、新しい年のレシートが合計と書き出しに入ります。</td></tr>
+</table>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">1</span><span class="t">前の年の書き出しが終わるまでは、そのまま使う</span></div>
+  <p>1月に入っても、「対象の年」は前の年のままにしておいてください。</p>
+  <p>新しい年のレシートの行には、対象の年と違うので <b>青</b> が付きます（「要確認の理由」の文はありません）。この色は「確認済み」では消えませんが、そのままで大丈夫です。色は、「設定」の「色（年が違う）」で変えられます。</p>
+  <p>書き出しのときは、<span class="scr">別の年の行が 2 件あります（今回の書き出し対象からは除いています）。</span> のように出ます。<b>不具合ではありません。</b>新しい年の行は、今回の書き出しに入らないというお知らせです。</p>
+  <p>会計ソフトを <span class="scr">使っていない</span> に設定しているときは、「確認して合計を更新する」で <span class="scr">対象の年（2026年）以外の行が 2 件あります（集計からは除いています）。</span> のように出ます。<b>不具合ではありません。</b>新しい年の行は、今回の合計に入らないというお知らせです。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d8_1_newyear.png" alt="「レシート」シートの150〜153行目（下のほうの行）。150行目は2026年12月28日「ファミリーマー」540、151行目は2026年12月30日喫茶ことり780。152行目は2027年1月5日ローソン1080、153行目は2027年1月6日文具のヤマダ2200で、152・153行目は青。152行目の年「2027」に赤い枠がついている。上の見出しの行は写っていない">
+  <p class="cap">「対象の年」が2026のまま、2027年のレシートを送ったところ（150〜153行目）</p>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">2</span><span class="t">書き出しが終わったら、「対象の年」を書き換える</span></div>
+    <p>前の年の書き出し（会計ソフトを使っていない方は、合計を申告書に写すところ）まで終わったら、下の <b>設定</b> のシートを開いてください。</p>
+    <p><b>対象の年</b> のB列のマスに、新しい年を半角の数字4桁で入れてください（例：2027）。</p>
+    <div class="see"><b>前の年の数字をもう一度見たいとき：</b>「対象の年」を前の年に戻すと、「合計」シートも前の年の数字に戻ります。前の年の行は消さないでください。消すと「対象の年」を前の年に戻しても、前の年の「合計」は見られません。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d8_2_year.png" alt="「設定」シートの1〜5行目。3行目「対象の年」のB列の「2027」に赤い枠がついている">
+    <p class="cap">「対象の年」を2027に書き換えたところ</p>
+  </div>
+</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">3</span><span class="t">書き換えたあとの見え方</span></div>
+  <p>新しい年の行の青が消え、今度は前の年の行に青が付きます。前の年の行は、合計と書き出しに入りません。</p>
+  <p>前の年の行は、消さないでください。消すと、前の年の「合計」は見られなくなります。前の年の行が多くて見にくいときは、隠すことができます。隠したい行の左端の行番号を押してください。何行もあるときは、最初の行の行番号を押してから、Shift キーを押したまま最後の行の行番号を押すと、まとめて選べます。選んだ行番号の上で右クリックし、<span class="scr">行を非表示</span> を押してください（何行も選んだときは <span class="scr">行 2 - 151 を非表示</span> のように、行の番号が入った名前で出ます）。隠しても、合計と書き出しは変わりません。</p>
+  <p>隠した所は、行番号が「7」の次が「9」のように飛び、行番号の所に小さな矢印が出ます。この矢印を押すと、隠した行がまた見えます。</p>
+  <p>年ごとにシートを分ける必要はありません。</p>
+  <p>新しい年の行のうち、色が付いていて「要確認の理由」に文が入っている行は、これまでどおり<a href="#d4">4</a>の方法で直してください。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d8_3_after.png" alt="「レシート」シートの150〜153行目。150・151行目は青（前の年の行）、152・153行目は白（2027年の行）。赤い枠はない">
+  <p class="cap">「対象の年」を2027にしたあとの「レシート」シート（150〜153行目）</p>
+  <img loading="lazy" class="shot shot-gap" src="/guide/img/d8_3c_hide_row.png" alt="「レシート」シートの1〜8行目。8行目（2025年の行で、青）の行番号に①の赤い枠。右クリックで出たメニューが重なっていて、上から「切り取り」「コピー」「貼り付け」「特殊貼り付け」「上に 1 行挿入」「下に 1 行挿入」「行を削除」「行をクリア」「行を非表示」「単一行のサイズを変更」。「行を非表示」に②の赤い枠">
+  <p class="cap">行番号を右クリックしたところ（①の行を、②で隠します）</p>
+  <img loading="lazy" class="shot shot-gap" src="/guide/img/d8_3d_hidden.png" alt="「レシート」シートの1〜10行目。8行目が隠れていて、行番号が7の次が9になっている。7と9の行番号の所に赤い枠があり、小さな矢印が出ている">
+  <p class="cap">8行目を隠したところ（赤い枠の小さな矢印を押すと、また見えます）</p>
+</div>
+
+<h3>年について気をつけること</h3>
+<ul>
+  <li>「要確認の理由」に <span class="scr">年が不明です。</span> と出た行は、写真を見て年を入れてください。年が空のままの行があると、書き出しは止まり、<span class="scr">年・月・日が正しい日付ではありません</span> と出ます。</li>
+  <li>「対象の年」に西暦4桁の数字が入っていないと、「設定を検査する」で <span class="scr">対象の年を西暦4桁で入力してください</span> と出ます。</li>
+  <li>申告書への写し方の案内（国税庁の様式）は、<a href="#d7">7</a>の「合計を申告書に写す」にあります。</li>
+</ul>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 9 ===== -->
+<h2 id="d9">9. 共有・紙のレシートの保管・困ったとき</h2>
+<p class="chlead">スプレッドシートを人に見せるとき、紙のレシートの扱い、使い方で困ったときの質問の送り方です。</p>
+
+<table class="t">
+  <tr><th>送るもの</th><th>送る先</th><th>何のため</th><th>送った先での扱い</th></tr>
+  <tr><td>レシートの写真・PDF</td><td>Googleの読み取り用のAI（買った方のGoogleアカウントから送ります）</td><td>レシートの読み取り</td><td>無料の枠で使う場合、Googleのサービスの改善に使われたり、人に読まれたりすることがあります</td></tr>
+  <tr><td>「困ったとき」の質問の文（お名前・レシートの内容・取引先の名前は書かないでください）</td><td>Anthropic社のAI</td><td>答えを作るため</td><td>原則30日以内に削除されます（疑いのあるものは最長2年）。学習には使われません</td></tr>
+  <tr><td>お名前・メールアドレス・注文番号・購入日、お問い合わせの内容</td><td>販売元</td><td>購入の確認とお問い合わせへの返事</td><td>販売元が受け取ります</td></tr>
+</table>
+<p>シートを使っているあいだ、販売元にレシートの写真・読み取りの結果・シートの中身は届きません（画面共有で手伝うときに画面に見える分を除きます）。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">1</span><span class="t">スプレッドシートを人と共有するときは「閲覧のみ」にする</span></div>
+    <p>税理士さんなどにスプレッドシートを見せるときは、画面の右上の <span class="scr">共有</span> を押してください。</p>
+    <p>共有の窓の上の欄に、相手のメールアドレスを入れてください。候補が出たら、その候補を押します。候補が出ないときは、最後まで入れてから Enter を押します。</p>
+    <p>アドレスを入れると、欄の右に権限が出ます。最初は <span class="scr">編集者</span> になっています。<span class="scr">編集者</span> の ▾ を押し、一覧から <span class="scr">閲覧者</span>（閲覧のみ）を選んでください。権限の並びは、閲覧者・閲覧者（コメント可）・編集者の順です。送る前に共有の画面の右上の歯車を押してください。<span class="scr">ダウンロード、コピー、印刷、Gemini 経由でのアクセスが可能なユーザー</span> の欄で <span class="scr">閲覧者（コメント可）と閲覧者</span> のチェックを外してください。チェックが入ったままだと閲覧者でもコピーを作れます。最後に <span class="scr">送信</span> を押してください。</p>
+    <p>写真も税理士さんに見てもらうときは同じ手順で <span class="scr">読み取り済み（触らない）</span> フォルダも閲覧者で共有してください。</p>
+    <p>編集者のままだと、画面に青い帯で <span class="scr">編集者は添付された Apps Script を変更して実行できます</span> と出ます。閲覧者にすると、この帯は消えます。</p>
+    <p>編集できる形で共有すると、相手がスプレッドシートの裏側の仕組みを開いて、読み取りの鍵を見られる可能性があります。裏側の仕組みとは、メニュー「レシート整理」の動きを決めている部分のことです。</p>
+    <div class="note"><b>読み取りの鍵は、他の人には見せないでください。</b></div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d9_1a_share.png" alt="スプレッドシートの画面の右上。［共有］ボタンに赤い枠がついている">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d9_1b_role.png" alt="共有の画面（「「コピー ～ レシート整理シート」を共有」）。相手のメールアドレスを入れたあとの右の権限が「編集者」で、赤い枠と①がついている。開いた一覧の「閲覧者」に赤い枠と②がついている。下に青い帯で「編集者は添付された Apps Script を変更して実行できます」と出ている。アドレスは例">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d9_1c_viewer.png" alt="共有の画面。権限が「閲覧者」になり、そこに赤い枠がついている。青い帯は消えている。アドレスは例">
+    <p class="cap">共有の画面で、相手を「閲覧者」にしたところ（メールアドレスは例です）</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d9_1d_gear.png" alt="共有の画面の上の部分。右上の歯車のボタンに赤い枠がついている。ファイルの名前はぼかしてある">
+    <p class="cap">共有の画面の右上の歯車（ファイルの名前はぼかしてあります）</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/d9_1e_copy_off.png" alt="歯車を押したあとの画面。「アクセス」の下に「編集者がアクセス許可を変更して共有できるようにする」、「ダウンロード、コピー、印刷、Gemini 経由でのアクセスが可能なユーザー」の下に「編集者」と「閲覧者（コメント可）と閲覧者」のチェックがある。「閲覧者（コメント可）と閲覧者」のチェックに赤い枠がついている">
+    <p class="cap">歯車を押したあとの画面。赤い枠のチェックを外してください</p>
+  </div>
+</div>
+
+<div class="wide">
+  <div class="step-h"><span class="step-n">2</span><span class="t">紙のレシート・領収書は捨てずに保管する</span></div>
+  <p>このスプレッドシートは、集計・入力の手助け用です。電子帳簿保存法のスキャナ保存（紙の書類を画像にして保存すること）には対応していません。</p>
+  <p>税率（8%・10%）が混ざるレシートは、このスプレッドシートでは税率ごとに分けられません。内訳は原本を見て確かめてください。</p>
+  <div class="note"><b>読み取ったあとも、紙のレシート・領収書の原本は必ず保管してください。</b></div>
+  <p>同じことが、「最初に読んでください」シートの25〜28行目にも書いてあります。</p>
+  <img loading="lazy" class="shot" src="/guide/img/d9_2_notes.png" alt="「最初に読んでください」シートの25〜28行目。25行目のB列（「原本の保管について」の文）に赤い枠がついている。26〜28行目は、科目の振り分け、税区分、シートの共有についての文">
+  <p class="cap">「最初に読んでください」シートの25〜28行目</p>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">3</span><span class="t">購入者専用ページを開き直すときは、メニューの「困ったとき」を押す</span></div>
+    <p>メニュー <b>レシート整理</b> → <b>困ったとき</b> を押してください。写真のような画面が出ます。</p>
+    <p>押してから小さい画面が出るまで少し待ってください。一度だけ押してください。</p>
+    <p><span class="scr">購入者専用ページを開く</span> を押すと、購入者専用ページが開きます。使い方・よくある質問・最新の案内は、購入者専用ページで確認できます。</p>
+    <p>質問を送るときは、下の「質問を送るとき」のとおり、メニューの <span class="scr">お問い合わせ</span> を使ってください。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d9_3_help.png" alt="「困ったとき」の画面。見出し「困ったとき」（右上に×）の下の枠に「現在の「AIの名前」：gemini-3.5-flash-lite」の行があり、その下に「使い方・よくある質問・最新の案内は購入者専用ページで確認できます。」と出ている。リンク「購入者専用ページを開く」に赤い枠がついていて、その下のURLはぼかしてある。右下に「閉じる」がある。">
+    <p class="cap">メニューの「困ったとき」を押すと出る画面。見出し「困ったとき」の下に「AIの名前」の行が出ます。URLはぼかしてあります</p>
+  </div>
+</div>
+
+<h3>質問を送るとき</h3>
+<ol>
+  <li>スプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">お問い合わせ</span> を一度だけ押してください。25〜30秒ほどで小さい画面が出ます。青いリンク <span class="scr">お問い合わせを開く（購入者専用ページ）</span> を押すと新しいタブで購入者専用ページの「困ったとき」が開きます。</li>
+  <li>知りたいことを文で入力してください。<span class="scr">同意して質問する</span> を押すと、使い方ページの内容をもとに答えが出ます。答えは、使い方ページの文をもとにした、AIによる自動回答です。</li>
+  <li>答えの下に <span class="scr">解決しましたか？</span> と出ます。<span class="scr">いいえ</span> を押すと、どの画面で何を押して、どうなったかを書く欄が出ます。</li>
+  <li>欄には画面に出た文字・何章の何番か・スマホかパソコンかを書いてから、<span class="scr">販売元に送る</span> を押してください。販売元に届きます。</li>
+</ol>
+<div class="note">
+  <p><b>お名前・レシートの内容と、取引先の名前は書かないでください。</b><br>ご質問の文は、答えを作るためにアメリカの Anthropic 社に送られます。<br>アメリカの制度と、Anthropic 社がどう守るかは、画面の下の「プライバシーポリシー」の「販売元が情報を渡す先」に書いてあります。<br><span class="scr">同意して質問する</span> を押すと、この送り方に同意したことになります。<br>質問と答えは、あなたの購入に結びつけて記録します。<br>名前やメールアドレスを書かなくても、返事は購入のときのメールアドレスに届きます。</p>
+  <p style="margin-bottom:0">読み取りの鍵・電話番号・メールアドレスのような文字が入っているときは、送りません。その場合は、消してから、もう一度送ってください。</p>
+</div>
+<p>答えが作れなかったときは、<span class="scr">答えを作れませんでした。</span> と出ます。近い手順があるときは、その下に続けて出ます。</p>
+
+<h3>税金の判断について</h3>
+<p>経費になるかどうかや、何費にするかの質問には、販売元は答えられません。青色申告か白色申告か、控除が受けられるかも、販売元は答えられません。税務署や税理士など、ご自身で確かめられる所にご相談ください。</p>
+<p>スプレッドシートの使い方の質問でしたら、メニューの「お問い合わせ」から質問してください。</p>
+
+<h3>「AIの名前」が変わるときのお知らせ</h3>
+<p>読み取りに使う「AIの名前」が変わったときは、販売元からメールでお知らせします。お知らせのとおり、「設定」シートの <b>AIの名前</b> を書き換えてください。</p>
+<p>読み取りの状況に <span class="scr">読み取りのAIの名前が使えなくなっている可能性があります。</span> と出たときは、「設定」シートの <b>AIの名前</b> を最新の名前に書き換えてください。</p>
+<p>「困ったとき」の画面で「購入者専用ページを開く」を押すと、専用ページの入口に最新の名前が出ています。「困ったとき」の画面にある <span class="scr">現在の「AIの名前」</span> は今の「設定」シートの値なので、古いことがあります。</p>
+<p>書き換えたあと、メニュー「レシート整理」→「今すぐ読む」を押すと動くか確かめられます。止まっていた写真は送り直さなくても、次の自動の読み取りで続きから読まれます。</p>
+
+<h3>シートの名前を変えてしまったとき</h3>
+<p>シートの名前は変えないでください。</p>
+<p>変えてしまったときはスプレッドシートを開き直すか、メニュー「レシート整理」→「設定を検査する」を押してください。元の名前に戻ります。戻るのは名前だけです。中身や並び順は変わりません。</p>
+<p>同じ名前のシートを自分で作っていたときは戻りません。作ったシートも元のシートも消えません。要らないシートはご自身で整理してください。</p>
+<p>シートをコピーしたときはコピーしたほうの名前を変えてください。元の「レシート」の名前は変えないでください。</p>
+
+<h3>シートを消してしまったとき</h3>
+<p>消したシートはそのままでは元に戻せません。空のシートができて「最初に読んでください」シートの12行目にお知らせが出ます。</p>
+<p>「レシート」「取り込み状況」「設定」「文面」「対応表」のどれかを消すと読み取りと書き出しが止まります。メニュー「レシート整理」→「はじめに」を開くと、いちばん上に戻し方と「このまま続ける」ボタンが出ます。止まっているあいだに送った写真は「①ここにレシートの写真を入れる」フォルダに入ったままです。</p>
+<img loading="lazy" class="shot" src="/guide/img/d9_4_hold.png" alt="「はじめに」の画面のいちばん上に出る黄色っぽい枠。枠の中の文は、まず「消えたシートがあったため、読み取りと書き出しを止めています。このまま動かすと前の記録がずれたり、同じ行が二重に書き出されたりするおそれがあります。消す前の状態に戻すときは下の手順で戻してください。いまの状態のまま続けるときは「このまま続ける」を押してください。続けたあとで変更履歴から前の状態に戻すと、読み取り済みになっていた写真が戻らないことがあります。」。続いて「ファイル」→「変更履歴」→「変更履歴を表示」を開き、日時を押して、「この版を復元」を押す手順の文。「復元したら、このスプレッドシートを開き直してください。読み取りと書き出しが元どおり動きます。戻さずに続けるときは「このまま続ける」を押してください。」の文が出ている。枠の中のいちばん下に青いボタン「このまま続ける」がある。赤い枠はない。">
+<p class="cap">消えたシートがあって止まっているときだけ、メニュー「レシート整理」→「はじめに」のいちばん上に出る枠です</p>
+<div class="note"><b>記録を戻したいときは青い <span class="scr">このまま続ける</span> を押さないでください。必ず「ファイル」→「変更履歴」から戻してください。</b></div>
+<p>消す前の状態に戻すときはスプレッドシートの上のメニューから「ファイル」→「変更履歴」→「変更履歴を表示」を開いてください。右に日時の一覧が出ます。消す前の日時を押すとその時点の中身が出ます。上に出る「この版を復元」を押してください。日時の左の「&gt;」を押すともっと細かい時点が出ます。</p>
+<p>「この版を復元」を押すとスプレッドシート全体がその時点に戻ります。そのあとに手で入れた行や直した所も消えます。気づいたら早めに戻してください。</p>
+<p>復元したら、このスプレッドシートを開き直してください。読み取りと書き出しが元どおり動きます。</p>
+<p>「このまま続ける」を押す前に変更履歴から戻したときは、戻した時点より後に読み取り済みになった写真を「①ここにレシートの写真を入れる」フォルダに戻して、自動で読み直します。</p>
+<p>「このまま続ける」を押したあとで変更履歴から戻すと、戻した時点より後に読み取り済みになった写真が戻らず、読み直されないことがあります。</p>
+<p>戻さずに続けるときは、「このまま続ける」ボタンを押してください。</p>
+
+<h3>フォルダをゴミ箱に入れてしまったとき</h3>
+<p>写真を入れるフォルダをゴミ箱に入れると、写真の読み取りとスマホで写真を送るアプリの受け取りが止まります。</p>
+<p>ゴミ箱から戻せばそのまま使えます。戻さないときは「はじめに」の3/4ページで「フォルダを作る」を押してください。ゴミ箱の中の写真は新しいフォルダには移りません。完全に消してしまったときも「フォルダを作る」を押してください。</p>
+
+<h3>消さないでほしいもの</h3>
+<ul>
+<li>親フォルダ「レシート整理シート」の説明欄にある1行（「receipt-sheet-id:」で始まる行）は消さないでください。親フォルダの名前と置き場所は変えても大丈夫です。中の4つのフォルダの名前は変えないでください。</li>
+<li>「取り込み状況」シートの行と、隠れている「書き出し記録」シートの行は手で消さないでください。要らない行は「レシート」シートで「外す」にしてください。「外す」にした行は同じ写真を送り直しても増えません。その写真の行を全部消したときは、同じ写真を送り直すと行が戻ります。一部だけ消したときは、同じ写真を送り直しても戻りません。</li>
+<li>「インポート用ファイル」フォルダの「書き出し記録の控え（消さないでください）」も消さないでください。</li>
+</ul>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 10 ===== -->
+<h2 id="d10">10. こんな画面が出たときは</h2>
+<p class="chlead">ふだんの使い方で出る文字から、どうすればよいかを引ける早見表です。「はじめに」の準備のときに出る文字は、<a href="/guide/hajimete/#s0">はじめて編</a>にあります。</p>
+
+<h3>写真を送るアプリに出る文字</h3>
+<table class="t">
+  <tr><th>出た文字</th><th>どうすればよいか</th><th>詳しく</th></tr>
+  <tr><td><span class="scr">送れませんでした。</span></td><td>「もう一度送る」を押してください。送れなかった写真だけを送り直します。Googleの容量（Googleドライブ・Gmail・Googleフォトで共有）がいっぱいのときも同じ文が出ます。容量を空けてからもう一度送ってください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">この写真は大きすぎるため送れません。別の写真を選んでください。</span></td><td>別の写真を選ぶか、撮り直して送ってください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">この形式のファイルは送れません。写真かPDFを選び直してください。</span></td><td>写真でもPDFでもないファイルを選んでいます。写真かPDFを選び直してください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">さっき撮った写真は届いていません。もう一度［カメラで撮る］を押してください。</span></td><td>カメラで撮ったあと、写真が届かないまま、アプリの画面が開き直されたときに出ます。もう一度 <span class="scr">カメラで撮る</span> を押して、撮り直してください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">このPDFは大きすぎるため送れません。ページを分けて保存し直すか、紙のレシートをスマホで撮って送ってください。</span></td><td>PDFは小さくせずに送るので、大きすぎると送れません。ページを分けて保存し直すか、紙のレシートを撮って送ってください。</td><td><a href="#d12">12</a></td></tr>
+  <tr><td><span class="scr">写真の入れ場所がまだ準備できていません。スプレッドシートのメニュー「はじめに」で準備を終えてから、もう一度送ってください。</span></td><td>準備が終わっていないか、写真を入れるフォルダがゴミ箱に入っているか消えています。パソコンで「はじめに」の3/4ページを見てください。</td><td><a href="/guide/hajimete/#s5">はじめて編</a></td></tr>
+  <tr><td><span class="scr">1回に選べるのは30枚までです。残りは送り終わってから選んでください。</span></td><td>最初の30枚だけを送っています。送り終わってから、残りを選んでください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">うまくつながりませんでした。少し待ってからもう一度押してください</span></td><td>少し待ってから、もう一度押してください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">読み込めませんでした。電波のよい所で、下の［もう一度読み込む］を押してください。</span></td><td>電波のよい所で「もう一度読み込む」を押してください。何度押しても同じときは、アプリを閉じて開き直してください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">まだ読み終わっていない写真・PDFがあります。自動で順番に読みます。読み終わると「読み取りが終わりました。」と出ます。</span></td><td>何もしなくて大丈夫です。自動で順番に読みます。急ぐときは、写真を送るアプリの「読み取りを今すぐ始める」を押してください。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td><span class="scr">現在、ファイルを開くことができません。アドレスを確認して、もう一度試してください。</span><br><small>（スマホで開いたとき）</small></td><td>コピーしたGoogleアカウントで開いていない可能性があります。スマホのブラウザでコピーしたGoogleアカウントにログインしてから、もう一度メールのリンクを押してください。</td><td><a href="/guide/hajimete/#s7">はじめて編</a></td></tr>
+  <tr><td>Googleのログイン画面が出た</td><td>コピーしたGoogleアカウントでログインしてから、もう一度メールのリンクを押してください。</td><td><a href="/guide/hajimete/#s7">はじめて編</a></td></tr>
+</table>
+
+<h3>読み取りの状況・取り込み状況に出る文字</h3>
+<table class="t">
+  <tr><th>出た文字</th><th>どうすればよいか</th><th>詳しく</th></tr>
+  <tr><td><span class="scr">読み取りが終わりました。</span></td><td>写真は全部読み終わっています。色が付いた行があれば、直してください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">まだ読み終わっていない写真・PDFがあります。自動で順番に読みます。読み終わると「読み取りが終わりました。」と出ます。</span></td><td>何もしなくて大丈夫です。自動で順番に読みます。急ぐときは、写真を送るアプリの「読み取りを今すぐ始める」を押してください。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">1日の読み取り上限に達したので、今日はここまでです。12月15日 17時10分ごろから続きを自動で読みます。残り12枚です。</span><br><small>（日時と枚数はそのときどきで変わります）</small></td><td>1日に読める枚数の上限に達しました。<b>不具合ではありません。</b>続きは、文に出た日時のころから自動で読みます。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">読み取りが混み合っているため、少し休みます。12月15日 15時ごろから続きを自動で読みます。残り12枚です。</span><br><small>（日時と枚数はそのときどきで変わります）</small></td><td>読み取りが混み合っているため、少し休んでいます。<b>不具合ではありません。</b>続きは、文に出た日時のころから自動で読みます。何もしなくて大丈夫です。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">10枚読みました。残り5枚です。続きは10分おきに自動で読みます。</span><br><small>（数字はそのときどきで変わります）</small></td><td>1回に読む分を読み終えたお知らせです。何もしなくて大丈夫です。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">いま読み取り中です。終わるまでお待ちください。</span></td><td>読み取りの途中です。少し待ってから、もう一度押してください。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">同じ写真・PDFです。</span></td><td>すでに読んだ写真と同じです。<b>不具合ではありません。</b>行は増えません。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">しばらくしてからもう一度読みます。</span></td><td>一時的に読めませんでした。自動でもう一度読みます。何もしなくて大丈夫です。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">この写真は読めませんでした。</span><br><small>（PDFのときは <span class="scr">このPDFは読めませんでした。</span><small>（このあとに、パスワードの案内が続きます）</small> と出ます）</small></td><td>写真は「読めなかった（確認用）」フォルダに移ります。必要なレシートなら、撮り直して送ってください。このフォルダの写真を戻しても、もう一度は読まれません。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">このPDFは読めませんでした。パスワード付きのPDFは読めません。パスワードを外して保存し直すか、紙のレシートをスマホで撮って送ってください。</span></td><td>パスワード付きのPDFは読めません。パスワードを外して保存し直すか、紙のレシートを撮って送ってください。</td><td><a href="#d12">12</a></td></tr>
+  <tr><td><span class="scr">この写真は大きすぎます。</span></td><td>ドライブに入れた写真が大きすぎて読めません。写真を送るアプリから送り直してください（送るときに小さくします）。</td><td><a href="#d2">2</a></td></tr>
+  <tr><td><span class="scr">このPDFは大きすぎるため送れません。ページを分けて保存し直すか、紙のレシートをスマホで撮って送ってください。</span></td><td>ドライブに入れたPDFは小さくしないので、大きすぎると読めません。ページを分けて保存し直して、入れ直してください。</td><td><a href="#d2">2</a></td></tr>
+  <tr><td><span class="scr">読めない形式のファイルが1件あります。写真かPDFを入れ直してください。</span></td><td>写真でもPDFでもないファイルが入っています。写真かPDFを入れ直してください。</td><td><a href="#d2">2</a></td></tr>
+  <tr><td><span class="scr">レシートではない可能性があります。</span></td><td>その行は「外す」になっています。レシートだったときは、直してください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">このPDFの19・20ページ目が読み取れていないかもしれません。PDFを開いてそのページを見て、レシートが写っていれば、写真で撮って送るか手で入力してください。</span><br><small>（数字はそのときどきで変わります）</small></td><td>この文は「取り込み状況」シートの「失敗の理由」に出ます。PDFを開いて、そのページを見てください。レシートが写っていれば、写真で撮って送るか、手で入力してください。文の前に <span class="scr">レシートではない可能性があります。</span> が付くことがあります。その場合も同じです。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">読み取りの鍵が正しくない可能性があります。「はじめに」から貼り直してください。</span></td><td>「はじめに」から読み取りの鍵を貼り直してください。読み取りの鍵は、Googleのパスワードではありません。2/4ページの同じ欄にもう一度貼って「保存して接続を確かめる」を押してください。</td><td><a href="/guide/hajimete/#s4">はじめて編</a></td></tr>
+  <tr><td><span class="scr">読み取りのAIの名前が使えなくなっている可能性があります。</span><br><small>（後ろに「（HTTP 404）」が付きます）</small></td><td>「設定」シートの「AIの名前」を最新の名前に書き換えてください。「困ったとき」の画面で「購入者専用ページを開く」を押すと、専用ページの入口に最新の名前が出ています。書き換えたらメニュー「レシート整理」→「今すぐ読む」で動くか確かめてください。</td><td><a href="#d9">9</a></td></tr>
+  <tr><td><span class="scr">写真用のフォルダが未設定か見つかりません（「はじめに」から作成してください）</span></td><td>「はじめに」の3/4ページで、フォルダを作ってください。</td><td><a href="/guide/hajimete/#s5">はじめて編</a></td></tr>
+  <tr><td><span class="scr">写真のフォルダ移動に失敗しました。「設定」のフォルダを確認してください。</span></td><td>メニューの「設定を検査する」を押して、出た文字をこの表で探してください。直らないときは、メニューの「お問い合わせ」から販売元にお知らせください。</td><td><a href="#d9">9</a></td></tr>
+  <tr><td><span class="scr">読み取り処理中にエラーが起きました。次の自動実行でもう一度試します。</span></td><td>次の自動の読み取りで、もう一度試します。何度も出るときは、メニューの「お問い合わせ」から販売元にお知らせください。</td><td><a href="#d9">9</a></td></tr>
+</table>
+
+<h3>「確認して書き出す」で出る文字（会計ソフトを使っている方）</h3>
+<table class="t">
+  <tr><th>出た文字</th><th>どうすればよいか</th><th>詳しく</th></tr>
+  <tr><td><span class="scr">利用する会計ソフトを選んでください。</span></td><td>「設定」の「利用する会計ソフト」を選んでください。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">確認が必要な行があります（3件）</span></td><td>直す行があって止まりました。下のリンクの行を直してから、もう一度押してください。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td><span class="scr">確認が済んでいない行が2件あります。色の付いた行を見て、「確認済み」にチェックを入れてください。</span><br><span class="scr">要確認の理由（「金額が読めません。」）が未確認です</span></td><td>「要確認の理由」に文が入っている行を直して、「確認済み」にチェックを入れてください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">あなたの会計ソフトの科目名が入っていない行が1件あります。</span><br><span class="scr">書き出し時の科目名が空か、対応表にありません</span></td><td>対応表に科目名を入れるか、「レシート」シートで科目を選び直してください。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">科目名が10文字を超えています。</span><br><small>（マネーフォワードでは、対応表の科目名が「30文字」までです）</small></td><td>対応表、または支払い方の科目の名前を、決まりの文字数までに直してください。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">複数の買い物が混ざっている疑いがあるため、分割するか「外す」にしてください</span></td><td>「含める／外す」を「外す」にしてください。経費に入れる分は4章の表の下の「手で入力するとき」のとおり、空いている行に手で入力してください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">『カード・電子マネーの行』を『書き出さない』にしているので、カード・電子マネーで払った○件（合計○円）はファイルに入れていません。会計ソフトにつないでいないときは『設定』の『カード・電子マネーの行』を『書き出す』に戻してもう一度『確認して書き出す』を押してください。</span></td><td>つないでいるときは、このままで大丈夫です。つないでいないときは、「設定」の「カード・電子マネーの行」を「書き出す」に戻して、もう一度「確認して書き出す」を押してください。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td><span class="scr">支払い手段（J列）が空か、選べる支払い手段に無い行が○件あります。『カード・電子マネーの行』を『書き出さない』にしているためファイルに入れていません。『レシート』シートのJ列で支払い手段を選んでからもう一度『確認して書き出す』を押してください。行へのリンクは下に出ます。</span></td><td>下のリンクの行のJ列（支払い手段）を一覧から選んでからもう一度「確認して書き出す」を押してください。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td>「要確認の理由」に <span class="scr">支払い手段が空です。「設定」の「カード・電子マネーの行」を「書き出さない」にしているので、J列で支払い手段を選ぶまでこの行は書き出せません。</span></td><td>J列で支払い手段を選び、「確認済み」にチェックを入れてください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td>「要確認の理由」に <span class="scr">会計ソフトにカードを連携している方はカード払いの分を取り込むと二重になります。その場合は「設定」の「カード・電子マネーの行」を「書き出さない」にしてください。</span></td><td>つないでいるときは「書き出さない」にしてください。つないでいないときは、金額を確かめて「確認済み」にチェックを入れてください。</td><td><a href="#d4">4</a>・<a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">貸方の科目（支払い方の科目）が空です</span></td><td>「設定」の「ふだんの支払い方法の科目」に科目名を入れてください。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">年・月・日が正しい日付ではありません</span></td><td>年・月・日を半角の数字で直してください。年が空の行にも、この文が出ます。</td><td><a href="#d4">4</a>・<a href="#d8">8</a></td></tr>
+  <tr><td><span class="scr">金額が1以上の整数ではありません</span></td><td>金額を半角の数字で入れてください（例：1280）。返品・返金の分は金額をマイナスで入れず「外す」にしてください。返金の分は会計ソフトで直接入力してください。会計ソフトを使っていない方は「合計」シートの金額から返金の分を手で引いてください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">弥生では10桁以上の金額は取り込めません</span><br><span class="scr">金額が上限を超えています</span></td><td>金額を写真と見比べて、確かめてください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">対象の行がありません</span><br><span class="scr">対象の年（2026年）で「含める」になっているレシートが0件です。</span></td><td>「設定」の「対象の年」が合っているか、確かめてください。</td><td><a href="#d8">8</a></td></tr>
+  <tr><td><span class="scr">※別の年の行が 1 件あります（今回の書き出し対象からは除いています）。</span></td><td>対象の年と違う年の行のお知らせです。<b>不具合ではありません。</b></td><td><a href="#d8">8</a></td></tr>
+  <tr><td><span class="scr">処理中です</span><br><span class="scr">いま読み取り中です。終わるまでお待ちください。</span></td><td>読み取りの途中です。少し待ってから、もう一度押してください。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td><span class="scr">同じ行が重なっています（○行目）。どちらかを消してから、もう一度書き出してください。</span></td><td>2つの行の中身が同じときは、どちらか1つを消してください。中身が違うときは、あとから貼った行を消して空いている行に打ち直してください。行をコピーして作らないでください。そのあと、もう一度「確認して書き出す」を押してください。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td><span class="scr">ファイルを作れませんでした。作りかけのファイルは消してあり、書き出しの記録も変わっていません。『インポート用』のシートはそのまま残っています。もう一度試しても同じときは、メニューの『お問い合わせ』からご連絡ください。</span></td><td>メニューの「お問い合わせ」から販売元にお知らせください。</td><td><a href="#d9">9</a></td></tr>
+  <tr><td><span class="scr">前に出した分も書き出しますか</span>（確認の画面）</td><td>前に書き出した行を含めてもう一度すべて書き出します。取り込み済みのファイルがあるときは「いいえ」を押してください。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td><span class="scr">新しく書き出す行がありません</span></td><td>もう一度全部書き出したいときはメニューの「前に出した分も含めて書き出す」を使ってください。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td><span class="scr">「利用する会計ソフト」を変えます</span><br><small>（確認の画面）</small></td><td>前の会計ソフトに書き出した行があります。変えてよいときは「OK」、前の会計ソフトのままにするときは「いいえ」を押してください。書き出すときに出たときも同じです。前の会計ソフトにも取り込んでいるときに新しい会計ソフトへ同じ行を取り込むと、二重になります。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">「利用する会計ソフト」を「freee」に戻しました。</span><br><small>（「」の中は前の会計ソフトの名前）</small></td><td>「いいえ」を押したので、前の会計ソフトに戻りました。何もしなくて大丈夫です。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">書き出し済みの行を直しました</span><br><small>（画面の右下の小さい知らせ）</small></td><td>取り込み済みなら、会計ソフトの側でも同じ行を直してください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">書き出し済みの行を「外す」にしました</span><br><small>（画面の右下の小さい知らせ）</small></td><td>取り込み済みなら、会計ソフトの側でその行を消してください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">弥生のファイルで表せない字を『？』に置き換えました（○か所）。字を直したいときは、取り込んだあとに弥生の側で直してください。置き換えた行は下のリンクから開けます。</span></td><td>字が大事なときは、取り込んだあとに弥生の側で直してください。直す行は、結果の画面のリンクから開けます。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td><span class="scr">文字コードが Shift_JIS のため、表せない字を『？』に置き換えました（○か所）。置き換えたくないときは『設定』シートの『マネーフォワードのファイルの文字コード』を UTF-8 にしてください。</span></td><td>置き換えたくないときは、「設定」の「マネーフォワードのファイルの文字コード」を「UTF-8」にして、書き出し直してください。直し方は6章の「マネーフォワード」で、字が化けたときと同じ順です。</td><td><a href="#d6">6</a></td></tr>
+</table>
+
+<h3>会計ソフトを使っていない方の集計で出る文字</h3>
+<table class="t">
+  <tr><th>出た文字</th><th>どうすればよいか</th><th>詳しく</th></tr>
+  <tr><td><span class="scr">合計を出す前の確認が必要です</span></td><td>直す行があって止まりました。下のリンクの行を直してから、もう一度押してください。</td><td><a href="#d7">7</a></td></tr>
+  <tr><td><span class="scr">※対象の年（2026年）以外の行が 1 件あります（集計からは除いています）。</span></td><td>対象の年と違う年の行のお知らせです。<b>不具合ではありません。</b></td><td><a href="#d8">8</a></td></tr>
+  <tr><td><span class="scr">科目が空か、一覧にない科目（「その他（要確認）」を含む）の行です。「レシート」シートの「科目」を、一覧の科目から選び直してください。</span></td><td>「レシート」シートで、その行の科目を一覧から選び直してください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">年・月・金額が、全角の数字などの文字で入っている行です。半角の数字（1、2、3…）に直してください。</span></td><td>年・月・金額を、半角の数字で入れ直してください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td><span class="scr">「含める／外す」が空の行です。この行を集計に入れるなら「含める」、入れないなら「外す」を選んでください。</span></td><td>その行の「含める／外す」を選んでください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td>「合計」シートの下に <span class="scr">確認できません</span></td><td>数字を出せませんでした。「設定」の「対象の年」に西暦4桁の数字が入っているか確かめてください。直らないときは、メニューの「お問い合わせ」から販売元にお知らせください。</td><td><a href="#d7">7</a>・<a href="#d9">9</a></td></tr>
+</table>
+
+<h3>メニュー・「設定を検査する」で出る文字</h3>
+<table class="t">
+  <tr><th>出た文字</th><th>どうすればよいか</th><th>詳しく</th></tr>
+  <tr><td><span class="scr">設定に直す所があります</span><br><span class="scr">見出し・数式・保護・入力規則を直しますか？（入力済みの値は消えません）</span></td><td><span class="scr">OK</span> を押すと、シートの見出しなどを直します。入力済みの値は消えません。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td><span class="scr">確認が必要な設定項目：</span><br><span class="scr">対象の年を西暦4桁で入力してください</span></td><td>「設定」の「対象の年」に、半角の数字4桁で年を入れてください（例：2026）。</td><td><a href="#d8">8</a></td></tr>
+  <tr><td><span class="scr">ふだんの支払い方法の科目を入力してください</span></td><td>「設定」の「ふだんの支払い方法の科目」に科目名を入れてください（初めは「事業主借」）。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">利用する会計ソフトの選択が正しくありません</span></td><td>「設定」の「利用する会計ソフト」を、▾ の一覧から選び直してください。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td><span class="scr">インポート用ファイルフォルダが未設定か見つかりません（「はじめに」から作成してください）</span></td><td>「はじめに」の3/4ページで、フォルダを作ってください。</td><td><a href="/guide/hajimete/#s5">はじめて編</a></td></tr>
+  <tr><td><span class="scr">対応表の科目名を、選んだ会計ソフトの初期値に置き換えますか？</span></td><td>自分で入れた科目名を残したいときは<span class="scr">いいえ</span> を押してください。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td>「写真を送るアプリを開く」の画面に <span class="scr">まだ公開していません。パソコンで「はじめに」の3/4を開いてください。</span></td><td>写真を送るアプリの公開がまだです。</td><td><a href="/guide/hajimete/#s6">はじめて編</a></td></tr>
+  <tr><td>「困ったとき」の画面に <span class="scr">URL未設定</span></td><td>購入メールのボタンから、購入者専用ページを開いてください。</td><td><a href="#d9">9</a></td></tr>
+</table>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 11 ===== -->
+<h2 id="d11">11. やらないでいただきたいこと</h2>
+<p class="chlead">ふだんの使い方で、気をつけていただきたいことの一覧です。下に「しなくて大丈夫なこと」も並べています。</p>
+
+<table class="t">
+  <tr><th>やらないでいただきたいこと</th><th>理由・代わりにすること</th><th>詳しく</th></tr>
+  <tr><td class="c">「読み取り済み（触らない）」フォルダの中を触る</td><td>読み終わった写真が自動で移ってくるフォルダです。中は触らないでください。</td><td><a href="#d2">2</a></td></tr>
+  <tr><td class="c">「レシート」シートの行の間に空いている行を入れる</td><td>その行には「書き出し時の科目名」の数式が入りません。書き出すときに止まります。行を足すときはいちばん下の空いている行に入れてください。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td class="c">「読めなかった（確認用）」フォルダの写真を消す</td><td>経費にした行の「写真を見る」から写真が開けなくなります。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td class="c">1枚の写真に、レシートを4枚以上写す</td><td>1枚の写真には、レシート3枚までを写してください。4枚以上のときは、1枚ずつ撮り直すと読みやすくなります。</td><td><a href="#d1">1</a></td></tr>
+  <tr><td class="c">紙のレシート・領収書を捨てる</td><td>読み取ったあとも、原本は必ず保管してください。このスプレッドシートは、電子帳簿保存法のスキャナ保存には対応していません。</td><td><a href="#d9">9</a></td></tr>
+  <tr><td class="c">スプレッドシートを、編集できる形で人と共有する</td><td>相手が読み取りの鍵を見られる可能性があります。共有するときは「閲覧のみ」を選んでください。</td><td><a href="#d9">9</a></td></tr>
+  <tr><td class="c">読み取りの鍵を人に見せる</td><td>読み取りの鍵は、あなた専用です。他の人には見せないでください。</td><td><a href="#d9">9</a></td></tr>
+  <tr><td class="c">同じファイルを、会計ソフトに2回取り込む</td><td>freeeは同じ行が重複し、マネーフォワードも取り込むたびに新しく登録されます。</td><td><a href="#d6">6</a></td></tr>
+  <tr><td class="c">質問の欄に、お名前・レシートの内容・取引先の名前を書く</td><td>ご質問の文は、答えを作るためにアメリカの Anthropic 社に送られます。お名前・レシートの内容・取引先の名前は書かないでください。</td><td><a href="#d9">9</a></td></tr>
+</table>
+
+<h3>しなくて大丈夫なこと</h3>
+<table class="t">
+  <tr><th>しなくて大丈夫なこと</th><th>理由</th><th>詳しく</th></tr>
+  <tr><td class="c">色の付いていない行の「確認済み」チェック</td><td>「確認済み」が要るのは、色が付いた行だけです。色の付いていない行は、そのまま書き出せます。色の付いていない行も写真と見比べておくと安心です。</td><td><a href="#d4">4</a></td></tr>
+  <tr><td class="c">会計ソフト側の科目名を変える</td><td>会計ソフトの科目名は、会計ソフト側で変えなくて大丈夫です。このスプレッドシートの対応表を、会計ソフトに合わせます。</td><td><a href="#d5">5</a></td></tr>
+  <tr><td class="c">「今日はここまでです。」と出たあとに、写真を送り直す</td><td>続きは、文に出た日時のころから自動で読みます。</td><td><a href="#d3">3</a></td></tr>
+  <tr><td class="c">会計ソフトを使っていない方が、対応表や「ふだんの支払い方法の科目」を入れる</td><td>会計ソフトを使っていない方は、どちらも入れなくて大丈夫です。</td><td><a href="#d7">7</a></td></tr>
+</table>
+
+<h3>使うのをやめるとき</h3>
+<p>使うのをやめるときの手順は<a href="/guide/hajimete/#s-stop">はじめて編の「使うのをやめるとき」</a>にあります。</p>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<!-- ===== 12 ===== -->
+<h2 id="d12">12. よくあるご質問</h2>
+<p class="chlead">ふだんの使い方についての質問と答えです。買う・コピー・許可・読み取りの鍵の質問は、<a href="/guide/hajimete/#s0">はじめて編</a>にあります。</p>
+
+<h3>写真・読み取り</h3>
+<div class="qa"><p class="q">写真は、どうやって送りますか。</p><div class="a"><p>スマホでは、「カメラで撮る」「写真を選ぶ」「PDFを選ぶ」のボタンから送れます。</p><p>「カメラで撮る」を押すと、スマホのいつものカメラが開きます。1枚撮ったあと、画面に出るボタンを押すとそのまま送られます。</p><p>「写真を選ぶ」を押すと、アルバムが開きます。「PDFを選ぶ」を押すと、スマホにあるPDFを選べます。</p></div><p class="to">→ <a href="#d1">1. スマホでレシートの写真を送る</a></p></div>
+<div class="qa"><p class="q">PDFでも送れますか。</p><div class="a"><p>PDFも送れます。</p><p>スマホでは「PDFを選ぶ」を押して、スマホにあるPDFを選んでください。</p><p>パソコンでは、メニュー「写真を送るアプリを開く」から開いたアプリの「写真・PDFを選ぶ」を押して選んでください。</p><p>PDFは小さくしないので、大きすぎると送れません。</p><p>大きすぎるときは、「このPDFは大きすぎるため送れません。」と出ます（写真を送るアプリに出ます。ドライブのフォルダに入れたPDFなら、取り込み状況に出ます）。ページを分けて保存し直すか、紙のレシートをスマホで撮って送ってください。</p><p>パスワード付きのPDFは読めません。</p><p>読めなかったときは、「このPDFは読めませんでした。」と出ます（取り込み状況に出ます）。パスワードを外して保存し直すか、紙のレシートをスマホで撮って送ってください。</p><p>読むのはレシート・領収書だけです。請求書は読みません。ただし、「お支払い済み」「Paid」などの印がある請求書は、領収書として読みます。</p><p>PDFの一部のページが読み取れていないかもしれないときは、「レシート」シートの「要確認の理由」に、そのページ番号が出ます。</p></div><p class="to">→ <a href="#d1">1. スマホでレシートの写真を送る</a>／<a href="#d2">2. パソコンやドライブから写真を入れる</a>／<a href="#d4">4. 「確認して」の印が付いた行を直す</a></p></div>
+<div class="qa"><p class="q">1枚の写真に、レシートは何枚まで写せますか。</p><div class="a"><p>1枚の写真には、レシート3枚までを写してください。</p></div><p class="to">→ <a href="#d1">1. スマホでレシートの写真を送る</a></p></div>
+<div class="qa"><p class="q">Googleの容量がいっぱいのとき、写真は送れますか。</p><div class="a"><p>送れません。Googleドライブ・Gmail・Googleフォトは同じ容量を分け合っています。容量がいっぱいのときは「送れませんでした。」と出ます。</p><p>Googleの容量を空けてから「もう一度送る」を押してください。</p></div><p class="to">→ <a href="#d1">1. スマホでレシートの写真を送る</a></p></div>
+<div class="qa"><p class="q">送れなかった写真は、どうしますか。</p><div class="a"><p>送れなかった写真は、「もう一度送る」を押すと送り直せます。</p></div><p class="to">→ <a href="#d1">1. スマホでレシートの写真を送る</a></p></div>
+<div class="qa"><p class="q">写真は、いつ読まれますか。</p><div class="a"><p>写真は、送ったあとに自動で順番に読まれます。</p><p>すぐに読みたいときは、メニュー「レシート整理」の「今すぐ読む」を押してください。読み終わると、結果の画面が出ます。</p></div><p class="to">→ <a href="#d3">3. 読み取りの進み具合を見る</a></p></div>
+<div class="qa"><p class="q">たくさんのレシートをまとめて送ってもいいですか。</p><div class="a"><p>送ってもかまいません。ただし1日に読める枚数には上限があります。上限に達した日は続きを自動で読みます。申告の前にまとめて送るときは早めに送ってください。</p></div><p class="to">→ <a href="#d3">3. 読み取りの進み具合を見る</a></p></div>
+<div class="qa"><p class="q">読み取りが終わったか、どこで分かりますか。</p><div class="a"><p>「最初に読んでください」シートの読み取りの状況に「読み取りが終わりました。」と出たら、写真は全部読み終わっています。</p><p>「今すぐ読む」を押したときは、結果の画面の見出しが「読み取りが終わりました」なら、その時点で、まだ読んでいない写真はありません。</p></div><p class="to">→ <a href="#d3">3. 読み取りの進み具合を見る</a>（「設定」シートの下のほうにも同じものが出ます）</p></div>
+<div class="qa"><p class="q">「今日はここまでです」と出ました。</p><div class="a"><p>上限に達した日は、「1日の読み取り上限に達したので、今日はここまでです。」から始まる文が出ます。</p><p>続きは、文に出た日時のころから自動で読みます。</p></div><p class="to">→ <a href="#d3">3. 読み取りの進み具合を見る</a></p></div>
+<div class="qa"><p class="q">パソコンから写真を入れられますか。</p><div class="a"><p>パソコンで送るなら、メニュー「写真を送るアプリを開く」から開いたアプリの「写真・PDFを選ぶ」で入れられます。</p><p>写真を送るアプリで送るのがうまくいかないときは、Googleドライブのアプリから写真を入れられます。</p><p>Googleドライブのアプリで、「①ここにレシートの写真を入れる」フォルダを開き、写真かPDFを入れてください。</p><p>パソコンでは、ブラウザでGoogleドライブを開いて、同じフォルダに写真を入れられます。</p></div><p class="to">→ <a href="#d2">2. パソコンやドライブから写真を入れる</a></p></div>
+<div class="qa"><p class="q">ホーム画面のアイコンを消してしまいました。スマホを替えました。</p><div class="a"><p>パソコンでスプレッドシートのメニュー「レシート整理」→「写真を送るアプリを開く」を押し、「スマホにメールでもう一度送る」を押してください。</p><p>スマホに届いたメールのリンクから開き、もう一度ホーム画面に追加してください。</p></div><p class="to">→ <a href="#d1">1. スマホでレシートの写真を送る</a></p></div>
+
+<h3>スプレッドシートの直し方</h3>
+<div class="qa"><p class="q">要確認の理由が入っている行は、どうすればいいですか。</p><div class="a"><p>写真を見て、年・月・日・店名・金額・支払い手段・科目を直せます。</p><p>直したら、「確認済み」にチェックを入れてください。</p></div><p class="to">→ <a href="#d4">4. 「確認して」の印が付いた行を直す</a></p></div>
+<div class="qa"><p class="q">「要確認の理由」の文は、どういう意味ですか。</p><div class="a"><p>「要確認の理由」には、確かめてほしい所が文で入ります。</p><p>「金額が読めません。」と出たら、写真を見て金額を直してください。</p></div><p class="to">→ <a href="#d4">4. 「確認して」の印が付いた行を直す</a>（ほかの文は、4の最後の表にあります）</p></div>
+<div class="qa"><p class="q">対応表には、何を入れればいいですか。</p><div class="a"><p>「対応表」シートの右の列「あなたの会計ソフトの科目名」に、ご自分の会計ソフトの科目名を入れてください。</p></div><p class="to">→ <a href="#d5">5. 会計ソフトの科目名に合わせる（対応表）</a></p></div>
+<div class="qa"><p class="q">会計ソフト側の科目名は、変えないといけませんか。</p><div class="a"><p>会計ソフトの科目名は、会計ソフト側で変えなくて大丈夫です。</p></div><p class="to">→ <a href="#d5">5. 会計ソフトの科目名に合わせる（対応表）</a></p></div>
+<div class="qa"><p class="q">会計ソフトを使っていない場合、対応表は直しますか。</p><div class="a"><p>会計ソフトを使っていない方は、対応表を直さなくて大丈夫です。</p></div><p class="to">→ <a href="#d7">7. 会計ソフトを使っていない方の集計</a></p></div>
+
+<h3>書き出し・集計</h3>
+<div class="qa"><p class="q">インポート用のファイルは、どうやって作りますか。</p><div class="a"><p>書き出しはメニュー「レシート整理」の「確認して書き出す」で行います。前に書き出した行は入らず、新しい行だけが入ります。もう一度全部書き出すときはメニューの「前に出した分も含めて書き出す」を使ってください。</p></div><p class="to">→ <a href="#d6">6. 確認して書き出す → 会計ソフトに取り込む</a></p></div>
+<div class="qa"><p class="q">作ったファイルは、どこにありますか。</p><div class="a"><p>ファイルを作れたら結果の画面の「ダウンロードする」を押すと受け取れます。ファイルは「インポート用ファイル」フォルダにも保存されます。</p></div><p class="to">→ <a href="#d6">6. 確認して書き出す → 会計ソフトに取り込む</a></p></div>
+<div class="qa"><p class="q">会計ソフトには、どう取り込みますか。</p><div class="a"><p>取り込みの操作は、会計ソフトの公式の説明もご覧ください。</p><p>マネーフォワードは、「会計帳簿」→「仕訳帳」→「インポート」→「仕訳帳」を開いてください。「ファイルを選択」を押して、ダウンロードしたファイルを選んでください。取り込みの画面で「勘定科目の設定」が出たら今ある科目に「変換」してください。「追加」は選ばないでください。何も選ばずに次へ進むと「未確定勘定」になります。変換したら、次の書き出しのために「対応表」の「あなたの会計ソフトの科目名」を変換先の科目名に直してください。<a href="https://biz.moneyforward.com/support/tax-return/guide/import-books/ib01.html">「『仕訳帳』をインポートする」</a>のページで確かめられます。</p><p>freeeは、取り込む前に画面右上にある会計期間がファイルの年と同じか確かめてください。左のメニューの「取引入力」→「エクセルインポート」（「データ取込」の見出しの下）を開いてください。「形式の選択」で「支出取引データ」を選んでから、ダウンロードしたファイルを選んでください。ファイルは開かず、貼り付けも要りません。<a href="https://support.freee.co.jp/hc/ja/articles/216527163">「Excel・販売管理ソフトからデータを取り込む(エクセルインポート)」</a>のページで確かめられます。</p><p>弥生（やよいの青色申告 オンライン）は、メニュー「高度な機能」→「弥生データのインポート」を開いてください。続きは<a href="#d6">6</a>の「弥生」にあります。</p><p>弥生の取り込みは、<a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=27183">「インポートデータの記述形式」</a>のページで確かめられます。</p></div><p class="to">→ <a href="#d6">6. 確認して書き出す → 会計ソフトに取り込む</a></p></div>
+<div class="qa"><p class="q">同じファイルを2回取り込むとどうなりますか。</p><div class="a"><p>freeeは、同じ行を2回取り込むと重複します。</p><p>マネーフォワードも、取り込むたびに新しく登録されます。</p><p>弥生も、同じファイルをもう一度取り込むと、上書きされずに重複して取り込まれます。</p></div><p class="to">→ <a href="#d6">6. 確認して書き出す → 会計ソフトに取り込む</a></p></div>
+<div class="qa"><p class="q">会計ソフトを持っていなくても使えますか。</p><div class="a"><p>会計ソフトを使っていない方も、このスプレッドシートだけで集計まで使えます。</p><p>「設定」の「利用する会計ソフト」で「使っていない」を選ぶと、会計ソフトに取り込むファイルは作られません。</p><p>「合計」シートに、科目ごと・月ごとの合計が出ます。</p></div><p class="to">→ <a href="#d7">7. 会計ソフトを使っていない方の集計</a></p></div>
+<div class="qa"><p class="q">「合計」シートの金額は、どこに写せばいいですか。</p><div class="a"><p>「合計」シートの科目名は、申告書の経費の欄の名前にそろえてあります。</p><p>17科目は、青色申告決算書（一般用）と収支内訳書（一般用）の両方に、同じ名前で印字されています。</p><p>この案内は、令和7年分（2025年分）のものです。2026年分の案内は、国税庁が公開したら購入者専用ページに載せます。</p><p>国税庁の案内は、<a href="#d7-copy">7の「合計を申告書に写す」</a>に並べています。</p><p>迷ったときは、国税庁の案内か、税務署・税理士へご相談ください。</p></div><p class="to">→ <a href="#d7">7. 会計ソフトを使っていない方の集計</a></p></div>
+<div class="qa"><p class="q">申告書に印字のない科目は、どうすればいいですか。</p><div class="a"><p>会議費・車両費・リース料・支払手数料・研修採用費・新聞図書費の6科目は、申告書に印字がありません。</p><p>6科目は、空いている行に科目名を書いて写してください。</p><p>空いている行は、令和7年分の様式で、青色申告決算書（一般用）が6行、収支内訳書（一般用）が5行です。</p><p>空いている行が足りないときの書き方の質問には、販売元は答えられません。</p><p>迷ったときは、国税庁の案内か、税務署・税理士へご相談ください。</p></div><p class="to">→ <a href="#d7">7. 会計ソフトを使っていない方の集計</a></p></div>
+<div class="qa"><p class="q">会計ソフトを使っていなくても、確認が済んでいない行があると止まりますか。</p><div class="a"><p>メニュー「確認して合計を更新する」を押すと、全部の行を調べます。</p><p>1つでも当てはまる行があると、止まって、行へのリンク付きの一覧が出ます。</p><p>「合計」シートは、止まらずにいつでも開けます。</p><p>「合計」シートの下には、「確認が済んでいない行」の数が出ます。</p></div><p class="to">→ <a href="#d7">7. 会計ソフトを使っていない方の集計</a></p></div>
+
+<h3>困ったとき</h3>
+<div class="qa"><p class="q">経費になるか教えてください。</p><div class="a"><p>経費になるかどうかや、何費にするかの質問には、販売元は答えられません。</p><p>税務署や税理士など、ご自身で確かめられる所にご相談ください。</p></div><p class="to">→ <a href="#d9">9. 共有・紙のレシートの保管・困ったとき</a></p></div>
+<div class="qa"><p class="q">青色申告と白色申告のどちらで出せばよいですか。控除は受けられますか。</p><div class="a"><p>青色申告か白色申告か、控除が受けられるかは、販売元は答えられません。</p><p>迷ったときは、国税庁の案内か、税務署・税理士へご相談ください。</p></div><p class="to">→ <a href="#d9">9. 共有・紙のレシートの保管・困ったとき</a></p></div>
+<div class="qa"><p class="q">質問は、どこから送りますか。</p><div class="a"><p>スプレッドシートのメニュー「レシート整理」→「お問い合わせ」を一度だけ押してください。25〜30秒ほどで小さい画面が出ます。青いリンク「お問い合わせを開く（購入者専用ページ）」を押すと、購入者専用ページの「困ったとき」が開きます。</p></div><p class="to">→ <a href="#d9">9. 共有・紙のレシートの保管・困ったとき</a></p></div>
+<div class="qa"><p class="q">質問には、何を書けばいいですか。</p><div class="a"><p>お名前・レシートの内容・取引先の名前は書かないでください。ご質問の文は、答えを作るためにアメリカの Anthropic 社に送られます。</p></div><p class="to">→ <a href="#d9">9. 共有・紙のレシートの保管・困ったとき</a></p></div>
+<div class="qa"><p class="q">スプレッドシートを人と共有してもいいですか。</p><div class="a"><p>スプレッドシートを人と共有するときは、「閲覧のみ」を選んでください。</p></div><p class="to">→ <a href="#d9">9. 共有・紙のレシートの保管・困ったとき</a></p></div>
+<div class="qa"><p class="q">紙のレシートは、どうすればいいですか。</p><div class="a"><p>読み取ったあとも、紙のレシート・領収書の原本は必ず保管してください。</p></div><p class="to">→ <a href="#d9">9. 共有・紙のレシートの保管・困ったとき</a></p></div>
+
+<a class="back" href="#d0">▲ 目次に戻る</a>
+
+<div class="foot">
+  <p>メニューの「お問い合わせ」を押してから小さい画面が出るまで25〜30秒ほどかかります。一度だけ押して待ってください。</p>
+  <p>ご質問は、スプレッドシートのメニュー「レシート整理」→「お問い合わせ」から入力して、<span class="scr">同意して質問する</span> を押してください。答えで解決しないときは、<span class="scr">販売元に送る</span> を押すと、販売元に届きます。</p>
+  <p style="margin-bottom:0">レシート整理シート 使い方ガイド（毎日編）／ネコノテ／2026年12月</p>
+</div>
+
+</body>
+</html>

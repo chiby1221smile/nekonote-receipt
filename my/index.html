@@ -160,6 +160,10 @@ body.mobile .card {
   color: #1a2b49;
   border-color: #cbd5e1;
 }
+.link-guide-book {
+  min-height: 44px;
+  font-size: 16px;
+}
 .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -279,6 +283,7 @@ body.mobile .card {
       <button id="btn-menu-faq" type="button" class="btn btn-secondary" hidden></button>
       <button id="btn-menu-help" type="button" class="btn btn-secondary" hidden></button>
       <button id="btn-menu-mf" type="button" class="btn btn-secondary" hidden></button>
+      <div id="home-mf-sub" class="meta-line" hidden></div>
       <div id="home-pending-text" class="meta-line" hidden></div>
       <div id="home-reload-box" hidden>
         <div id="home-reload-text" class="status-box status-warn"></div>
@@ -289,6 +294,7 @@ body.mobile .card {
 
   <div id="view-copy" hidden>
     <div class="card">
+      <div id="copy-conditions-text" class="pre-text" hidden></div>
       <div id="copy-refund-text" class="pre-text"></div>
       <div class="btn-row">
         <button id="btn-copy-open" type="button" class="btn btn-primary"></button>
@@ -306,6 +312,7 @@ body.mobile .card {
       <button id="btn-guide-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
       <div id="guide-list-wrap">
         <h2 id="guide-list-heading" class="sub-heading"></h2>
+        <div id="guide-book-links"></div>
         <div id="guide-list-container"></div>
       </div>
       <div id="guide-detail-wrap" hidden>
@@ -422,6 +429,9 @@ var UI_LABELS = {
   login_send: 'ボタン付きのメールを送る',
   latest_ai: '最新の読み取りのAIの名前：{name}',
   guide_checked: '最後に確かめた日：{date}',
+  guide_book_lead: '画面の写真つきで、はじめから順に読みたい方はこちら。',
+  guide_book_hajimete: '画面の写真つきの使い方ガイド（はじめて編）',
+  guide_book_mainichi: '画面の写真つきの使い方ガイド（毎日編）',
   related_head: '近い手順はこちらです',
   faq_busy: 'いま混み合っています。少し待って、もう一度押してください',
   guide_none: '使い方は準備中です',
@@ -1040,6 +1050,18 @@ function showPortalHomeView() {
     }
   }
 
+  // 「MF自動送信サポート」のボタンが出ているときだけ、その下に補足の1行を出す
+  var mfSubEl = document.getElementById('home-mf-sub');
+  if (mfSubEl) {
+    if (menuArr.indexOf('mf') !== -1) {
+      mfSubEl.textContent = getPortalScreenText('home_mf_sub');
+      mfSubEl.hidden = false;
+    } else {
+      mfSubEl.textContent = '';
+      mfSubEl.hidden = true;
+    }
+  }
+
   switchPortalView('home');
   updatePortalBuyerLock();
   renderPortalFooter();
@@ -1057,6 +1079,29 @@ function showPortalHomeView() {
   }
 }
 
+// 写真つきの使い方ガイド2冊へのリンク（合鍵が要らない公開ページ。同じタブで開く）
+var GUIDE_BOOK_LINKS = [
+  { labelKey: 'guide_book_hajimete', href: '/guide/hajimete/' },
+  { labelKey: 'guide_book_mainichi', href: '/guide/mainichi/' }
+];
+
+function renderPortalGuideBookLinks() {
+  var boxEl = document.getElementById('guide-book-links');
+  if (!boxEl) return;
+  clearPortalElement(boxEl);
+  var leadEl = document.createElement('p');
+  leadEl.className = 'meta-line';
+  leadEl.textContent = formatPortalUiLabel('guide_book_lead');
+  boxEl.appendChild(leadEl);
+  for (var k = 0; k < GUIDE_BOOK_LINKS.length; k++) {
+    var linkEl = document.createElement('a');
+    linkEl.className = 'btn btn-outline btn-left link-guide-book';
+    linkEl.href = GUIDE_BOOK_LINKS[k].href;
+    linkEl.textContent = formatPortalUiLabel(GUIDE_BOOK_LINKS[k].labelKey);
+    boxEl.appendChild(linkEl);
+  }
+}
+
 function renderPortalGuideList() {
   var listWrap = document.getElementById('guide-list-wrap');
   var detailWrap = document.getElementById('guide-detail-wrap');
@@ -1067,6 +1112,7 @@ function renderPortalGuideList() {
   if (listWrap) listWrap.hidden = false;
   if (detailWrap) detailWrap.hidden = true;
   if (headEl) headEl.textContent = formatPortalUiLabel('home_guide');
+  renderPortalGuideBookLinks();
   if (!contEl) return;
 
   clearPortalElement(contEl);
@@ -1215,6 +1261,7 @@ function showSection(sectionId) {
 
 function openPortalCopyConfirmView() {
   stopPortalBusyTimer();
+  var condEl = document.getElementById('copy-conditions-text');
   var refundEl = document.getElementById('copy-refund-text');
   var errBox = document.getElementById('copy-error-box');
   var fbBox = document.getElementById('copy-fallback-box');
@@ -1235,10 +1282,18 @@ function openPortalCopyConfirmView() {
 
   if (portalState.copyBlocked) {
     // スマホ・タブレット：返金の文と［開く］は出さず、「パソコンで」の文と［戻る］だけ
+    if (condEl) {
+      condEl.textContent = '';
+      condEl.hidden = true;
+    }
     if (refundEl) refundEl.textContent = getPortalScreenText('copy_pc_only');
     if (btnOpen) btnOpen.hidden = true;
     if (btnCancel) btnCancel.textContent = formatPortalUiLabel('back');
   } else {
+    if (condEl) {
+      condEl.textContent = getPortalScreenText('copy_confirm_conditions');
+      condEl.hidden = false;
+    }
     if (refundEl) refundEl.textContent = getPortalScreenText('refund_text');
     if (btnOpen) {
       btnOpen.hidden = false;

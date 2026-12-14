@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>レシート整理シート 使い方ガイド（はじめて編）｜ネコノテ</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;
+    color:#1f2328;line-height:1.85;background:#fff;font-size:16px;
+    padding:36px 24px 72px;max-width:1000px;margin-inline:auto;
+  }
+  h1{font-size:26px;color:#fff;background:#4a6572;padding:20px 22px;border-radius:8px;line-height:1.5}
+  .sub{color:#5b6270;font-size:15px;margin:10px 0 28px}
+  h2{font-size:21px;margin:48px 0 14px;padding:0 0 8px;border-bottom:3px solid #4a6572}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{margin-bottom:12px}
+  ul,ol{padding-left:26px;margin-bottom:14px}
+  li{margin-bottom:8px}
+
+  .mark{position:relative;display:block}
+  .mark::after{content:'';position:absolute;inset:-5px;border:3px solid #e53935;border-radius:6px;pointer-events:none;z-index:4}
+  .mark-in::after{inset:1px}
+
+  .step{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;padding:28px 0;border-top:1px solid #e3e6ea}
+  .step:first-of-type{border-top:none}
+  .step-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:#e53935;color:#fff;font-size:18px;font-weight:700;margin-right:10px;flex:none}
+  .step-h{font-size:20px;font-weight:700;margin-bottom:12px;display:flex;align-items:center}
+  .step-h .t{flex:1}
+  .ok{background:#e8f5e9;padding:10px 14px;font-size:15px;margin-top:12px}
+  .ok b{color:#2e7d32}
+  .note{background:#fff8e1;padding:11px 15px;font-size:15px;margin-top:12px}
+  .note b{color:#b26a00}
+  .ng{color:#c0392b;font-weight:700}
+  .scr{color:#c0392b;font-weight:700}
+  .cap{font-size:13px;color:#6b7280;margin-top:7px;text-align:center}
+  .shot{display:block;width:100%;height:auto;border:1px solid #c9ced6;border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+  .shot-gap{margin-top:22px}
+
+  table.t{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 18px}
+  table.t th,table.t td{border:1px solid #d7dbe0;padding:9px 11px;text-align:left;vertical-align:top}
+  table.t th{background:#f4f6f8;font-weight:700;white-space:nowrap}
+  table.t td.c{font-weight:700;background:#fafafa}
+
+  .gs{border:1px solid #c9ced6;border-radius:6px;overflow:hidden;background:#fff;container-type:inline-size;
+      box-shadow:0 2px 10px rgba(0,0,0,.14);font-size:12px;color:#202124;line-height:1.5}
+  .gs-name{padding:8px 12px 2px;font-size:14px;font-weight:600}
+  .gs-bar{display:flex;flex-wrap:nowrap;overflow:hidden;gap:.7em;padding:5px 12px 8px;font-size:clamp(7px,calc((100cqi - 34px) / 40),12.5px);color:#3c4043;border-bottom:1px solid #e8eaed}
+  .gs-bar .mi{white-space:nowrap}
+  .gs-bar .mi.on{background:#e8f0fe;border-radius:4px;padding:1px 7px;margin:-1px -3px;font-weight:700;color:#0b57d0}
+  .gs-drop{width:232px;background:#fff;border:1px solid #dadce0;border-radius:4px;
+           box-shadow:0 3px 10px rgba(0,0,0,.24);padding:6px 0;margin:8px 8px 10px auto;font-size:12.5px}
+  .gs-drop div{padding:7px 16px}
+  .gs-drop div.hl{background:#f1f3f4;font-weight:700}
+  .gs-grid{width:100%;border-collapse:collapse;table-layout:fixed}
+  .gs-grid th,.gs-grid td{border:1px solid #e0e0e0;padding:5px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .gs-grid thead th{background:#f8f9fa;color:#5f6368;font-weight:400;text-align:center;font-size:11px}
+  .gs-grid .rn{background:#f8f9fa;color:#5f6368;text-align:center;width:24px;font-size:11px}
+  .gs-grid .hd td{font-weight:700}
+  .gs-grid .num{text-align:right}
+  .gs-tabs{display:flex;gap:1px;padding:5px 6px 0;border-top:1px solid #e8eaed;background:#f8f9fa;font-size:clamp(7px,calc((100cqi - 20px) / 44.5),11.5px);flex-wrap:nowrap;overflow:hidden}
+  .gs-tabs span{padding:5px .55em;color:#5f6368;border-radius:4px 4px 0 0;white-space:nowrap}
+  .gs-tabs span.on{background:#fff;color:#0b57d0;font-weight:700}
+
+  .dlg{background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.22);border:1px solid #dadce0;
+       padding:18px 20px;font-size:13.5px;line-height:1.7}
+  .dlg .t{font-size:15px;font-weight:700;margin-bottom:9px}
+  .dlg .b{text-align:right;margin-top:14px;font-weight:700;color:#0b57d0}
+  .dlg .b em{font-style:normal;margin-left:22px}
+
+  .gc{border:1px solid #c9ced6;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14);font-size:13px}
+  .gc-head{padding:12px 16px;border-bottom:1px solid #e8eaed;font-size:15px;color:#3c4043}
+  .gc-body{display:flex}
+  .gc-side{width:44%;border-right:1px solid #e8eaed;padding:10px 0;font-size:12.5px;color:#3c4043}
+  .gc-side div{padding:6px 16px}
+  .gc-side div.on{background:#e8f0fe;color:#0b57d0;font-weight:700;border-radius:0 16px 16px 0;margin-right:10px}
+  .gc-main{flex:1;padding:14px 16px}
+  .gc-label{font-size:11px;color:#5f6368}
+  .gc-id{border:1px solid #dadce0;border-radius:4px;padding:8px 10px;font-size:12px;word-break:break-all;background:#f8f9fa;margin-top:4px}
+
+  .cb{display:inline-block;width:13px;height:13px;border:1.5px solid #5f6368;border-radius:2px;vertical-align:-2px}
+  .cb.on{background:#0b57d0;border-color:#0b57d0;position:relative}
+  .cb.on::after{content:'';position:absolute;left:3.5px;top:.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+  .toc{background:#f5f7f8;border:1px solid #cfd8dc;border-radius:8px;padding:18px 22px 10px;margin:22px 0 34px}
+  .toc ol{padding-left:24px;margin:10px 0 0}
+  .toc li{margin-bottom:11px}
+  .toc a{color:#2a4a58}
+  .lead{background:#f5f7f8;border:1px solid #cfd8dc;border-radius:8px;padding:16px 20px;margin:20px 0}
+  .lead b{display:block;margin-bottom:6px}
+  .back{display:inline-block;margin-top:16px;font-size:14px;color:#5b6270;border-bottom:1px solid #c9ced6;text-decoration:none}
+  .foot{margin-top:56px;padding-top:18px;border-top:1px solid #ddd;font-size:14px;color:#777}
+  .big{background:#4a6572;color:#fff;border-radius:8px;padding:16px 20px;margin:26px 0;font-size:16px}
+  .big b{font-size:18px;display:block;margin-bottom:4px}
+
+  @media (max-width:860px){
+    body{font-size:15px;padding:24px 16px 56px}
+    .step{grid-template-columns:1fr;gap:18px}
+    h1{font-size:22px}
+    .gc-body{flex-direction:column}
+    .gc-side{width:100%;border-right:none;border-bottom:1px solid #e8eaed}
+    table.t th{white-space:normal}
+  }
+  @media print{
+    body{padding:0;font-size:13px}
+    h2{page-break-after:avoid}
+    .step,table.t,.gs,.gc,.dlg{page-break-inside:avoid}
+  }
+
+  .see{background:#f5f7f8;padding:10px 14px;font-size:15px;margin-top:12px}
+  .see b{color:#37474f}
+  .chlead{background:#f5f7f8;border-radius:6px;padding:8px 14px;margin:0 0 6px;font-size:15px;color:#37474f}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:stretch}
+  .flow .fb{flex:1 1 110px;background:#fff;border:1px solid #cfd8dc;border-radius:6px;padding:8px;font-size:13.5px;line-height:1.5;text-align:center}
+  .flow .fb.sp{border-top-color:#90a4ae}
+  .flow .fb small{display:block;color:#5b6270;font-size:12px}
+  .flow .fa{display:flex;align-items:center;color:#90a4ae;font-weight:700;font-size:15px}
+  .toc h3{font-size:15px;margin:16px 0 2px;color:#2a4a58}
+  .toc .d{display:block;font-size:14px;color:#5b6270;line-height:1.6}
+  .freq{display:inline-block;font-size:12px;line-height:1.6;border:1px solid #90a4ae;color:#37474f;background:#fff;border-radius:10px;padding:0 8px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+  .no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:1;margin-right:5px;vertical-align:-3px;flex:none}
+  .stack > * + *{margin-top:14px}
+  .qa{border:1px solid #d7dbe0;border-radius:8px;padding:12px 16px;margin:12px 0}
+  .qa .q{font-weight:700;margin-bottom:6px}
+  .qa .a p{margin-bottom:4px}
+  .qa .to{font-size:14px;color:#5b6270;margin-top:4px}
+
+  .sb{max-width:330px;margin:0 auto;border:1px solid #c9ced6;border-radius:6px;overflow:hidden;background:#fafbfc;
+      box-shadow:0 2px 10px rgba(0,0,0,.14);font-family:sans-serif;font-size:12.5px;line-height:1.6;color:#222}
+  .sb-t{display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #e8eaed;padding:9px 12px;font-size:14px;color:#202124}
+  .sb-t i{font-style:normal;color:#5f6368}
+  .sb-b{padding:12px}
+  .sb-hd{margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid #dde2e8}
+  .sb-badge{display:inline-block;padding:2px 8px;border-radius:12px;background:#1f5fbf;color:#fff;font-weight:700;font-size:11.5px}
+  .sb-card{background:#fff;border:1px solid #d8dee6;border-radius:8px;padding:11px;margin-bottom:10px}
+  .sb-card h4{font-size:13px;margin:0 0 6px;color:#1a2b49}
+  .sb-card h5{font-size:12.5px;margin:10px 0 6px;color:#1a2b49}
+  .sb-card p{margin:0 0 6px}
+  .sb-btn{display:block;padding:8px 10px;margin-top:7px;border-radius:6px;font-weight:700;text-align:center;font-size:12.5px;line-height:1.4}
+  .sb-p{background:#1f5fbf;color:#fff}
+  .sb-s{background:#eef2f7;color:#1a2b49;border:1px solid #c6d0de}
+  .sb-w{background:#fff;color:#1a2b49;border:1px solid #9fb0c8}
+  .sb-off{opacity:.5}
+  .sb-hint{background:#f3f6fa;border-radius:6px;padding:8px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+  .sb-msg{padding:8px;border-radius:6px;margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
+  .sb-ok{background:#eaf7ee;border:1px solid #9ad0aa;color:#194d2a}
+  .sb-warn{background:#fff7e0;border:1px solid #e6c670;color:#5c4300}
+  .sb-err{background:#fdecec;border:1px solid #e6a1a1;color:#7a1c1c}
+  .sb-in{border:1px solid #bcc6d4;border-radius:6px;padding:6px 8px;margin-top:3px;background:#fff;color:#222;word-break:break-all;letter-spacing:1px}
+  .sb-nav{display:flex;gap:6px;margin-top:8px}
+  .sb-nav .sb-btn{flex:1;margin-top:0}
+  .sb-chk{display:flex;gap:6px;align-items:flex-start;margin:8px 0}
+  .sb-fold{border-top:1px solid #dde2e8;margin-top:10px;padding-top:7px;color:#1a2b49;font-weight:700;display:flex;justify-content:space-between}
+  .sb-sub{font-size:11.5px;color:#555}
+  .sb-imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+  .sb-img{border:1px solid #d8dee6;border-radius:4px;background:#fff;padding:5px 6px;font-size:11px;line-height:1.4;color:#3c4043}
+  .sb-img .no{width:16px;height:16px;font-size:10px;margin-right:3px}
+  .sb-img .mini{display:inline-block;background:#1a73e8;color:#fff;border-radius:3px;padding:0 6px;font-weight:700}
+  .sb-img .minil{display:inline-block;background:#fff;border:1px solid #dadce0;border-radius:3px;padding:0 6px}
+  .sb-img .lnk{font-size:10.5px}
+
+  .win{border:1px solid #c9ced6;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+  .win-top{background:#eef1f4;border-bottom:1px solid #dadce0;padding:6px 10px 0;font-size:12px;color:#5f6368;display:flex;gap:5px;align-items:flex-end}
+  .win-top i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c4c9cf;margin-bottom:8px}
+  .win-top span{margin-left:8px;background:#fff;border-radius:6px 6px 0 0;padding:3px 12px;color:#3c4043}
+  .phone{width:272px;max-width:100%;margin:0 auto;border:9px solid #2b2f33;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+  .phone-top{height:14px;background:#2b2f33}
+  .dv-h{padding:9px 12px;font-size:13.5px;font-weight:700;color:#202124;border-bottom:1px solid #e8eaed}
+  .dv-row{display:flex;gap:9px;align-items:center;padding:7px 12px;border-top:1px solid #f0f1f3;font-size:13px;color:#202124}
+  .dv-row:first-of-type{border-top:none}
+  .fi{display:inline-block;width:17px;height:13px;background:#8d9aa6;border-radius:2px;flex:none}
+  .pi{display:inline-block;width:14px;height:16px;background:#cfd8dc;border:1px solid #90a4ae;border-radius:2px;flex:none}
+  .ed-top{display:flex;justify-content:flex-end;align-items:center;padding:10px 12px;border-bottom:1px solid #e8eaed;background:#fff}
+  .ed-btn{display:inline-block;background:#1a73e8;color:#fff;border-radius:4px;padding:5px 14px;font-weight:700;font-size:13px}
+  .ed-body{background:#f8f9fa;padding:2px 0 4px;min-height:40px}
+  .ed-drop{width:200px;margin:6px 8px 8px auto;background:#fff;border:1px solid #dadce0;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.24);padding:6px 0;font-size:12.5px}
+  .ed-drop div{padding:7px 14px}
+  .ed-drop div.hl{background:#f1f3f4;font-weight:700}
+  .fld-l{font-size:11.5px;color:#5f6368;margin-top:8px}
+  .fld{border:1px solid #dadce0;border-radius:4px;padding:5px 10px;margin-top:3px;background:#fff;font-size:13px}
+  .lnk{color:#1a73e8;text-decoration:underline;word-break:break-all}
+  .chip{display:inline-block;border:1px solid #dadce0;border-radius:14px;padding:1px 10px;font-size:12.5px;background:#e8f0fe;color:#0b57d0;font-weight:700}
+
+  @media (max-width:860px){
+    .sb{max-width:100%}
+    .flow .fa{display:none}
+  }
+  @media print{
+    .win,.sb,.phone,.qa{page-break-inside:avoid}
+  }
+  .gs-grid.wrap th,.gs-grid.wrap td{white-space:normal;text-overflow:clip}
+</style>
+</head>
+<body>
+
+<h1>レシート整理シート<br>使い方ガイド（はじめて編）</h1>
+<p class="sub">ご購入いただいた方へ／ネコノテ／2026年12月</p>
+
+<div class="lead">
+  <b>この冊子でできること</b>
+  <p>ご購入のあとに、<strong>最初に1回だけ</strong>行う準備の案内です。</p>
+  <p>スプレッドシートのコピーを作り、「はじめに」の4つの手順を進めます。</p>
+  <p>そのあと、スマホからレシートの写真を送れるようにします。</p>
+  <p>第1章から第6章はパソコンで行います。第7章の後半はスマホで行います。</p>
+  <p>準備には、全体で30分〜1時間ほどかかります。途中で待つのは、フォルダを作るのが30秒〜1分、試しの読み取りが1〜2分ほどです。</p>
+  <p>要るもの：パソコン、スマホ、スマホと同じGoogleアカウント、Googleの読み取りの鍵（Googleの無料の枠で使えます）。</p>
+  <p style="margin-bottom:0">むずかしいときは、画面共有で販売元といっしょに準備を進める「初期設定サポート」（有料）を、購入者専用ページから申し込めます。</p>
+</div>
+
+<div class="big">
+  <b>第7章まで終われば毎日スマホで写真を送れます。</b>
+  <a href="#s9">第9章</a>は始める前に一度お読みください。第8章と第10章は困ったときに引く早見表です。全部を読まなくても大丈夫です。
+  <p style="margin:8px 0 0">途中でブラウザを閉じたときは同じスプレッドシートを開き、メニュー「レシート整理」→「はじめに」を押してください。保存した内容に合わせて続きのページから出ます。</p>
+</div>
+
+<div class="lead">
+  <b>この冊子の見方</b>
+  <p>画面の絵（パソコンでは右、スマホや狭い画面では下）の <span class="ng">赤い枠</span> が押す場所・見る場所です。<span class="scr">赤い太字</span> の言葉は、画面にその文字がそのまま出ます。</p>
+  <p>印刷するときは先にページをいちばん下まで動かし、写真が全部出てから印刷してください。</p>
+  <p style="margin-bottom:0">毎日の使い方（写真を送る、読み取った行を確かめる、書き出す）は、もう1冊の <a href="/guide/mainichi/">使い方ガイド（毎日編）</a> にあります。</p>
+</div>
+
+<div class="flow" aria-label="準備の流れ">
+  <div class="fb">購入メール<small>ボタンを押す（1）</small></div>
+  <div class="fa">→</div>
+  <div class="fb">購入者専用ページ<small>コピーを作る（1）</small></div>
+  <div class="fa">→</div>
+  <div class="fb">「はじめに」1/4〜4/4ページ<small>パソコンで（2〜7）</small></div>
+  <div class="fa">→</div>
+  <div class="fb sp">スマホ<small>届いたメールから写真を送るアプリを開く（7）</small></div>
+</div>
+<p class="cap">準備の流れ。上の線が濃い色の箱はパソコン、薄い色の箱はスマホで行うところです</p>
+
+<div class="toc" id="s0">
+  <b>目次（やりたいことから選べます）</b>
+  <h3>パソコンで準備する</h3>
+  <ol>
+    <li><a href="#s1">スプレッドシートのコピーを作る</a><span class="freq">最初に1回</span><span class="d">購入メールから購入者専用ページを開き、自分のGoogleドライブにコピーを作ります。返金できるのは確かめの画面で「開く」を押す前までです</span></li>
+    <li><a href="#s2">「はじめに」を開いて、許可を出す</a><span class="freq">最初に1回</span><span class="d">Googleの許可の画面が何枚か続きます。手順に沿って全部許可してください</span></li>
+    <li><a href="#s3">1/4ページ 読み取りの鍵を取り、同意してスマホと同じアカウントか答える</a><span class="freq">最初に1回</span><span class="d">Googleのページであなた専用の鍵を発行し、同意にチェックを入れ、スマホと同じアカウントかの質問に答えます</span></li>
+    <li><a href="#s4">2/4ページ 読み取りの鍵を貼る</a><span class="freq">最初に1回</span><span class="d">発行した文字列を貼り、つながるか確かめます</span></li>
+    <li><a href="#s5">3/4ページ フォルダを作る</a><span class="freq">最初に1回</span><span class="d">写真を入れるフォルダなど、4つのフォルダができます</span></li>
+    <li><a href="#s6">3/4ページ 写真を送るアプリを公開する</a><span class="freq">最初に1回</span><span class="freq">公開し直すとき</span><span class="d">番号どおりに押して、出たリンクを1回押します。うまくいかないときの方法も書いてあります</span></li>
+  </ol>
+  <h3>試して、スマホで開く</h3>
+  <ol start="7">
+    <li><a href="#s7">4/4ページ 試しの読み取りと、スマホで写真を送るアプリを開く</a><span class="freq">最初に1回</span><span class="freq">スマホを替えたとき</span><span class="d">写真1枚で読み取りを試し、届いたメールからスマホで写真を送るアプリを開きます</span></li>
+  </ol>
+  <h3>困ったとき（早見表）</h3>
+  <ol start="8">
+    <li><a href="#s8">こんな画面が出たときは</a><span class="freq">早見表</span><span class="d">画面に出た文字から、どうすればよいかを引けます</span></li>
+    <li><a href="#s9">やらないでいただきたいこと</a><span class="freq">最初に1回読む</span><span class="d">準備のときに気をつけてほしいことの一覧です</span></li>
+    <li><a href="#s10">よくあるご質問</a><span class="freq">早見表</span><span class="d">買う・コピー・許可・鍵の質問への答えです</span></li>
+  </ol>
+</div>
+
+<div class="note">
+  <b>はじめる前に3つ確かめてください。</b>
+  <ul style="margin:8px 0 8px">
+    <li>パソコンとスマホは同じGoogleアカウントで使ってください。違うアカウントでコピーすると、コピーを作り直すことになります。</li>
+    <li>返金できるのは確かめの画面で「開く」を押す前までです。「開く」を押したあとは返金できません。</li>
+    <li>「はじめに」の許可の画面の最後では「すべて選択」にチェックを入れてから「次へ」を押してください。</li>
+  </ul>
+  詳しくは<a href="#s9">第9章</a>にあります。
+</div>
+
+<h2 id="s1">1. スプレッドシートのコピーを作る</h2>
+<p class="chlead">購入メールのボタンから購入者専用ページを開き、スプレッドシートのコピーを自分のGoogleドライブに作ります。パソコンで行います。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">1</span><span class="t">購入メールのボタンを押す</span></div>
+    <p>ご購入のあとに、販売元（ネコノテ）から購入メールが届きます。</p>
+    <p>パソコンで、このメールを開いてください。<span class="scr">購入者専用ページを開く</span> のボタンを押してください。</p>
+    <div class="see"><b>確かめるところ：</b>購入者専用ページが開き、あなたのお名前が出ていること</div>
+    <div class="note"><b>このボタンは、あなた専用です。</b>他の方に送らないでください。</div>
+    <div class="note">スマホでしか読めないメールで買ったときはパソコンで開けるメールアドレス（パソコンのGmailなど）へ転送してください。転送したメールのボタンをパソコンで一度押してください。</div>
+    <div class="see"><b>購入メールが届かないとき。</b>迷惑メールのフォルダもご確認ください。</div>
+    <div class="see">購入後1時間たっても届かないときは、申し込みページのいちばん下にある <span class="scr">特定商取引法に基づく表記</span> のページのメールアドレスへご連絡ください。購入メールが届いたあと、スプレッドシートを作る前に困ったときは、購入者専用ページの <span class="scr">困ったとき</span> から販売元に知らせられます。ページが開けないときは、購入メールの最後にある問い合わせ先へご連絡ください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h01_buy_mail.png" alt="パソコンのメールで開いた購入メール。件名は「【ネコノテ】『レシート整理シート』のご購入ありがとうございます」、差出人は「ネコノテ」。本文は「山田 花子 様」で始まり、青いボタン「購入者専用ページを開く」に赤い枠がついている。その下に、次からはスプレッドシートのメニュー「困ったとき」からも開けること、このボタンはあなた専用で他の方に送らないこと、メールは購入後1時間以内に届くのが目安で、届かないときは迷惑メールのフォルダも見ることが書かれている。宛先・問い合わせ先・差出人の絵はぼかしてある。「山田 花子」は見本の名前">
+    <p class="cap">購入メールの全文です。赤い枠の青いボタン「購入者専用ページを開く」を押してください。写真の「山田 花子 様」は見本の名前です。お名前の所には、ご購入時のお名前が入ります。宛先と問い合わせ先はぼかしてあります</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">2</span><span class="t">「コピー用リンクを開く」を押す</span></div>
+    <p>コピーはパソコンで行ってください。</p>
+    <p>購入者専用ページの <span class="scr">コピー用リンクを開く</span> を押してください。</p>
+    <p>確かめの画面が出ます。返金の条件の上に、<span class="scr">コピーを作る前に次の3つを確かめてください。</span> と出て、次の3つが書かれています。</p>
+    <ul>
+      <li>コピーはパソコンで作ります。</li>
+      <li>スマホで使っているGoogleアカウントと同じアカウントで作ってください。違うアカウントで作るとスマホから写真を送れません。</li>
+      <li>読み取りに送った写真・PDFと返ってきた答えはGoogleのサービスの改善に使われることがあり、人が読むことがあります。</li>
+    </ul>
+    <p>同意できないときや用意できないときは、<span class="scr">開く</span> を押さないでください。</p>
+    <div class="note">会社・学校・屋号のGoogleアカウントは管理者の設定で使えないことがあります。ふつうのGoogleアカウント（Gmail）で使ってください。</div>
+    <p>返金の条件も出ます。<b>必ず読んでから</b> <span class="scr">開く</span> を押してください。</p>
+    <div class="see">ここから先の準備には、30分〜1時間ほどかかります。パソコンとスマホ、スマホと同じGoogleアカウントが要ります。むずかしいときは、画面共有で販売元といっしょに準備を進める「初期設定サポート」（有料）を、購入者専用ページから申し込めます。</div>
+    <div class="see"><b>確かめるところ：</b>新しいタブで、Googleのコピーの画面が開くこと</div>
+    <div class="note"><b>返金の条件。</b>確かめの画面で「開く」を押す前であれば期限なく返金します。「開く」を押したあとは返金できません。「開く」を押したかどうかは販売元に残る日時の記録で確認し、その記録にもとづいて対応します。</div>
+    <div class="see">返金のお申し出は、お支払いに使ったメールアドレスから、<span class="scr">特定商取引法に基づく表記</span> のページ（申し込みページのいちばん下にリンクがあります）にあるメールアドレスへお送りください。</div>
+    <div class="note">
+      <b>同意の内容は「開く」を押したあとの「はじめに」1/4ページに出ます。先に次の3つを知っておいてください。</b>
+      <ul style="list-style:none;padding-left:4px;margin:8px 0 6px">
+        <li>①写真・PDFと返ってきた答えはGoogleのサービスの改善に使われることがあり、人が読むことがあります。</li>
+        <li>②1日に読み取れる枚数には上限があり、その数はGoogleの側で変わります。上限に達した日は続きを自動で読みます。</li>
+        <li>③鍵を作る途中でカードや支払いの登録を求められたら、先へ進まないでください。</li>
+      </ul>
+      同意できないときは「開く」を押す前に販売元にご連絡ください。
+    </div>
+    <div class="note"><b>パソコンとスマホで作業します。パソコンとスマホが同じGoogleアカウント</b>でないと連携できません。必ず同じアカウントで使ってください。このあとの「はじめに」の1/4ページで、スマホと同じアカウントかを聞かれます。違うアカウントでコピーしたときは、コピーを作り直すことになります。</div>
+    <div class="note">
+      <b>コピーの前に2つ確かめてください。</b>
+      <ul style="list-style:none;padding-left:4px;margin:8px 0 6px">
+        <li>①スマホで使っているGoogleアカウントのメールアドレスを確かめてください（Androidは設定の「Google」、iPhoneはGmailのアプリの右上の丸い絵で見られます。機種によって見た目が違うことがあります）。</li>
+        <li>②パソコンのブラウザ右上の丸いアイコン（あなたのアカウントの絵）で、いま開いているアカウントが①と同じか確かめてください。</li>
+      </ul>
+    </div>
+    <div class="see"><b>新しいタブが開かないとき。</b><span class="scr">コピーの画面へ進む</span> が出たら、それを押してください。</div>
+  </div>
+  <div class="step-shot stack">
+    <img loading="lazy" class="shot" src="/guide/img/h02_portal_home.png" alt="購入者専用ページのホーム。見出しは「山田 花子様専用ページ」。いちばん上の青いボタン「コピー用リンクを開く」に赤い枠がついている。その下に「使い方」「よくある質問」「困ったとき」「MF自動送信サポート」のボタンが並び、そのボタンの下に「確認済みのレシートをマネーフォワード クラウド確定申告へ送るための有料オプションです。ファイルを作って取り込む「確認して書き出す」とは別の使い方です。」の文がある。いちばん下に「特定商取引法に基づく表記」「プライバシーポリシー」「利用規約」のリンクがある">
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h02_portal_check.png" alt="「コピー用リンクを開く」を押したあとの確かめの画面。見出し「山田 花子様専用ページ」の下に、まず「コピーを作る前に次の3つを確かめてください。」と、「・コピーはパソコンで作ります。」「・スマホで使っているGoogleアカウントと同じアカウントで作ってください。違うアカウントで作るとスマホから写真を送れません。」「・読み取りに送った写真・PDFと返ってきた答えはGoogleのサービスの改善に使われることがあり、人が読むことがあります。」「同意できないときや用意できないときは「開く」を押さないでください。」が出ている。その下に、「開く」を押す前であれば期限なく返金すること、「開く」を押したあとは返金できないこと、「開く」を押した日時は販売元に残る記録で確認することが書かれている。青い「開く」に赤い枠がついていて、右に「やめる」がある">
+    <p class="cap">上：購入者専用ページのホーム。赤い枠の「コピー用リンクを開く」を押してください　下：「コピー用リンクを開く」を押したあとに出る確かめの画面です。コピーを作る前に確かめる3つと、返金の条件が書かれています。赤い枠の「開く」は、両方を読んでから押してください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">3</span><span class="t">「コピーを作成」を押す</span></div>
+    <p>Googleのコピーの画面で、<span class="scr">コピーを作成</span> を押してください。</p>
+    <p>コピーは、あなた自身のGoogleドライブに作られます。</p>
+    <div class="see"><b>確かめるところ：</b>あなたのGoogleドライブに、コピーしたスプレッドシートが1つ増えること</div>
+    <div class="see"><b>スプレッドシートが見つからないとき</b>は、Googleドライブで探してください。</div>
+    <ol>
+      <li>パソコンでGoogleドライブを開いてください</li>
+      <li>Googleドライブの、いちばん上の細長い検索欄（写真の赤い枠）に「レシート整理」と入れてください。そのあと、キーボードのEnterを押してください</li>
+      <li>出てきた中で、緑の四角いマークが付いたもの（名前に「レシート整理シート」が入ったもの。名前は「コピー ～ レシート整理シート」です）を押してください。それが、あなたのスプレッドシートです</li>
+    </ol>
+    <div class="note">コピーを作り直したときは使うコピーを1つだけにし、要らないコピーはゴミ箱へ入れてください。</div>
+    <div class="see">「レシート整理シート」という名前で、灰色のフォルダの形のマークが付いたものは、フォルダです。写真などを入れるフォルダを、まとめて入れておくフォルダです（「はじめに」の3/4ページで作ります）。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h03a_copy_page.png" alt="Googleのコピーの画面。「「レシート整理シート」のコピーを作成しますか？」と出ていて、左下の「コピーを作成」に赤い枠がついている">
+    <p class="cap">Googleのコピーの画面です。赤い枠の「コピーを作成」を押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h03b_drive_search.png" alt="Googleドライブで「レシート整理」と検索した結果。いちばん上の検索欄と、1行目の緑の四角いマークの「コピー ～ レシート整理シート」に赤い枠がついている">
+    <p class="cap">見つからないときの探し方です。赤い枠の緑のマーク（名前に「レシート整理シート」が入ったもの）が、あなたのスプレッドシートです。2行目の灰色のフォルダの形のマークは、「はじめに」の3/4ページでフォルダを作ったあとに出ます。まだ出ていないときは、2行目は無くて大丈夫です。出ているときは、押さないでください。</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">4</span><span class="t">コピーが開いたことを確かめる</span></div>
+    <p>コピーしたスプレッドシートが開きます。<b>ここから先は、すべてこのコピーで進めてください。</b></p>
+    <div class="see"><b>確かめるところ：</b>いちばん上のメニューの並びに <span class="scr">レシート整理</span> があり、いちばん下のシートの見出しの最初が <span class="scr">最初に読んでください</span> になっていること。<br><b>メニュー「レシート整理」が出ていないとき：</b>1分ほど待ってからブラウザの再読み込みボタン（ぐるっと回る矢印）を押してください。WindowsではキーボードのF5キーでも読み込み直せます。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h04_copy_opened.png" alt="コピーしたスプレッドシートの画面。名前は「コピー ～ レシート整理シート」。いちばん上のメニューの並びの右端「レシート整理」に赤い枠がついている。下の並びの最初のシート「最初に読んでください」が開いている">
+    <p class="cap">コピーしたスプレッドシートです。赤い枠のメニュー「レシート整理」が、いちばん上の並びに出ていれば大丈夫です。ここから先は、このコピーで進めてください</p>
+  </div>
+</div>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s2">2. 「はじめに」を開いて、許可を出す</h2>
+<p class="chlead">最初にメニューの「はじめに」を押すと、Googleの許可の画面が何枚か続きます。以下の手順に沿って全部許可して進めてください。</p>
+
+<div class="big">
+  <b>ここでGoogleの注意書きが何枚か出ます。不具合ではありません。</b>
+  案内のとおりに進めてください。許可が全部そろうまで、「はじめに」の1/4ページから先へは進めません。
+</div>
+<div class="see"><b>写真やレシートの中身について。</b>スプレッドシートの <span class="scr">最初に読んでください</span> にも書いてあるとおり、<span class="scr">このシートを動かすのは、あなた自身のGoogleです。販売元には届きません。</span>ただし送った写真・PDFと返ってきた答えはGoogleのサービスの改善に使われることがあり、人が読むことがあります。</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">5</span><span class="t">メニューの「はじめに」を押す</span></div>
+    <ol>
+      <li>メニュー <span class="scr">レシート整理</span>（①）を押すと、一覧が開きます</li>
+      <li>一覧の <span class="scr">はじめに</span>（②）を押してください</li>
+    </ol>
+    <p>一度だけ押して画面が出るまで待ってください。</p>
+    <div class="see"><b>確かめるところ：</b>初めてのときは、<span class="scr">認証が必要です</span> の小さい画面が出ること。出ずに「はじめに」の画面が出たときは、許可は済んでいます</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h05_menu.png" alt="メニュー「レシート整理」を開いた一覧（8項目。一覧は上から「はじめに」「今すぐ読む」「確認して書き出す」「前に出した分も含めて書き出す」「設定を検査する」「写真を送るアプリを開く」「困ったとき」「お問い合わせ」）。メニューの名前「レシート整理」に赤い枠と①がつき、一覧の上から1番目「はじめに」に赤い枠と②がついている">
+    <p class="cap">メニュー「レシート整理」を開いた一覧です。赤い枠の①がメニュー、②が「はじめに」です</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">6</span><span class="t">「認証が必要です」で「OK」を押す</span></div>
+    <p>スプレッドシートの上に <span class="scr">認証が必要です</span> という小さい画面が出ます。<span class="scr">OK</span> を押してください。</p>
+    <p>Googleの許可の画面が、新しい窓で続きます。</p>
+    <div class="see"><b>確かめるところ：</b>新しい窓に <span class="scr">このアプリは Google で確認されていません</span> の画面が出ること</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h06_auth_required.png" alt="「認証が必要です」という小さい画面。右下の「OK」に赤い枠がついている">
+    <p class="cap">「認証が必要です」の画面です。赤い枠の「OK」を押してください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">7</span><span class="t">『レシート整理シート に移動』を押す</span></div>
+    <p><span class="scr">このアプリは Google で確認されていません</span> と出ます。このアプリがGoogleの確認（審査）を受けていないため、この画面が出ます。</p>
+    <p>画面の下のほうにある、薄い赤い囲みの中の下線の文字 <span class="scr">レシート整理シート に移動（安全でないサイト）</span> を押してください。この文字の最初の部分は、スプレッドシートの名前を変えていても「レシート整理シート」のままです。そのまま押してください</p>
+    <div class="see"><b>赤い囲みが無く、左下に小さい「詳細」が出ているとき：</b>「詳細」を押すと、下に <span class="scr">レシート整理シート（安全ではないページ）に移動</span> が出るので、それを押してください。</div>
+    <div class="note"><b>右下の青い <span class="scr">安全なページに戻る</span> は押さないでください。</b>押すと許可が止まります。そのときは、もう一度メニューの「はじめに」から始めてください。</div>
+    <div class="see"><b>この画面に出るメールアドレスはあなた自身のものです。</b>写真では、そのメールアドレスをぼかしてあります。</div>
+    <div class="note">進む前に、開いているスプレッドシートが自分のコピーか（名前が「コピー ～ レシート整理シート」など）と、メールアドレスが自分のものかを確かめてください。</div>
+    <div class="see"><b>確かめるところ：</b><span class="scr">Google でログイン</span> の画面が出ること</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h07_unverified.png" alt="「このアプリは Google で確認されていません」の画面。薄い赤い囲みの中の下線の文字「レシート整理シート に移動（安全でないサイト）」に赤い枠がついている">
+    <p class="cap">「このアプリは Google で確認されていません」の画面です。赤い枠の「レシート整理シート に移動（安全でないサイト）」を押してください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">8</span><span class="t">「Google でログイン」で「次へ」を押す</span></div>
+    <p>画面の上に小さく <span class="scr">Google でログイン</span>、大きく「レシート整理シート にログイン」と出ます。いま使っているGoogleアカウントのメールアドレスが出ています。<span class="scr">次へ</span> を押してください。</p>
+    <div class="see"><b>この画面に出るメールアドレスはあなた自身のものです。</b>写真では、アカウントとメールアドレスをぼかしてあります。</div>
+    <div class="see"><b>確かめるところ：</b><span class="scr">アクセスできる情報を選択してください</span> の画面が出ること</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h08_signin_next.png" alt="「Google でログイン」の画面。アカウントとメールアドレスはぼかしてあり、下の「次へ」に赤い枠がついている">
+    <p class="cap">「Google でログイン」の画面です。赤い枠の「次へ」を押してください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">9</span><span class="t">「すべて選択」にチェックを入れて「次へ」</span></div>
+    <p><span class="scr">アクセスできる情報を選択してください</span> という画面が出ます。許可の画面の最後です。</p>
+    <p><b>この画面では、チェックが最初は全部外れています。</b><span class="scr">すべて選択</span> にチェックを入れてから、<span class="scr">次へ</span> を押してください。</p>
+    <p>「次へ」は画面の下のほうにあります。見えないときは、画面を下へ動かしてください。</p>
+    <div class="see"><b>確かめるところ：</b><span class="scr">次へ</span> を押す前に、<span class="scr">すべて選択</span> の下の項目にも全部チェックが入っていること</div>
+    <div class="see"><b>チェックを入れずに「次へ」を押すと、許可がそろいません。</b>そのときは「はじめに」の上に、許可がそろっていないことを知らせる文が出て、1/4ページから先へ進めません。直し方は、このあとの見出し『もう一度「はじめに」を押す』にあります。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h09a_select_all.png" alt="「レシート整理シート がアクセスできる情報を選択してください」の画面。「すべて選択」にチェックが入り、赤い枠がついている">
+    <p class="cap">チェックを入れたあとの画面です。いくつ並んでいても、「すべて選択」にチェックを入れてください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h09b_consent_next.png" alt="同じ画面を下まで動かした所。「キャンセル」と「次へ」があり、「次へ」に赤い枠がついている">
+    <p class="cap">画面を下へ動かした所です。赤い枠の「次へ」を押してください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">10</span><span class="t">もう一度「はじめに」を押す</span></div>
+    <p>許可が終わったら、もう一度 <span class="scr">レシート整理</span> → <span class="scr">はじめに</span> を押してください。</p>
+    <p>スプレッドシートの右側に「はじめに」の画面が出ます。</p>
+    <div class="see"><b>確かめるところ：</b>画面の上に <span class="scr">準備 1/4</span> と出ていること</div>
+    <div class="see"><b>上に、許可がそろっていないことを知らせる文が出たとき。</b>もう一度、同じメニュー（<span class="scr">はじめに</span>）を押してください。許可の画面がまた出ます。この章の許可の画面のとおりに進め、最後の画面で <span class="scr">すべて選択</span> にチェックを入れてください。</div>
+  </div>
+  <div class="step-shot">
+    <div class="sb">
+      <div class="sb-t">はじめに<i>×</i></div>
+      <div class="sb-b">
+        <div class="sb-hd"><span class="sb-badge mark mark-in" style="display:inline-block">準備 1/4</span></div>
+        <div class="sb-card">
+          <h4>1. 読み取りの鍵を取る</h4>
+          <p>Googleのページであなた専用の「読み取りの鍵」を発行します。</p>
+          <span class="sb-btn sb-s">鍵を発行するページを開く</span>
+          <span class="sb-btn sb-s">鍵の手順ページを開く</span>
+          <span class="sb-btn sb-s">無料の枠の回数を見るページを開く</span>
+        </div>
+      </div>
+    </div>
+    <p class="cap">スプレッドシートの右側に出る「はじめに」の画面（上の部分）</p>
+  </div>
+</div>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s3">3. 1/4ページ 読み取りの鍵を取り、同意してスマホと同じアカウントか答える</h2>
+<p class="chlead">Googleのページであなた専用の「読み取りの鍵」を発行し、同意にチェックを入れ、最後にスマホと同じGoogleアカウントかの質問に答えてください。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">11</span><span class="t">「鍵を発行するページを開く」を押す</span></div>
+    <p>「はじめに」の1/4ページで、<span class="scr">鍵を発行するページを開く</span> を押してください。Googleのページが新しいタブで開きます。</p>
+    <p><span class="scr">鍵の手順ページを開く</span> を押すと、この章と同じ、鍵の取り方の説明が開きます。</p>
+    <p>（「手順ページ」はこのガイドの3章のことです。鍵を発行するのは1/4ページの <span class="scr">鍵を発行するページを開く</span> を押して開くGoogleのページです。）</p>
+    <p>1日に読み取れる回数は、<span class="scr">無料の枠の回数を見るページを開く</span> で見られます。</p>
+    <div class="see"><b>確かめるところ：</b>新しいタブで、Googleの鍵のページが開くこと</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h11_key_button.png" alt="「はじめに」の1/4ページの上の部分。「1. 読み取りの鍵を取る」の中の「鍵を発行するページを開く」ボタンに赤い枠がついている">
+    <p class="cap">1/4ページの上の部分です。赤い枠の「鍵を発行するページを開く」を押してください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">12</span><span class="t">Googleのページで鍵を作って、コピーする</span></div>
+    <p>パソコンで、開いたGoogleの鍵のページを使います。3回押します。</p>
+    <ol>
+      <li>ページの右上のボタン①を押してください。初めて使うときは、先にGoogleの利用規約の画面が出ることがあります。読んで進めてください</li>
+      <li>「新しいキーを作成する」という小さい画面が出ます。名前の欄とプロジェクトの欄は、最初から入っています。プロジェクトの欄に、前に自分で作ったプロジェクトの名前が出ていたら、先へ進まず、シートのメニュー <span class="scr">レシート整理</span> の <span class="scr">お問い合わせ</span> から販売元に聞いてください（そのプロジェクトで支払いの設定をしていると、料金がかかることがあります）。出ていなければ、変えずに、小さい画面の右下のボタン②を押してください</li>
+      <li>次に、小さい画面が変わります。上のほうに鍵の長い文字列が出ています。小さい画面の右下のボタン③を押してください。鍵が全部コピーされます。下の段の、ほかのボタンは押さないでください。左のボタンを押すと鍵が消えてしまいます。このあと、2/4ページの「読み取りの鍵を貼る」で貼ります</li>
+    </ol>
+    <div class="see"><b>確かめるところ：</b>③を押す前に、小さい画面の上のほうに長い文字列（鍵）が出ていれば正解です</div>
+    <div class="note"><b>読み取りの鍵は、Googleのパスワードではありません。</b>他の人には見せないでください。</div>
+    <div class="note"><b>鍵を作る途中で、カードや支払いの登録を求められたら、先へ進まないでください。</b>そのときはスプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">お問い合わせ</span> から販売元にご連絡ください。</div>
+    <div class="see"><b>鍵をメモに残しておく必要はありません。</b>なくしたときは、同じGoogleの鍵のページで新しい鍵を作り、2/4ページの欄に貼り直してください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h12a_key_page.png" alt="Googleの鍵のページの右上。赤い枠と①がついたボタンがある">
+    <p class="cap">Googleの鍵のページの右上です。赤い枠の右上のボタン①を押してください。画面の文字や並びは、Googleの都合で変わることがあります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h12b_key_dialog.png" alt="「新しいキーを作成する」の小さい画面。右下の赤い枠と②がついたボタンがある">
+    <p class="cap">「新しいキーを作成する」の小さい画面です。名前の欄とプロジェクトの欄は、最初から入っています。前に自分で作ったプロジェクトの名前が出ていたら、先へ進まず、販売元に聞いてください。出ていなければ、変えずに右下のボタン②を押してください。写真の名前の欄とプロジェクトの欄の文字は、人によって違います</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h12c_key_done.png" alt="鍵の詳細の小さい画面。上のほうに鍵の文字列が出ていて、右下の赤い枠と③がついたボタンがある。鍵の文字とプロジェクトの名前・番号はぼかしてある">
+    <p class="cap">次に出る小さい画面です。上のほうに出ている長い文字列が鍵です。右下のボタン③を押すと、鍵が全部コピーされます。写真では、鍵の文字とプロジェクトの名前・番号をぼかしてあります。名前の欄とプロジェクトの欄の文字は、人によって違います</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">13</span><span class="t">同意の内容を読んで、チェックを入れる</span></div>
+    <p>「はじめに」の画面に戻ってください。1/4ページのボタンの下に、同意してほしい内容が3つ並んでいます。</p>
+    <p>読んだら、<span class="scr">上の内容を確認し、同意します</span> にチェックを入れてください。</p>
+    <div class="see"><b>確かめるところ：</b>チェックの欄に、チェックが付いていること</div>
+    <div class="see"><b>同意の内容の要点：</b>送った写真・PDFと返ってきた答えはGoogleのサービスの改善に使われることがあり、人が読むことがあります。</div>
+    <div class="see"><b>送る前に：</b>取引先の口座番号や人の名前・住所が載った書類は、その部分を隠してから送ってください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h13_consent.png" alt="「はじめに」の1/4ページの同意の文。3つの内容の下に「上の内容を確認し、同意します」のチェック欄があり、チェックが付いていて、チェック欄に赤い枠がついている">
+    <p class="cap">1/4ページの同意の文と、チェック欄です。赤い枠のチェック欄にチェックを入れてください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">14</span><span class="t">スマホと同じアカウントか答えて、2/4ページへ進む</span></div>
+    <p>同意の下に、質問が出ています。チェックを入れる前から出ています。<b>いまのGoogleアカウントが、スマホで使っているアカウントと同じか</b>を聞いています。</p>
+    <p>「いまのGoogleアカウント」の下に、いまのアカウントのメールアドレスが出ています。</p>
+    <ol>
+      <li>同じなら、①の <span class="scr">はい、同じです</span> を押してください。質問の文が「…確認済みです。」に変わります</li>
+      <li>②の <span class="scr">次へ進む（2/4へ）</span> が青くなったら、それを押してください</li>
+    </ol>
+    <div class="see"><b>確かめるところ：</b>画面の上が <span class="scr">準備 2/4</span> に変わること</div>
+    <div class="see"><b>違うときは <span class="scr">いいえ、違います</span> を押してください。</b>いまのコピーは閉じてください。スマホと同じGoogleアカウントに切り替えてください。そのあと、購入メールのボタンから、もう一度コピーしてください（<a href="#s1">1. スプレッドシートのコピーを作る</a>）。</div>
+    <div class="see">チェックを入れて、この質問に答えるまでは、<span class="scr">次へ進む（2/4へ）</span> は押せません。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h14a_same_account.png" alt="「はじめに」の1/4ページのいちばん下。同意のチェックが付いていて、その下に「いまのGoogleアカウント」とぼかしたメールアドレス、「は、スマホで使っているアカウントと同じですか？」と出ている。「はい、同じです」に赤い枠と①がついている。下の「次へ進む（2/4へ）」は薄い色で押せない">
+    <p class="cap">1/4ページのいちばん下です。赤い枠の①「はい、同じです」を押してください。押すまで、下の「次へ進む（2/4へ）」は薄い色のままです。写真では、メールアドレスをぼかしてあります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h14b_next.png" alt="「はい、同じです」を押したあとの画面。質問が「は、スマホと同じアカウントだと確認済みです。」に変わり、下の「次へ進む（2/4へ）」が青くなって赤い枠と②がついている">
+    <p class="cap">①を押したあとの画面です。質問が「…確認済みです。」に変わり、青くなった赤い枠の②「次へ進む（2/4へ）」を押してください</p>
+  </div>
+</div>
+
+<div class="see"><b>スマホと同じアカウントであることを確認する理由。</b>スマホで写真を送るアプリを開けるのは、このスプレッドシートをコピーしたGoogleアカウントだけです。</div>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s4">4. 2/4ページ 読み取りの鍵を貼る</h2>
+<p class="chlead">1/4ページで取った鍵を貼って保存します。つながることが確かめられると、自動で3/4ページに進みます。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">15</span><span class="t">鍵を貼って「保存して接続を確かめる」を押す</span></div>
+    <ol>
+      <li>①の <span class="scr">発行した文字列</span> の欄に、コピーした鍵を貼ってください</li>
+      <li>②の <span class="scr">保存して接続を確かめる</span> を押してください</li>
+    </ol>
+    <p>欄が空のときは、欄の中に <span class="scr">ここに貼り付けてください</span> と薄く出ています。</p>
+    <p>パソコンでは欄の中で右クリックして <span class="scr">貼り付け</span> を押してもかまいません。</p>
+    <p>貼った文字は、画面では ●●● のように隠れて見えます。</p>
+    <div class="see"><b>確かめるところ：</b>上に <span class="scr">読み取りの鍵を保存し、接続を確認しました。</span> と出て、画面が自動で <span class="scr">準備 3/4</span> に変わること</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h15_paste.png" alt="「はじめに」の2/4ページ。「2. 読み取りの鍵を貼る」の「発行した文字列」の欄に赤い枠と①がついていて、欄の中に薄く「ここに貼り付けてください」と出ている。下の青い「保存して接続を確かめる」ボタンに赤い枠と②がついている">
+    <p class="cap">2/4ページの、貼る前の空の欄です。赤い枠の①の欄に鍵を貼り、②の「保存して接続を確かめる」を押してください</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">16</span><span class="t">別の文が出たとき</span></div>
+    <p><b>貼った文字が短すぎるときや、全角の文字・空白が混じっているとき</b>は、<span class="scr">Googleのパスワードではありません。「鍵を発行するページを開く」で開いたGoogleのページで作った文字列を貼ってください。</span> と出ます。</p>
+    <p>全角の文字とは、数字や英字を日本語入力のまま打った文字のことです。</p>
+    <p>1/4ページで取った鍵を、もう一度貼ってください。</p>
+    <p><b>鍵が合わないとき</b>は、上に黄色い文で <span class="scr">読み取りの鍵が正しくない可能性があります。「はじめに」から貼り直してください。</span> と出ます。</p>
+    <p>黄色い文が出たときは同じ欄にもう一度貼って <span class="scr">保存して接続を確かめる</span> を押してください。<span class="scr">次へ進む（3/4へ）</span> は押さないでください。</p>
+    <p>このとき、欄の上に <span class="scr">現在、読み取りの鍵は保存済みです（貼り直す場合は下に入力してください）。</span> と出て、欄は空に戻ります。</p>
+    <p>Googleの鍵のページで、鍵を途中で切らずに全部コピーしたか確かめてください。そのあと、貼り直してください。</p>
+    <p>このときは下に <span class="scr">次へ進む（3/4へ）</span> も出ますが、先に貼り直してください。</p>
+    <p>このまま進むと、4/4ページの試しの読み取りで同じ文が出て、読み取りが止まります。閉じて開き直したときも3/4ページから始まります。</p>
+    <p><span class="scr">次へ進む（3/4へ）</span> を押して進んでしまったときや、閉じて開き直したときは、3/4ページの <span class="scr">2/4へ戻る</span> を押してください。4/4ページにいるときは <span class="scr">3/4へ戻る</span> を押してから <span class="scr">2/4へ戻る</span> を押してください。</p>
+    <div class="see"><b>確かめるところ：</b>貼り直したあと、上に <span class="scr">読み取りの鍵を保存し、接続を確認しました。</span> と出れば直っています</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h16a_short.png" alt="「はじめに」の2/4ページの上に、赤い文「Googleのパスワードではありません。「鍵を発行するページを開く」で開いたGoogleのページで作った文字列を貼ってください。」が赤い枠で囲まれて出ている">
+    <p class="cap">貼った文字が短すぎるとき、全角の文字が混じっているときの画面です。赤い枠の文が出ます。鍵を貼り直してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h16b_wrong.png" alt="「はじめに」の2/4ページの上に、黄色い文「読み取りの鍵が正しくない可能性があります。「はじめに」から貼り直してください。」が赤い枠で囲まれて出ている。欄の上には「現在、読み取りの鍵は保存済みです（貼り直す場合は下に入力してください）。」と出ていて、欄は空。下に「1/4へ戻る」と「次へ進む（3/4へ）」がある">
+    <p class="cap">鍵が合わないときの画面です。赤い枠の黄色い文が出ます。下の「次へ進む（3/4へ）」も出ますが、先に貼り直してください</p>
+  </div>
+</div>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s5">5. 3/4ページ フォルダを作る</h2>
+<p class="chlead">ボタンを1回押すと、あなた自身のGoogleドライブに、写真を入れるフォルダなど4つのフォルダができます。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">17</span><span class="t">「フォルダを作る」を押す</span></div>
+    <p>3/4ページで <span class="scr">フォルダを作る</span> を押してください。</p>
+    <p>できると、上に <span class="scr">フォルダを用意しました。</span> と出ます。</p>
+    <p>そのあと、その下にも <span class="scr">フォルダができました。</span> と出ます。見出しは「3. 写真を送るアプリの公開」に変わります。</p>
+    <p>できたフォルダは、その下の「フォルダの一覧を見る」を押すと見られます。フォルダの名前を押すと、そのフォルダが開きます。</p>
+    <p>できるまで30秒〜1分ほどかかります。ボタンが薄い色のあいだは、待ってください。</p>
+    <div class="see"><b>確かめるところ：</b>上に <span class="scr">フォルダを用意しました。</span> と出ること</div>
+  </div>
+  <div class="step-shot stack">
+    <img loading="lazy" class="shot" src="/guide/img/h17a_folder_button.png" alt="3/4ページの「3. フォルダを作る」の欄。青い「フォルダを作る」ボタンに赤い枠がついている。その下に「2/4へ戻る」がある">
+    <p class="cap">押す前の画面です。赤い枠の「フォルダを作る」を押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h17b_folder_done.png" alt="フォルダができたあとの3/4ページ。上の緑の枠に「フォルダを用意しました。」があり、赤い枠で囲まれている。その下の「3. 写真を送るアプリの公開」の欄に、緑の枠で「フォルダができました。」が出ている">
+    <p class="cap">できたあとの画面です。上に「フォルダを用意しました。」、その下に「フォルダができました。」と出ています</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">18</span><span class="t">できたフォルダを知っておく</span></div>
+    <p>フォルダは、Googleドライブの <span class="scr">レシート整理シート</span> というフォルダの中にできます。</p>
+    <table class="t">
+      <tr><th>フォルダ</th><th>何が入るか</th></tr>
+      <tr><td><span class="scr">①ここにレシートの写真を入れる</span></td><td>レシートの写真を入れるフォルダです</td></tr>
+      <tr><td><span class="scr">読み取り済み（触らない）</span></td><td>読み終わった写真が移ります</td></tr>
+      <tr><td><span class="scr">読めなかった（確認用）</span></td><td>読めなかった写真が移ります。<span class="scr">レシート</span> シートの <span class="scr">写真を見る</span> から開く写真がここにあることもあります。消さないでください。</td></tr>
+      <tr><td><span class="scr">インポート用ファイル</span></td><td>作ったファイルが保存されます</td></tr>
+    </table>
+    <div class="see"><b>確かめるところ：</b>Googleドライブの <span class="scr">レシート整理シート</span> フォルダの中に、この4つのフォルダがあること</div>
+    <div class="note"><b>「読み取り済み（触らない）」の中は、触らないでください。</b></div>
+    <div class="note"><b>シートの名前（「レシート」「設定」など）は変えないでください。親フォルダ「レシート整理シート」の名前と置き場所は変えても大丈夫です。中の4つのフォルダの名前は変えないでください。</b></div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h18_folders.png" alt="Googleドライブの「レシート整理シート」フォルダの中。「マイドライブ ＞ レシート整理シート」の表示の「レシート整理シート」に赤い枠がついていて、中に4つのフォルダ（①ここにレシートの写真を入れる、インポート用ファイル、読めなかった（確認用）、読み取り済み（触らない））がある。持ち主の絵はぼかしてあり、更新日時は12月4日">
+    <p class="cap">Googleドライブで「レシート整理シート」フォルダを開いたところです。赤い枠のフォルダの中に、4つのフォルダが入っています。持ち主の絵はぼかしてあります。更新日時の「12月4日」は、前に作ったフォルダの日付です。コピーを作り直すと、新しいフォルダができ、その中に4つのフォルダができます。前のコピーのフォルダが残っているときは、新しいフォルダの名前の後ろに「（2）」などの番号が付きます。前のコピーのフォルダには触っていません。並ぶ順はドライブの並べ方で変わります</p>
+  </div>
+</div>
+
+<div class="big">
+  <b>フォルダができても、まだ4/4ページへは進めません。不具合ではありません。</b>
+  次の章で写真を送るアプリを公開すると、4/4ページへ進むボタンが出ます。
+</div>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s6">6. 3/4ページ 写真を送るアプリを公開する</h2>
+<p class="chlead">スマホから写真を送れるようにします。パソコンで公開の画面を開き、番号①②③の順に押して、最後に出たリンク④を1回押してください。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">19</span><span class="t">「公開の画面を開く」を押す</span></div>
+    <p>フォルダを作ると、同じ3/4ページの下に、写真を送るアプリを公開する欄が出ます。</p>
+    <p><span class="scr">公開の画面を開く</span> を押してください。</p>
+    <p>公開し直すとき（前に保存したURLがあるとき）は <span class="scr">公開の画面を開く</span> を押してから30分以内に④のリンクを押してください。過ぎたときは、もう一度 <span class="scr">公開の画面を開く</span> から押してください。初めて公開するときにこの時間の決まりはありません。</p>
+    <p>欄の中にある①〜④の画像は、公開の画面で押す場所の見本です。</p>
+    <p>①〜④は、このあとの2つの手順で押す場所と同じ番号です。</p>
+    <div class="see"><b>確かめるところ：</b>新しいタブで、公開の画面が開くこと</div>
+    <div class="see"><b>公開の画面に <span class="scr">現在、ファイルを開くことができません。アドレスを確認して、もう一度試してください。</span> と出たとき</b>は、この章の下の「うまくいかないとき」のCへ進んでください。A・Bも同じ公開の画面を使うためです。<a href="#s6-help">うまくいかないとき</a></div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h19_open_editor.png" alt="3/4ページの「3. 写真を送るアプリの公開」の欄。青い「公開の画面を開く」ボタンに赤い枠がついている。その下に「公開の画面でURLのリンクを押したら、ここに戻って、下の「公開できたか確かめる」を押してください。」と、「公開できたか確かめる」「うまくいかないとき」「2/4へ戻る」が並んでいる">
+    <p class="cap">3/4ページの、写真を送るアプリの公開の欄です。赤い枠の「公開の画面を開く」を押してください。写真では、欄の上の部分は省いています</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">20</span><span class="t">公開の画面で、①②③の順に押す</span></div>
+    <p>開いた公開の画面は、英語やプログラムの文字がたくさん並ぶ画面です（Apps Scriptという画面です）。その文字には触らないでください。押すのは、写真の番号の所だけです。</p>
+    <ol>
+      <li>右上の青いボタン①を押してください</li>
+      <li>出てきた一覧の②（上から1番目の「新しいデプロイ」）を押してください</li>
+      <li>小さい画面が出たら、右下の青いボタン③を押してください</li>
+    </ol>
+    <div class="see"><b>確かめるところ：</b>③を押すと、小さい画面の中で丸い印が回って少し待ち、数秒たつとURLの出る画面に変わること</div>
+    <div class="note"><b>③の画面の設定は、最初から入っています。変えないでください。</b></div>
+    <div class="note">「アクセスできるユーザー」を「自分のみ」以外に変えると、URLを知った人がこのアプリを使えるようになります。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h20a_editor.png" alt="公開の画面の全体。英語とプログラムの文字が並ぶ画面で、右上の青いボタンに赤い枠と①がついている">
+    <p class="cap">公開の画面の全体です。右上の青いボタン①を押してください。右上の丸いアイコンはあなたのアカウントの絵で、写真ではぼかしてあります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h20b_menu_new.png" alt="①を押したあとの一覧。上から1番目の項目に赤い枠と②がついている">
+    <p class="cap">①を押すと出る一覧です。②（上から1番目）を押してください。右上の丸いアイコン（あなたのアカウントの絵）は、写真ではぼかしてあります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h20c_new_deploy.png" alt="②のあとに出る小さい画面。右下の青いボタンに赤い枠と③がついている">
+    <p class="cap">②のあとに出る小さい画面です。右下の青いボタン③を押してください。この画面の設定は最初から入っています。写真では、メールアドレスをぼかしてあります</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">21</span><span class="t">最後に出たURLのリンク④を1回押す</span></div>
+    <p>しばらくすると、画面にURL（ウェブのアドレス）が出ます。<b>④の青いURLのリンクを1回押してください。</b>コピーや貼り付けは要りません。URLの上の灰色の長い文字は押せません。</p>
+    <p>押すと、写真を送るアプリが新しいタブで開き、URLが自動で保存されます。</p>
+    <div class="see"><b>確かめるところ：</b>新しいタブで、写真を送るアプリが開くこと</div>
+    <div class="note"><b>リンクを押す前に、写真の右下の青いボタンで小さい画面を閉じると、この画面のURLはもう出ません。</b>このボタンは、④の青いURLのリンクとは別のものです。閉じてしまったときは、この章の下の「うまくいかないとき」のAへ進んでください。<a href="#s6-help">うまくいかないとき</a></div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h21_url.png" alt="③のあとに出る画面。URLの下の青い文字に赤い枠と④がついている">
+    <p class="cap">③のあとに出る画面です。④の青いURLのリンクを押してください。写真では、灰色の文字とURLの後ろの部分をぼかしてあります。写真の「バージョン 4」と日付は撮った日のものです。初めて公開した人は「バージョン 1」になります。URLと灰色の文字は人によって違います</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">22</span><span class="t">開いたアプリを見て、「はじめに」に戻る</span></div>
+    <p>アプリを開くと、まず題名の下に回る印と一緒に <span class="scr">読み込み中です。数秒から十数秒かかることがあります。このままお待ちください。</span> が出ます。待つと、次の画面に変わります。</p>
+    <p>写真を送るアプリが開きます。上に、緑の文 <span class="scr">URLを保存しました。パソコンの「はじめに」の画面に戻ってください。</span> が出ます。その下に <span class="scr">ホーム画面に追加しておくと、次からすぐ開けます。</span> が出ます。</p>
+    <p>（ここではパソコンで開いているのでホーム画面への追加はしなくて大丈夫です。あとの手順28でスマホを使って行います）</p>
+    <p>このタブはそのままにして、スプレッドシートのタブに戻ってください。</p>
+    <div class="see"><b>確かめるところ：</b>アプリのいちばん上に、URLを保存したことを知らせる緑色の文が出ていること</div>
+    <div class="see"><b>いちばん上に、保存できなかったことを知らせる文が出たとき</b>は、この章の下の「うまくいかないとき」へ進んでください。<a href="#s6-help">うまくいかないとき</a></div>
+    <div class="see">アプリの上に <span class="scr">このアプリケーションは Google Apps Script のユーザーによって作成されたものです</span> という帯が出ます。Googleが出すお知らせです。<b>不具合ではありません。</b>右の「×」で閉じてかまいません。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h22_app_pc.png" alt="パソコンで開いた「レシートの写真を送る」の画面。いちばん上の緑の文「URLを保存しました。パソコンの「はじめに」の画面に戻ってください。」に赤い枠がついている。その下に「ホーム画面に追加しておくと、次からすぐ開けます。」がある">
+    <p class="cap">最後に出たリンク④を押すと開く、写真を送るアプリです（パソコンで開いたところ）。赤い枠の緑の文が出ていれば、保存できています</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">23</span><span class="t">「公開できたか確かめる」を押して、4/4ページへ進む</span></div>
+    <ol>
+      <li>スプレッドシートのタブに戻り、「はじめに」の <span class="scr">公開できたか確かめる</span> を押してください</li>
+      <li>保存できていれば画面が切り替わり、緑の文 <span class="scr">写真を送るアプリのURLを保存しました。スマホで、（アカウント）宛てに届いたメールを開き、リンクを押してください。</span> が出ます</li>
+      <li><span class="scr">次へ進む（4/4へ）</span> を押してください</li>
+    </ol>
+    <p>あわせて、あなたのGoogleアカウント宛てに、写真を送るアプリのリンクを書いたメールが1通届きます。<b>このメールは、あとでスマホで使います（7章）。消さないでください。</b></p>
+    <div class="see"><b>確かめるところ：</b><span class="scr">次へ進む（4/4へ）</span> を押すと、画面の上が <span class="scr">準備 4/4</span> に変わること</div>
+    <div class="see"><b><span class="scr">公開できたか確かめる</span> を押しても、<span class="scr">次へ進む（4/4へ）</span> が出ないとき</b>は、公開の画面で最後に出たリンクを押したか確かめてください。押しても同じときは、この章の下の「うまくいかないとき」へ。<a href="#s6-help">うまくいかないとき</a></div>
+  </div>
+  <div class="step-shot stack">
+    <img loading="lazy" class="shot" src="/guide/img/h23a_check.png" alt="3/4ページの「写真を送るアプリの公開」の欄の一部。「公開の画面でURLのリンクを押したら、ここに戻って、下の「公開できたか確かめる」を押してください。」の下に、白い地に青い枠の「公開できたか確かめる」ボタンがあり、赤い枠がついている">
+    <p class="cap">スプレッドシートに戻って、赤い枠の「公開できたか確かめる」を押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h23b_saved.png" alt="保存できたあとの3/4ページ。緑の文「写真を送るアプリのURLを保存しました。スマホで、（アカウント）宛てに届いたメールを開き、リンクを押してください。」が出ていて、その下に「（メールアドレス）宛てに、写真を送るアプリのリンクをメールで送りました。」の文がある。下の「次へ進む（4/4へ）」に赤い枠がついている。メールアドレスはぼかしてある">
+    <p class="cap">保存できたあとの3/4ページです。赤い枠の「次へ進む（4/4へ）」を押してください。この「次へ進む（4/4へ）」は、ここで初めて出ます。写真では、メールアドレスをぼかしてあります</p>
+  </div>
+</div>
+
+<div class="see"><b>公開のあとに届くメールについて。</b>あなた自身のGoogleから、あなたにだけ送られるメールです。7章で、スマホでこのメールのリンクを押して、写真を送るアプリを開きます。</div>
+
+<h3 id="s6-help">うまくいかないとき</h3>
+<p>3/4ページの下にある、「うまくいかないとき」の欄を開くと、A・B・Cの3つの方法が出ます。</p>
+<p>A、B、Cの順に試してください。</p>
+<div class="see"><b>公開の画面が開けないとき</b>（<span class="scr">現在、ファイルを開くことができません。アドレスを確認して、もう一度試してください。</span> と出るときなど）は、まずブラウザ右上の丸いアイコン（あなたのアカウントの絵）を押し、コピーしたGoogleアカウント以外からログアウトしてください。そのあと、もう一度 <span class="scr">公開の画面を開く</span> を押してください。それでも同じときは、Cへ進んでください。</div>
+<div class="see">AとBも同じ公開の画面を使うので、この表示が出るときはAとBでは直りません。</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">A</span><span class="t">公開の一覧から、URLのリンクを押し直す</span></div>
+    <p>公開の画面で最後に出たリンクを押す前に閉じてしまったときや、押しても保存されなかったときに使います。</p>
+    <ol>
+      <li>3/4ページの <span class="scr">公開の画面を開く</span> を押してください。<b>公開の画面が開いていても必ずこのボタンから押し直してください。</b></li>
+      <li>公開の画面で、写真の番号どおりに押してください。右上の青いボタン①を押し、一覧の②（上から2番目の「デプロイを管理」）を押してください</li>
+      <li>②のあとに出る画面の③、青いURLのリンクを押してください。写真を送るアプリが開きます</li>
+      <li>スプレッドシートのタブに戻り、<span class="scr">公開できたか確かめる</span> を押してください</li>
+    </ol>
+    <p>公開の一覧に、いま作った公開が出ていないとき（見つからないとき）は、30秒ほど待ってから、3/4ページの <span class="scr">公開の画面を開く</span> を押して、もう一度開いてください。</p>
+    <p>最初からやり直すこともできます。そのときも、まず <span class="scr">公開の画面を開く</span> を押してください。</p>
+    <p>押してから30分以内に、最後に出たリンクを押せば保存されます。前に保存したURLがあるときは、この30分以内の決まりがあり、新しいURLで保存し直されます。</p>
+    <div class="see"><b>確かめるところ：</b><span class="scr">公開できたか確かめる</span> を押したあと、<span class="scr">次へ進む（4/4へ）</span> が出れば直っています</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/hA1_menu_manage.png" alt="公開の画面の右上の青いボタンに赤い枠と①、一覧の上から2番目の項目に赤い枠と②がついている">
+    <p class="cap">①の青いボタンを押すと出る一覧です。②（上から2番目）を押してください。右上の丸いアイコン（あなたのアカウントの絵）は、写真ではぼかしてあります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/hA2_manage.png" alt="②のあとに出る画面。右側のURLの青い文字に赤い枠と③がついている">
+    <p class="cap">②のあとに出る画面です。③の青いURLのリンクを押してください。写真では、灰色の長い文字（ID）と、URLの後ろの部分、下の方のメールアドレスをぼかしてあります。数字（バージョンと日付）とURLは人によって違います</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">B</span><span class="t">URLを貼って「公開の確認」を押す</span></div>
+    <p>Aでも保存されないときだけ使います。</p>
+    <ol>
+      <li>Aの公開の一覧に出た、最後が <span class="scr">/exec</span> で終わるURLをコピーしてください</li>
+      <li>3/4ページのうまくいかないときの欄の中にある、「公開したあとに出たURL」の文字の下の入力欄に貼ってください。欄の中で右クリックして <span class="scr">貼り付け</span> を押してください</li>
+      <li><span class="scr">公開の確認</span> を押してください</li>
+    </ol>
+    <p>保存できると、そのまま保存のあとの画面に切り替わります。</p>
+    <div class="see"><b>確かめるところ：</b>画面に <span class="scr">次へ進む（4/4へ）</span> が出ること</div>
+    <div class="see">最後が <span class="scr">/dev</span> のURLを貼ると、<span class="scr">このURLはテスト用のURLです。公開したあとに出るURL（最後が「/exec」で終わるもの）を貼り直してください。</span> と出ます。</div>
+    <div class="see">その場合は、最後が /exec で終わるURLを貼り直してください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h06b_publish_help.png" alt="3/4ページの「うまくいかないとき」の欄の下の部分。上から灰色の［公開の画面を開く］ボタン、「公開したあとに出たURL」の文字、URLを貼った入力欄（欄の幅で https://script.google.com/macros/ までが見えている）、青い［公開の確認］ボタンが並ぶ。入力欄と［公開の確認］に赤い枠がついている">
+    <p class="cap">うまくいかないときの欄の下の部分です。赤い枠の入力欄にURLを貼り、赤い枠の［公開の確認］を押してください。写真は欄の下の部分だけで、URLは欄の幅で途中まで見えています</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">C</span><span class="t">それでもできないとき</span></div>
+    <p>スプレッドシートのメニュー <span class="scr">レシート整理</span>（①）を押し、一覧の <span class="scr">お問い合わせ</span>（②）を押してください。</p>
+    <p>押した直後に、画面の右下に数秒、<span class="scr">画面を用意しています。少しかかります。もう一度押さなくて大丈夫です。</span> と出ます（メニューの「困ったとき」「写真を送るアプリを開く」でも同じです）。</p>
+    <p>約25〜30秒たつと、画面の上に小さい画面が出ます。そのあいだ、上に <span class="scr">スクリプトを実行しています</span> と出ることがあります。</p>
+    <p>小さい画面の青いリンク <span class="scr">お問い合わせを開く（購入者専用ページ）</span> を押してください。新しいタブで、購入者専用ページの「困ったとき」が開きます。そこから販売元に知らせてください（送り方は<a href="/guide/mainichi/#d9">毎日編の9</a>にあります）。</p>
+    <p>販売元から返事が届きます。返事で、画面共有でいっしょに進める方法（初期設定サポート・有料）をご案内します。</p>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/hC_menu_contact.png" alt="メニュー「レシート整理」を開いた一覧（8項目。一覧は上から「はじめに」「今すぐ読む」「確認して書き出す」「前に出した分も含めて書き出す」「設定を検査する」「写真を送るアプリを開く」「困ったとき」「お問い合わせ」）。メニューの名前「レシート整理」に赤い枠と①がつき、一覧のいちばん下（8番目）「お問い合わせ」に赤い枠と②がついている">
+    <p class="cap">メニュー「レシート整理」を開いた一覧です。赤い枠の①がメニュー、②が「お問い合わせ」です。押してから小さい画面が出るまで、約25〜30秒かかります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/hC2_contact_dialog.png" alt="「お問い合わせ」の小さい画面。「困ったことは、購入者専用ページの「困ったとき」から販売元に知らせられます。先にAIの自動回答が答えます。解決しなかった分だけ、販売元に届きます。」の文があり、その下の青いリンク「お問い合わせを開く（購入者専用ページ）」に赤い枠がついている。右下に青い「閉じる」ボタン">
+    <p class="cap">小さい画面の中です。赤い枠の青いリンク「お問い合わせを開く（購入者専用ページ）」を押してください。新しいタブで、購入者専用ページの「困ったとき」が開きます。右下の［閉じる］は、閉じるときに押してください</p>
+  </div>
+</div>
+
+<h3>公開し直すとき</h3>
+<p>あとで公開し直すときは、保存のあとの3/4ページの下にある、公開し直すときの欄を開いてください。中に、同じ手順と <span class="scr">公開の画面を開く</span>・<span class="scr">公開できたか確かめる</span>・うまくいかないときの方法も入っています。やり方は、この章のはじめからと同じです。公開し直したあと、あなたのGoogleアカウント宛てに新しいメールが届いたときは、そのメールのリンクからスマホで写真を送るアプリを開き直してください。続けてホーム画面に追加し直し、古いアイコンは消してください。</p>
+
+<h3 id="s-stop">使うのをやめるとき</h3>
+<p>使うのをやめるときは、先に、書き出したファイルと紙のレシートの原本を残してください。スプレッドシートは消さずに残しておけます。そのうえで、次の3つを止めてください。</p>
+<ol>
+  <li><b>自動で読む仕組みを止める。</b>スプレッドシートのメニュー <span class="scr">拡張機能</span> → <span class="scr">Apps Script</span> を押してください。開いた画面の左の、時計の形のボタン（<span class="scr">トリガー</span>）を押してください。<span class="scr">時間ベース</span> と出ている行の右の <span class="scr">⋮</span> を押し、<span class="scr">トリガーを削除</span> を押してください。</li>
+  <li><b>読み取りの鍵を消す。</b>「設定」シートで、A列が <span class="scr">鍵を発行するページのURL</span> の行を探してください（A列の字は、途中で切れて見えることがあります）。その行のB列の青い字を押すと、小さい画面が出ます。その上の青い字（<span class="scr">Google AI Studio</span> で始まる名前）を押すと、新しいタブでGoogleの <span class="scr">API キー</span> のページが開きます。小さい画面の下に「URL をリンクのタイトルに置き換えますか？」と出ても、<span class="scr">OK</span> は押さないでください。<span class="scr">作成日時</span> を見て、このシートのために作った鍵の行を探してください。その行の右の <span class="scr">⋮</span> を押し、<span class="scr">キーを削除</span> を押してください。</li>
+  <li><b>Googleの許可を外す。</b>ブラウザの上の欄に https://myaccount.google.com/connections と入れて開くと、Googleアカウントの「リンク済みアプリ」のページが開きます。一覧の <span class="scr">レシート整理シート</span> を押し、下のほうの <span class="scr">すべて削除</span> を押してください。</li>
+</ol>
+<p>押したあとに確かめる小さい画面が出たときは、削除する方を選んでください。</p>
+<p>止めている途中や止めたあとに、写真を送るアプリで写真を送ったり、メニューの <span class="scr">今すぐ読む</span> を押したりすると、自動で読む仕組みがまた作られます。止めたあとは使わないでください。</p>
+<p>分からないときは、メニュー <span class="scr">レシート整理</span> の <span class="scr">お問い合わせ</span> から販売元に聞いてください。</p>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s7">7. 4/4ページ 試しの読み取りと、スマホで写真を送るアプリを開く</h2>
+<p class="chlead">レシートの写真1枚で読み取りを試します。最後に、届いたメールから、スマホで写真を送るアプリを開いてください。</p>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">24</span><span class="t">写真を入れるフォルダに、レシートの写真を1枚入れる</span></div>
+    <ol>
+      <li>4/4ページの <span class="scr">写真を入れるフォルダを開く</span> を押してください。新しいタブで、<span class="scr">①ここにレシートの写真を入れる</span> フォルダが開きます</li>
+      <li>パソコンにあるレシートの写真を1枚、このフォルダに入れてください。入れ方は次の2つのどちらでもかまいません
+        <ul>
+          <li>写真のファイルを、開いたフォルダの画面に引っぱって落としてください。画面の真ん中に <span class="scr">ここにファイルをドロップする</span> と出ています</li>
+          <li>左上の <span class="scr">新規</span> を押し、<span class="scr">ファイルのアップロード</span> を選んでから、写真を選んでください</li>
+        </ul>
+      </li>
+    </ol>
+    <p>パソコンに写真がないときは、スマホのGoogleドライブのアプリで、同じフォルダを開いて写真を入れてもかまいません。</p>
+    <p>パソコンに写真がないときは、手順27・28のあとに、スマホで写真を送るアプリから1枚送ってください。送った写真は同じ <span class="scr">①ここにレシートの写真を入れる</span> フォルダに入ります。送ったあと、手順25の <span class="scr">試しの読み取りを実行する</span> を押してください。</p>
+    <div class="see"><b>確かめるところ：</b><span class="scr">①ここにレシートの写真を入れる</span> フォルダに、写真が1枚見えること</div>
+  </div>
+  <div class="step-shot stack">
+    <img loading="lazy" class="shot" src="/guide/img/h24_page.png" alt="「はじめに」の4/4ページ。「4. 試しの読み取り」の欄。「写真を入れるフォルダを開く」ボタンに赤い枠がついている。その下に「試しの読み取りを実行する」と「3/4へ戻る」がある">
+    <p class="cap">4/4ページです。赤い枠の「写真を入れるフォルダを開く」を押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h24b_folder_empty.png" alt="写真が入る前のフォルダの画面。上に「マイドライブ ＞ レシート整理シート ＞ ①ここにレシートの写真を入れる」。真ん中に「ここにファイルをドロップする」（赤い枠）、その下に「か、[新規] ボタンを使用します。」">
+    <p class="cap">写真が入る前のフォルダです。赤い枠の「ここにファイルをドロップする」の所へ、写真を落とせます</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h24d_new_button.png" alt="画面の左上の「新規」ボタン。赤い枠がついている">
+    <p class="cap">左上の［新規］です。押すと一覧が出ます</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h24e_upload.png" alt="［新規］を押したときの一覧の上のほう。上から「新しいフォルダ」「ファイルのアッ…」（赤い枠）「フォルダのアッ…」">
+    <p class="cap">［新規］を押すと出る一覧です。赤い枠の「ファイルのアップロード」を押してください。画面では名前が途中で切れて「ファイルのアッ…」と見えます</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h24c_folder_one.png" alt="写真が1枚入ったあとのフォルダ。赤い枠の写真の名前（20261212_221500.jpg）、オーナーの「自分」、更新日時 22:01、ファイルサイズ 60 KB が出ている。オーナーの絵はぼかしてある">
+    <p class="cap">写真が1枚入ったところです。赤い枠は写真の名前です（名前は例です。オーナーの絵は写真ではぼかしてあります）</p>
+  </div>
+</div>
+
+<div class="see"><b>ドライブから直接入れた写真について。</b>写真を送るアプリのように小さくしてから入るわけではありません。大きい写真は、読み取りに時間がかかったり、読めなかったりすることがあります。</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">25</span><span class="t">「試しの読み取りを実行する」を押す</span></div>
+    <p>「はじめに」に戻り、<span class="scr">試しの読み取りを実行する</span> を押してください。押すとボタンが3つとも薄い色になり、文は何も出ません。1〜2分ほどかかります。ボタンが薄い色のあいだは、待ってください。</p>
+    <p>読み終わると、上に <span class="scr">読み取りが終わりました。</span> と、写真の数が出ます。</p>
+    <p>「要確認」の数は、中身を確かめてほしい分の数です。0件でなくても、読み取りが失敗したわけではありません。</p>
+    <p>あわせて <span class="scr">試しの読み取りを実行する</span> を押すと自動で読む仕組みが動き始めます。試しの読み取りは飛ばさないでください。</p>
+    <div class="see"><b>確かめるところ：</b>上の文の中が <span class="scr">読み取り済み1枚</span> になっていれば、試しは成功です</div>
+    <div class="see"><b>下に出る「対応表」の案内について。</b>会計ソフトを使っている方は手順29で会計ソフトを選んでください。そのあと「対応表」シートの右の列「あなたの会計ソフトの科目名」を見て、違う所だけを直してください。使っていない方は手順29で「使っていない」を選べばこのままで大丈夫です。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h25_trial_done.png" alt="「はじめに」の4/4ページ。上の緑の枠に「読み取りが終わりました。」と「待ち0枚／読み取り中0枚／読み取り済み1枚／要確認1件／失敗0枚」（赤い枠）。その下の「4. 試しの読み取り」の欄に、説明の文、「写真を入れるフォルダを開く」「試しの読み取りを実行する」「3/4へ戻る」のボタン、「対応表をあなたの会計ソフトの科目名と見比べてください。」">
+    <p class="cap">試しの読み取りが終わったところです</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">26</span><span class="t">「レシート」シートに行が増えたことを確かめる</span></div>
+    <p>いちばん下のシートの見出しの <span class="scr">レシート</span> を押してください。読み取った1枚が、2行目に入っています。</p>
+    <p>A列の <span class="scr">写真を見る</span> を押すと、小さい画面が出ます。その上の青い字（写真の名前）を押すと、新しいタブで写真が開きます。写真は、すぐには開きません。</p>
+    <div class="see"><b>確かめるところ：</b>「レシート」シートの2行目に、店名や金額が入っていること</div>
+    <p>試しの直後の2行目はオレンジ色になっています。色が付いていても試しは成功です。手順29で会計ソフトを選ぶとオレンジ色は消えます。色の意味は毎日編で説明しています。</p>
+    <div class="note">試しに入れたレシートが経費にしないものなら毎日編4章の手順で「含める／外す」を「外す」にしてください。「含める」のままだと確定申告の書き出しに入ります。</div>
+    <div class="see">読み取った中身の見方・直し方は、<a href="/guide/mainichi/">毎日編</a>で説明しています。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h26a_tabs.png" alt="いちばん下のシートの見出しの並び。「最初に読んでください」「レシート」（赤い枠）「合計」「対応表」「インポート用」">
+    <p class="cap">シートの見出しです。赤い枠の「レシート」を押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h26b_row.png" alt="「レシート」シートの1行目と2行目。見出しは「画像リンク」「年」「月」「日」「店名」「金額」「支払い手段」「科目」。列は A列と、E〜K列が見える。2行目に赤い枠がついていて、「写真を見る」「2026」「12」「10」「文具のヤマダ」「990」「現金」「消耗品費」が入っている。行はオレンジ色">
+    <p class="cap">「レシート」シートです。赤い枠が2行目です。B〜D列は隠れていて、K列より右は写っていません。写真の中身は、ガイド用に作った見本のレシートを読み取ったものです。あなたの画面には、試しに入れたレシートの中身が入ります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h26c_link_card.png" alt="「写真を見る」を押したときの小さい画面。上に青い字の写真の名前（赤い枠）、写真の縮小（見本のレシート「文具のヤマダ」の上の部分）、「あなたがオーナーです」「このファイルの最終閲覧以降に追加された変更はありません」が出ている。背景のシートの2行目の「写真を見る」にも赤い枠がついている">
+    <p class="cap">「写真を見る」を押したときの小さい画面です。左上の赤い枠は、さっき押した「写真を見る」です。小さい画面の赤い枠の青い字（写真の名前）を押すと、新しいタブで写真が開きます。写真の名前は長いと途中で切れて見えます</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">27</span><span class="t">スマホで、届いたメールから写真を送るアプリを開く</span></div>
+    <p>3/4ページで公開したときに、あなたのGoogleアカウント宛てにメールが1通届いています。</p>
+    <p>このメールを、スマホで開いてください。</p>
+    <ol>
+      <li>スマホで、Googleのメール（Gmail）を見ているアプリを開いてください。Androidのスマホなら、最初から入っている <b>Gmail</b> のアプリです</li>
+      <li>あなた自身のアドレスから届いた、件名が「写真を送るアプリのリンク」のメールを開いてください</li>
+      <li>メールの中のリンクを押してください</li>
+    </ol>
+    <p>リンクを押すと、まず題名の下に回る印と一緒に <span class="scr">読み込み中です。数秒から十数秒かかることがあります。このままお待ちください。</span> が出ます。待つと、ボタンが並んだ画面に変わります。</p>
+    <div class="see"><b><span class="scr">読み込めませんでした。電波のよい所で、下の［もう一度読み込む］を押してください。</span> と出たとき</b>は、電波のよい所で <span class="scr">もう一度読み込む</span> を押してください。同じ画面で読み込み直し、うまくいけば、ボタンが並んだ画面に変わります。読み込みに30秒ほどかかったときや失敗したときに、この文が出ます。</div>
+    <div class="see"><b>確かめるところ：</b>スマホで写真を送るアプリが開き、<span class="scr">カメラで撮る</span>・<span class="scr">写真を選ぶ</span>・<span class="scr">PDFを選ぶ</span> のボタンが見えること</div>
+    <div class="see"><b>メールが見当たらないとき</b>は、迷惑メールのフォルダも確かめてください。それでもないときは、パソコンでスプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">写真を送るアプリを開く</span> を押し、<span class="scr">スマホにメールでもう一度送る</span> を押してください。押してから小さい画面が出るまで、30秒ほどかかります。待ってから、一度だけ押してください。同じメールがもう一度届きます。</div>
+    <div class="see"><b>Googleのログインの画面が出たとき</b>は、スプレッドシートをコピーしたのと同じGoogleアカウントでログインしてください。</div>
+    <div class="see"><b><span class="scr">現在、ファイルを開くことができません。アドレスを確認して、もう一度試してください。</span> と出たとき</b>は、コピーしたGoogleアカウントで開いていない可能性があります。スマホのブラウザで、コピーしたアカウントにログインしてから、もう一度メールのリンクを押してください。すでに複数のアカウントにログインしているときは、コピーしたアカウント以外からログアウトしてもう一度押してください。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h27_phone_mail.png" alt="届いたメールの画面。件名は「写真を送るアプリのリンク」。本文に「スマホでこのリンクを押すと、写真を送るアプリが開きます。」とあり、本文の下のURLのリンクに赤い枠がついている。差出人とアドレスはぼかしてある">
+    <p class="cap">届いたメール（件名「写真を送るアプリのリンク」）。赤い枠のリンクを押すと、写真を送るアプリが開きます。写真では、差出人とメールアドレスをぼかしてあります</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">28</span><span class="t">開いたアプリを、ホーム画面に追加しておく</span></div>
+    <p>写真を送るアプリの上に、ホーム画面に追加しておくと次からすぐ開ける、という案内が出ます。</p>
+    <p>iPhoneの方はSafariで開き、画面の下にある共有ボタン（四角に上向きの矢印）を押してください。一覧の「ホーム画面に追加」を選んでおくと次からはホーム画面のアイコンで開けます。</p>
+    <p>Androidの方は、ブラウザのメニューのボタン（「⋮」など）を押して「ホーム画面に追加」を選んでください。メニューの場所や見た目は、ブラウザによって違います。</p>
+    <div class="see">アプリの上に <span class="scr">このアプリケーションは Google Apps Script のユーザーによって作成されたものです</span> という帯が出ます。Googleが出すお知らせです。<b>不具合ではありません。</b>右の「×」で閉じてかまいません。</div>
+    <div class="see"><b>確かめるところ：</b>スマホのホーム画面に、アイコンが1つ増えること</div>
+    <div class="see">アイコンを消したときや、スマホを替えたときは、パソコンでスプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">写真を送るアプリを開く</span> → <span class="scr">スマホにメールでもう一度送る</span> を押してください。届いたメールのリンクから、もう一度開けます。</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/h28_phone_app.png" alt="スマホで開いた写真を送るアプリの画面。上にブラウザのアドレス欄があり、アドレスの後ろの部分はぼかしてある。その下に「このアプリケーションは Google Apps Script のユーザーによって作成されたものです」の青い帯と「不正行為を報告」「詳細」がある。見出しは「レシートの写真を送る」。その下の赤い枠に「ホーム画面に追加しておくと、次からすぐ開けます。」の案内があり、青いボタン「カメラで撮る」と、灰色のボタン「写真を選ぶ」「PDFを選ぶ」が並んでいる">
+    <p class="cap">スマホで開いた、写真を送るアプリ。赤い枠の案内のとおり、ホーム画面に追加しておくと次からすぐ開けます。写真では、アドレス欄のURLの後ろの部分をぼかしてあります。URLは人によって違います</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-text">
+    <div class="step-h"><span class="step-n">29</span><span class="t">「設定」シートで、利用する会計ソフトを選ぶ</span></div>
+    <p><span class="scr">設定</span> シートを開き、<span class="scr">利用する会計ソフト</span> の行にあるB列の ▾ を押してください。</p>
+    <p><span class="scr">マネーフォワード</span>・<span class="scr">freee</span>・<span class="scr">弥生</span>・<span class="scr">使っていない</span> の中からお使いの会計ソフトを選んでください。会計ソフトを使っていない方は <span class="scr">使っていない</span> を選んでください。</p>
+    <p>会計ソフトにカード・電子マネーをつないでいる方は、「設定」シートのいちばん下の <span class="scr">カード・電子マネーの行</span> を <span class="scr">書き出さない</span> にしてください。つないでいる分を取り込むと二重に入ります。くわしくは<a href="/guide/mainichi/#d5">毎日編の5</a>にあります。</p>
+    <div class="see"><b>確かめるところ：</b>「対応表」シートのB列に科目名が入っていること</div>
+  </div>
+  <div class="step-shot">
+    <img loading="lazy" class="shot" src="/guide/img/d5_1b_soft.png" alt="「設定」シートの1〜11行目。4行目（利用する会計ソフト）のB列に①の赤い枠がついていて、開いた一覧の「freee」に②の赤い枠がついている。一覧は上から「マネーフォワード」「freee」「弥生」「使っていない」の順">
+    <p class="cap">「設定」シートの4行目「利用する会計ソフト」の一覧を開いたところ（freeeを選ぶときの例）</p>
+  </div>
+</div>
+
+<div class="big">
+  <b>これで準備は終わりです。</b>
+  毎日の写真の送り方と、スプレッドシートの見方は「<a href="/guide/mainichi/" style="color:#fff">使い方ガイド（毎日編）</a>」をご覧ください。
+</div>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s8">8. こんな画面が出たときは</h2>
+<p class="chlead">準備の途中で出る文字や様子から、どうすればよいかを引けます。左の列の赤い太字は、画面に出る文字です。ここに無い画面が出たときは購入者専用ページの <span class="scr">困ったとき</span> から販売元に知らせてください。</p>
+
+<h3>許可の画面</h3>
+<table class="t">
+  <tr><th>画面に出た文字</th><th>どうすればよいか</th></tr>
+  <tr><td><span class="scr">認証が必要です</span></td><td><span class="scr">OK</span> を押して、許可の画面へ進んでください。<a href="#s2">2. 許可を出す</a></td></tr>
+  <tr><td><span class="scr">このアプリは Google で確認されていません</span></td><td>不具合ではありません。画面の下のほうの薄い赤い囲みの中にある <span class="scr">レシート整理シート に移動（安全でないサイト）</span> を押してください。この文字の最初の部分は、スプレッドシートの名前を変えていても「レシート整理シート」のままです。赤い囲みが無く、左下に「詳細」が出ているときは、「詳細」を押して下に出る <span class="scr">レシート整理シート（安全ではないページ）に移動</span> を押してください。右下の青い <span class="scr">安全なページに戻る</span> は押さないでください。<a href="#s2">2. 許可を出す</a></td></tr>
+  <tr><td><span class="scr">アクセスできる情報を選択してください</span></td><td>不具合ではありません。チェックは最初、全部外れています。<span class="scr">すべて選択</span> にチェックを入れてから <span class="scr">次へ</span> を押してください。</td></tr>
+  <tr><td>「はじめに」の上に、許可がそろっていないことを知らせる文が出た</td><td>もう一度、同じメニューを押してください。許可の画面がまた出ます。<span class="scr">すべて選択</span> にチェックを入れて進めてください。</td></tr>
+</table>
+
+<h3>1/4ページ・2/4ページ（読み取りの鍵）</h3>
+<table class="t">
+  <tr><th>画面に出た文字</th><th>どうすればよいか</th></tr>
+  <tr><td><span class="scr">Googleのパスワードではありません。「鍵を発行するページを開く」で開いたGoogleのページで作った文字列を貼ってください。</span></td><td>1/4ページで取った鍵を、2/4ページの欄に貼り直してください。<a href="#s4">4. 読み取りの鍵を貼る</a></td></tr>
+  <tr><td><span class="scr">読み取りの鍵が正しくない可能性があります。「はじめに」から貼り直してください。</span></td><td>Googleのページで、鍵を途中で切らずに全部コピーしたか確かめて、2/4ページで貼り直してください。同じ欄にもう一度貼って <span class="scr">保存して接続を確かめる</span> を押してください。<span class="scr">次へ進む（3/4へ）</span> は押さないでください。<a href="#s4">4. 読み取りの鍵を貼る</a></td></tr>
+  <tr><td><span class="scr">準備中です</span>（ボタンの文字がこれになっていて、押せないとき）</td><td>そのボタンの先のページが、まだ用意されていません。スプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">お問い合わせ</span> から、販売元に知らせてください。</td></tr>
+  <tr><td>鍵を作る途中でカードや支払いの登録を求められた</td><td>先へ進まないでください。スプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">お問い合わせ</span> から販売元にご連絡ください。</td></tr>
+</table>
+
+<h3>3/4ページ（フォルダ・写真を送るアプリの公開）</h3>
+<table class="t">
+  <tr><th>画面に出た文字</th><th>どうすればよいか</th></tr>
+  <tr><td><span class="scr">公開できたか確かめる</span> を押しても、<span class="scr">次へ進む（4/4へ）</span> が出ない</td><td>公開の画面で、最後に出たURLのリンクを押したか確かめてください。押しても同じときは「うまくいかないとき」のAへ。<a href="#s6-help">うまくいかないとき</a></td></tr>
+  <tr><td><span class="scr">現在、ファイルを開くことができません。アドレスを確認して、もう一度試してください。</span>（パソコンで公開の画面を開いたとき）</td><td>「うまくいかないとき」のAとBも同じ公開の画面を使います。まずコピーしたGoogleアカウント以外からログアウトしてください。そのあと、もう一度 <span class="scr">公開の画面を開く</span> を押してください。それでも同じときは、Cへ進んでください。<a href="#s6-help">うまくいかないとき</a></td></tr>
+  <tr><td><span class="scr">このURLはテスト用のURLです。公開したあとに出るURL（最後が「/exec」で終わるもの）を貼り直してください。</span></td><td>最後が /exec で終わるURLを貼り直してください。</td></tr>
+  <tr><td><span class="scr">入力されたURLの形が違います。写真を送るアプリを公開したあとに出るURL（最後が「/exec」で終わるもの）を貼ってください。</span></td><td>公開の一覧に出る、最後が /exec で終わるURLを、途中で切らずに貼ってください。</td></tr>
+  <tr><td>3/4ページに、メールを送れなかったことを知らせる文が出た</td><td>保存はできています。あとで、パソコンでスプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">写真を送るアプリを開く</span> → <span class="scr">スマホにメールでもう一度送る</span> を押してください。<a href="#s7">7. スマホで開く</a></td></tr>
+</table>
+
+<h3>写真を送るアプリ</h3>
+<table class="t">
+  <tr><th>画面に出た文字</th><th>どうすればよいか</th></tr>
+  <tr><td>アプリのいちばん上に、自動で保存できなかったことを知らせる文が出た</td><td>パソコンの「はじめに」の3/4ページで、うまくいかないときの欄を開き、Aから試してください。<a href="#s6-help">うまくいかないとき</a></td></tr>
+  <tr><td>アプリのいちばん上に、この画面では保存できなかったことを知らせる文が出た</td><td>公開の画面の最後に出たURLから開き直してください。閉じてしまったときは「うまくいかないとき」のAへ。<a href="#s6-help">うまくいかないとき</a></td></tr>
+  <tr><td><span class="scr">現在、ファイルを開くことができません。アドレスを確認して、もう一度試してください。</span>（スマホで開いたとき）</td><td>コピーしたGoogleアカウントで開いていない可能性があります。スマホのブラウザで、コピーしたアカウントにログインしてから、もう一度メールのリンクを押してください。すでに複数のアカウントにログインしているときは、コピーしたアカウント以外からログアウトしてもう一度押してください。<a href="#s7">7. スマホで開く</a></td></tr>
+  <tr><td><span class="scr">写真の入れ場所がまだ準備できていません。スプレッドシートのメニュー「はじめに」で準備を終えてから、もう一度送ってください。</span></td><td>パソコンの「はじめに」の3/4ページで、フォルダを作ってください。<a href="#s5">5. フォルダを作る</a></td></tr>
+  <tr><td><span class="scr">読み込めませんでした。電波のよい所で、下の［もう一度読み込む］を押してください。</span></td><td>電波のよい所で <span class="scr">もう一度読み込む</span> を押してください。何度押しても同じときは、アプリを閉じて開き直してください。<a href="#s7">7. スマホで開く</a></td></tr>
+</table>
+
+<h3>4/4ページ（試しの読み取り）</h3>
+<table class="t">
+  <tr><th>画面に出た文字</th><th>どうすればよいか</th></tr>
+  <tr><td>4/4ページのいちばん上に、写真を送るアプリの公開がまだ済んでいないことを知らせる文と <span class="scr">3/4へ</span> が出た</td><td><span class="scr">3/4へ</span> を押して、写真を送るアプリを公開してください。<a href="#s6">6. 写真を送るアプリを公開する</a></td></tr>
+  <tr><td><span class="scr">写真を1枚入れてからもう一度押してください。</span></td><td><span class="scr">①ここにレシートの写真を入れる</span> フォルダに写真を1枚入れてから、もう一度押してください。<a href="#s7">7. 試しの読み取り</a></td></tr>
+  <tr><td><span class="scr">取り込み用フォルダがまだ作られていません。前の手順でフォルダを作ってください。</span></td><td>3/4ページで <span class="scr">フォルダを作る</span> を押してください。<a href="#s5">5. フォルダを作る</a></td></tr>
+  <tr><td><span class="scr">試しの読み取りは完了しましたが、自動で読む仕組みの設定に失敗しました。もう一度ボタンを押してください。</span><br>または<br><span class="scr">試しの読み取りは完了していますが、自動で読む仕組みの設定に失敗しました。もう一度ボタンを押してください。</span></td><td>もう一度 <span class="scr">試しの読み取りを実行する</span> を押してください。</td></tr>
+  <tr><td><span class="scr">読めない形式のファイルが○件あります。写真かPDFを入れ直してください。</span>（○には数が入ります）</td><td>フォルダに写真でもPDFでもないファイルが入っています。レシートの写真かPDFを入れ直してください。</td></tr>
+  <tr><td><span class="scr">1日の読み取り上限に達したので、今日はここまでです。12月15日 17時10分ごろから続きを自動で読みます。残り12枚です。</span><br><small>（日時と枚数はそのときどきで変わります）</small></td><td>不具合ではありません。1日に読み取れる枚数の上限に達しました。続きは、画面に出た日時のころから自動で読みます。</td></tr>
+  <tr><td><span class="scr">失敗1枚</span>（進み具合の数字の最後）と <span class="scr">この写真は読めませんでした。</span></td><td>写真は <span class="scr">読めなかった（確認用）</span> フォルダに移ります。レシートの写真を撮り直して <span class="scr">①ここにレシートの写真を入れる</span> フォルダに入れてください。入れたらもう一度 <span class="scr">試しの読み取りを実行する</span> を押してください。</td></tr>
+  <tr><td><span class="scr">この写真は大きすぎます。</span></td><td>写真を送るアプリから送り直してください。アプリは送るときに写真を小さくします。</td></tr>
+  <tr><td><span class="scr">読み取りの鍵が正しくない可能性があります。「はじめに」から貼り直してください。</span></td><td>2/4ページで鍵を貼り直してください。4/4ページから戻るときは <span class="scr">3/4へ戻る</span> → <span class="scr">2/4へ戻る</span> の順に押してください。</td></tr>
+</table>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s9">9. やらないでいただきたいこと</h2>
+<p class="chlead">準備のときに気をつけてほしいことです。始める前に一度お読みください。</p>
+
+<table class="t">
+  <tr><th>やらないでいただきたいこと</th><th>代わりにどうするか</th></tr>
+  <tr><td class="c">購入メールのボタンを、他の方に送る</td><td>このボタンは、あなた専用です。他の方に送らないでください。</td></tr>
+  <tr><td class="c">返金を考えている間に確かめの画面で「開く」を押す</td><td>確かめの画面で「開く」を押したあとは返金できません。「開く」を押す前であれば期限なく返金します。<a href="#s1">1. スプレッドシートのコピーを作る</a></td></tr>
+  <tr><td class="c">スマホと違うGoogleアカウントのコピーで進める</td><td>スマホで写真を送るアプリを開けるのは、コピーしたアカウントだけです。違うときは、スマホと同じアカウントでコピーし直してください。<a href="#s3">3. 1/4ページ</a></td></tr>
+  <tr><td class="c">許可の画面で、チェックを入れずに「次へ」を押す</td><td>最後の画面では、<span class="scr">すべて選択</span> にチェックを入れてから <span class="scr">次へ</span> を押してください。<a href="#s2">2. 許可を出す</a></td></tr>
+  <tr><td class="c">読み取りの鍵を、他の人に見せる</td><td>あなた専用の文字列です。他の人には見せないでください。</td></tr>
+  <tr><td class="c">鍵の欄に、Googleのパスワードを貼る</td><td>読み取りの鍵は、Googleのパスワードではありません。Googleのページで発行した文字列を貼ってください。<a href="#s4">4. 2/4ページ</a></td></tr>
+  <tr><td class="c">鍵を作る途中で、カードや支払いの登録を進める</td><td>登録を求められたら、先へ進まないでください。</td></tr>
+  <tr><td class="c">公開の画面で、設定を変える</td><td>設定は最初から入っています。変えずに、番号どおりに押してください。「アクセスできるユーザー」を「自分のみ」以外に変えると、URLを知った人がアプリを使えるようになります。<a href="#s6">6. 公開する</a></td></tr>
+  <tr><td class="c">最後に出たURLのリンクを押す前に、公開の画面を閉じる</td><td>最後に出たリンクを1回押してから閉じてください。閉じてしまったときは「うまくいかないとき」のAで戻れます。<a href="#s6-help">うまくいかないとき</a></td></tr>
+  <tr><td class="c">「読み取り済み（触らない）」フォルダの中を触る</td><td>読み終わった写真が移るフォルダです。中は触らないでください。<a href="#s5">5. フォルダを作る</a></td></tr>
+  <tr><td class="c">スプレッドシートを、編集できる形で人と共有する</td><td>共有するときは「閲覧のみ」を選んでください。共有の前に歯車を押し、「閲覧者（コメント可）と閲覧者」のチェックを外してください。チェックが入ったままだと閲覧者でもコピーを作れます。編集できる形で共有すると、仕組みの部分を開いて、読み取りの鍵を見られる可能性があります。</td></tr>
+</table>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<h2 id="s10">10. よくあるご質問</h2>
+<p class="chlead">買う・コピー・許可・鍵・「はじめに」についての、よくあるご質問です。</p>
+
+<div class="qa">
+  <div class="q">Q. 購入メールが届きません。</div>
+  <div class="a"><p>購入メールは、ご購入後に届きます。</p><p>届かないときは、迷惑メールのフォルダもご確認ください。</p><p>購入後1時間たっても届かないときは、申し込みページのいちばん下にある <span class="scr">特定商取引法に基づく表記</span> のページのメールアドレスへご連絡ください。</p></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 購入者専用ページは、どこから開きますか。</div>
+  <div class="a"><p>購入メールのボタンを押すと、購入者専用ページが開きます。</p><p>このボタンは、あなた専用です。他の方に送らないでください。</p></div>
+  <div class="to">→ <a href="#s1">1. スプレッドシートのコピーを作る</a></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 次からは、どうやって開けますか。</div>
+  <div class="a"><p>次からは、スプレッドシートのメニュー <span class="scr">レシート整理</span> の <span class="scr">困ったとき</span> を押すと、案内の画面が出ます。</p><p>その画面の <span class="scr">購入者専用ページを開く</span> を押すと、購入者専用ページが開きます。</p></div>
+</div>
+<div class="qa">
+  <div class="q">Q. LINEの中で購入者専用ページが開けません。どうすればいいですか。</div>
+  <div class="a"><p>LINEの中のブラウザでは購入者専用ページがうまく開けないことがあります。</p><p>購入メールのボタンから開くか、ネットを見るアプリ（ChromeやSafariなど）で開いてみてください。</p></div>
+</div>
+<div class="qa">
+  <div class="q">Q. スプレッドシートのコピーは、どこで作りますか。</div>
+  <div class="a"><p>コピーはパソコンで行ってください。スマホではシートの画面が扱いにくいためです。</p><p>購入者専用ページの <span class="scr">コピー用リンクを開く</span> ボタンを押すと、スプレッドシートのコピーを作る画面が開きます。</p><p>コピーは、あなた自身のGoogleドライブに作られます。</p></div>
+  <div class="to">→ <a href="#s1">1. スプレッドシートのコピーを作る</a></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 返金はできますか。</div>
+  <div class="a"><p>購入者専用ページの <span class="scr">コピー用リンクを開く</span> ボタンを押すと確かめの画面が出ます。その画面で <span class="scr">開く</span> を押す前であれば期限なく返金します。</p>
+<p><span class="scr">開く</span> を押したあとは返金できません。</p>
+<p><span class="scr">開く</span> を押したかどうかは販売元に残る日時の記録で確認し、その記録にもとづいて対応します。</p></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 許可の画面で、どこを押せばいいですか。</div>
+  <div class="a"><p>許可の画面の最後に <span class="scr">アクセスできる情報を選択してください</span> という画面が出ます。</p><p>この画面では、チェックが最初は全部外れています。</p><p><span class="scr">すべて選択</span> にチェックを入れてから <span class="scr">次へ</span> を押してください。</p></div>
+  <div class="to">→ <a href="#s2">2. 「はじめに」を開いて、許可を出す</a></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 「はじめに」の1/4ページでは、何をしますか。</div>
+  <div class="a"><p>1/4ページでは、<span class="scr">鍵を発行するページを開く</span> ボタンを押してください。</p><p>Googleのページで、あなた専用の「読み取りの鍵」を発行してください。</p><p>読み取りの鍵は、Googleのパスワードではありません。</p><p>同意の内容にチェックを入れてください。</p><p>スマホと同じGoogleアカウントかの質問に答えてください。</p></div>
+  <div class="to">→ <a href="#s3">3. 1/4ページ 読み取りの鍵を取り、同意してスマホと同じアカウントか答える</a></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 同意すると、何に同意することになりますか。</div>
+  <div class="a"><p>次の内容を読んで、同意してください。</p><ul style="margin-bottom:4px"><li>読み取りに送った写真・PDFと返ってきた答えは、Googleのサービスの改善に使われることがあり、人が読むことがあります。</li><li>1日に読み取れる枚数には上限があり、その数はGoogleの側で変わります。上限に達した日は、続きを自動で読みます。</li><li>鍵を作る途中で、カードや支払いの登録を求められたら、先へ進まないでください。</li></ul></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 「はじめに」の3/4ページでは、何を作りますか。</div>
+  <div class="a"><p>3/4ページの <span class="scr">フォルダを作る</span> ボタンを押すと、自分のGoogleドライブにフォルダができます。</p><p>写真を入れるフォルダは、<span class="scr">①ここにレシートの写真を入れる</span> です。</p><p>続けて、同じ3/4ページで写真を送るアプリを公開します。公開が済むと、4/4ページへ進めます。</p></div>
+  <div class="to">→ <a href="#s5">5. フォルダを作る</a>／<a href="#s6">6. 写真を送るアプリを公開する</a></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 「読み取りの鍵が正しくない」と出ました。</div>
+  <div class="a"><p><span class="scr">読み取りの鍵が正しくない可能性があります。</span> と出たら、「はじめに」から読み取りの鍵を貼り直してください。2/4ページの欄にもう一度貼って <span class="scr">保存して接続を確かめる</span> を押してください。<span class="scr">次へ進む（3/4へ）</span> は押さないでください。</p></div>
+  <div class="to">→ <a href="#s4">4. 2/4ページ 読み取りの鍵を貼る</a></div>
+</div>
+<div class="qa">
+  <div class="q">Q. 読み取りの鍵をなくしました。メモしておいたほうがいいですか。</div>
+  <div class="a"><p>メモに残しておく必要はありません。</p><p>なくしたときは、同じGoogleの鍵のページで新しい鍵を作ってください。</p><p>そのあと、「はじめに」の2/4ページの欄に貼り直してください。</p></div>
+  <div class="to">→ <a href="#s3">3. 1/4ページ 読み取りの鍵を取る</a>／<a href="#s4">4. 2/4ページ 読み取りの鍵を貼る</a></div>
+</div>
+<div class="qa">
+  <div class="q">Q. スマホで写真を送るアプリを開くには、スプレッドシートのアプリが要りますか。</div>
+  <div class="a"><p>要りません。3/4ページで公開したときに届くメールのリンクから開きます。</p><p>メールが見当たらないときは、パソコンでスプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">写真を送るアプリを開く</span> → <span class="scr">スマホにメールでもう一度送る</span> を押してください。</p></div>
+  <div class="to">→ <a href="#s7">7. スマホで写真を送るアプリを開く</a></div>
+</div>
+
+<a class="back" href="#s0">▲ 目次に戻る</a>
+
+<p class="foot">
+ご不明な点は、スプレッドシートのメニュー「お問い合わせ」から、販売元へお知らせください。スプレッドシートを作る前はメニューが出ていません。その場合は購入者専用ページの「困ったとき」から販売元へお知らせください。<br>
+レシート整理シート 使い方ガイド（はじめて編）／ネコノテ
+</p>
+
+</body>
+</html>
