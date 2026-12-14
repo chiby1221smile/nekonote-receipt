@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>レシート整理シート｜スマホで撮ったレシートを自動で読み取り、会計ソフトに取り込むファイルまで作れます</title>
@@ -194,10 +194,33 @@ table[data-kind="price"] td+td{margin-top:16px}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot a{display:inline-flex;align-items:center;min-height:32px;color:#a8a8cc}
 .toc a{display:flex;align-items:center;min-height:44px}
+#demo-section [hidden]{display:none!important}
+.demo-block{margin:0 0 32px}
+.demo-block h3{margin:0 0 16px}
+.demo-btns{display:grid;gap:12px}
+.demo-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 20px;border:2px solid #f5b800;border-radius:999px;background:#12122a;color:#f3f2ee;font-family:inherit;font-size:16px;font-weight:800;line-height:1.5;cursor:pointer}
+.demo-btn-main{background:#f5b800;color:#141414}
+.demo-btn:focus-visible{outline:3px solid #f5b800;outline-offset:3px}
+.demo-btn:disabled{opacity:.5;cursor:not-allowed}
+.demo-note{margin:16px 0 0;color:#a8a8cc}
+.demo-count{margin:12px 0 0;font-weight:700;color:#f3f2ee}
+.demo-msg:not(:empty){margin:0 0 24px}
+.demo-msg p{margin:0;padding:16px 20px;border:1px solid #3a3a6a;border-left:6px solid #f5b800;border-radius:12px;background:#12122a;color:#f3f2ee}
+.demo-result{margin:0 0 8px}
+.demo-sample-note{margin:0 0 16px;font-weight:700}
+.demo-img{margin:0 0 20px;border-radius:8px;background:#fff}
+.demo-tablewrap{overflow-x:auto;border-radius:12px;background:#fff;color:#26262a}
+#demo-table{width:100%;border-collapse:collapse}
+#demo-table th,#demo-table td{padding:12px 14px;border-bottom:1px solid #e4e6ec;text-align:left;vertical-align:top;font-size:16px;line-height:1.6}
+#demo-table th{background:#eef0f4;font-weight:800}
+.demo-flag,.demo-flag td{background:#fde2c8;color:#26262a}
+.demo-check{margin:20px 0 0;font-weight:700}
+.demo-ai{margin:8px 0 20px;color:#a8a8cc}
 @media (min-width:601px){table[data-kind="price"] tbody{grid-template-columns:repeat(2,1fr)}.yen{font-size:40px}.mock .outs{grid-template-columns:1fr 1fr}}
+@media (min-width:601px){.demo-btns{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:760px}#demo-table th,#demo-table td:nth-child(1),#demo-table td:nth-child(3),#demo-table td:nth-child(4),#demo-table td:nth-child(5){white-space:nowrap}#demo-table th:nth-child(2),#demo-table td:nth-child(2){min-width:8em}#demo-table th:nth-child(6),#demo-table td:nth-child(6){min-width:12em}}
 @media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
 @media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}h1{font-size:clamp(34px,5vw,56px)}.phone{width:240px;margin:-40px 0 0 24px}.rows{grid-template-columns:repeat(3,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:96px;padding-top:96px}.feat:nth-of-type(2) .mock{order:-1}.flowbox{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}}
-@media (max-width:600px){.stack thead{display:none}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#a8a8cc}table[data-kind="price"] td[data-label]::before{display:none}}
+@media (max-width:600px){.stack thead{display:none}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#a8a8cc}table[data-kind="price"] td[data-label]::before{display:none}#demo-table,#demo-table tbody,#demo-table tr,#demo-table td{display:block;width:100%}#demo-table tr{padding:8px 0;border-bottom:1px solid #e4e6ec}#demo-table td{padding:6px 14px;border-bottom:0}#demo-table td[data-label]::before{color:#6a6d75}}
 @media (max-width:359px){.flow4>li:not(.arr){grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
@@ -210,7 +233,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <p class="lead">レシートがたまると会計ソフトに入れる前の整理に手間がかかります。<br>「レシート整理シート」を使うと、スマホで撮ったレシートの写真がご自身のGoogleドライブ内のスプレッドシートに集まります。写真の文字は自動で読み取られます。確認と書き出しもそのスプレッドシートで行えます。</p>
 <ul class="points">
 <li>会計ソフトの代わりではありません。取り込む前の整理に使います。</li>
-<li>写真もシートもご自身のGoogleドライブに保存されます。販売元が預かることはありません。</li>
+<li>写真もシートもご自身のGoogleドライブに保存されます。販売元が預かることはありません。ただし申込ページの「1枚お試し」で送った写真・PDFは読み取りのため販売元を通ります。販売元は保存しません。</li>
 </ul>
 <p class="cta"><a class="btn" href="#apply">お申し込みへ</a></p>
 </div>
@@ -286,6 +309,77 @@ table[data-kind="price"] td+td{margin-top:16px}
 </div>
 </div>
 </div></section>
+
+<!-- DEMO:BEGIN -->
+<section id="demo-section" hidden><div class="in">
+<h2 id="demo" data-label="TRY IT" data-demo-text="demo_title">1枚お試し</h2>
+<div id="demo-app" data-state="idle">
+<p class="lead" data-demo-text="demo_lead">その場で、レシート1枚の読み取りを試せます。</p>
+<div class="demo-block">
+<h3 data-demo-text="demo_sample_head">手元にレシートが無い方は、見本で試せます。</h3>
+<div class="demo-btns">
+<button type="button" class="demo-btn" id="demo-btn-cafe" data-demo-text="demo_sample_btn_cafe">喫茶店の領収書</button>
+<button type="button" class="demo-btn" id="demo-btn-stationery" data-demo-text="demo_sample_btn_stationery">文具のレシート</button>
+<button type="button" class="demo-btn" id="demo-btn-pdf" data-demo-text="demo_sample_btn_pdf">PDFの領収書</button>
+</div>
+</div>
+<div class="demo-block" id="demo-own" hidden>
+<h3 data-demo-text="demo_own_head">自分のレシートを1枚試す</h3>
+<div class="demo-btns">
+<button type="button" class="demo-btn demo-btn-main" id="demo-btn-photo" data-demo-text="demo_own_btn_photo">写真を撮る・選ぶ</button>
+<button type="button" class="demo-btn demo-btn-main" id="demo-btn-pdfpick" data-demo-text="demo_own_btn_pdf">PDFを選ぶ</button>
+</div>
+<input type="file" id="demo-file-photo" accept="image/*" hidden>
+<input type="file" id="demo-file-pdf" accept="application/pdf" hidden>
+<p class="demo-note" data-demo-text="demo_own_note">お試しの写真・PDFは、読み取りのためGoogleのAIへ送られます。販売元は保存しません。詳しくは「<a href="/privacy/">プライバシーポリシー</a>」をご覧ください。お試しは、1つのブラウザで3回まで使えます。</p>
+<p class="demo-count" id="demo-count"></p>
+</div>
+<div id="demo-msg" class="demo-msg" role="status" aria-live="polite"></div>
+<div id="demo-result" class="demo-result" hidden>
+<p class="demo-sample-note" id="demo-sample-note" data-demo-text="demo_sample_result_note" hidden>見本のレシートを実際に1回読み取った結果です。</p>
+<img id="demo-img-cafe" class="demo-img" src="/img/demo/cafe.png" alt="喫茶店の領収書の見本画像。喫茶ことり・2026年12月4日・現金・650円。" data-demo-alt="demo_alt_cafe" width="500" height="560" loading="lazy" hidden>
+<img id="demo-img-stationery" class="demo-img" src="/img/demo/stationery.png" alt="文具のレシートの見本画像。文具のヤマダ・2026年12月3日・クレジット・1,100円。" data-demo-alt="demo_alt_stationery" width="500" height="580" loading="lazy" hidden>
+<img id="demo-img-pdf" class="demo-img" src="/img/demo/pdf_shop.png" alt="PDFの領収書の見本画像。ネットの本屋 みほん堂・2026年12月5日・クレジット・お支払い済み・3,300円（書籍）。" data-demo-alt="demo_alt_pdf" width="800" height="760" loading="lazy" hidden>
+<div class="demo-tablewrap"><table class="stack" id="demo-table"><thead><tr><th data-demo-col="0">日付</th><th data-demo-col="1">店名</th><th data-demo-col="2">金額</th><th data-demo-col="3">支払い</th><th data-demo-col="4">科目の候補</th><th data-demo-col="5">確認</th></tr></thead><tbody></tbody></table></div>
+<p class="demo-check" id="demo-check" data-demo-text="demo_result_check" hidden>色の付いた行は確認が必要です。理由は表の「確認」の列に書いてあります。</p>
+<p class="demo-ai" id="demo-ai-note" data-demo-text="demo_ai_note">AIが読み取るため間違えることもあります。</p>
+<ul class="points" id="demo-after">
+<li data-demo-text="demo_after_points">スマホで撮って送れます。スマホに入っている写真やPDFも選べます。パソコンからも送れます。1枚の写真にレシートを3枚まで写せます。</li>
+<li data-demo-text="demo_after_points">確認が必要な行には色が付きます。</li>
+<li data-demo-text="demo_after_points">マネーフォワード・freee・弥生に取り込むファイルまで作れます。会計ソフトを使わない方は、「合計」シートで科目ごとにまとめられます。</li>
+</ul>
+</div>
+</div>
+<div id="demo-templates" hidden>
+<p data-demo-text="demo_reading">読み取り中です。少しお待ちください。</p>
+<p data-demo-text="demo_not_receipt">レシートか領収書が見つかりませんでした。請求書・見積書・納品書は読み取りません。支払いが済んだことが分かる書類を選んでください。</p>
+<p data-demo-text="demo_file_type">写真かPDFを選んでください。</p>
+<p data-demo-text="demo_file_too_big">ファイルが大きすぎます。{上限}までのファイルを選んでください。</p>
+<p data-demo-text="demo_pdf_pages_over">PDFは{ページ}ページまでです。</p>
+<p data-demo-text="demo_error">うまく読み取れませんでした。少し時間をおいて、もう一度お試しください。</p>
+<p data-demo-text="demo_limit_browser">このブラウザでのお試しは3回まで使いました。レシート整理シートの本体を申し込むと、ご自身のGoogleドライブで読み取りを続けられます。（1日に読み取れる枚数には上限があります）続きは<a href="#apply">お申し込み</a>の節をご覧ください。</p>
+<p data-demo-text="demo_limit_day">お試し全体で1日の上限に達しました。明日、また自分のレシートを試せます。見本は、そのまま試せます。</p>
+<p data-demo-text="demo_own_count">あと{n}回</p>
+<p data-demo-text="demo_no_year">年の印字なし</p>
+<p data-demo-text="demo_reason_year_unknown">年が不明です。</p>
+<p data-demo-text="demo_reason_date">日付が読めません。</p>
+<p data-demo-text="demo_reason_amount">金額が読めません。</p>
+<p data-demo-text="demo_reason_low">読み取りに自信がありません。画像を見て確かめてください。</p>
+<p data-demo-text="demo_reason_dup_like">同じ日付・同じ金額の行があります。同じレシートかもしれません。</p>
+<p data-demo-text="demo_reason_card">会計ソフトにカードを連携している方は、カード払いの分を取り込むと二重になります。</p>
+<p data-demo-text="demo_reason_category">科目が一覧に無いため、振り分けられませんでした。</p>
+<p data-demo-text="demo_reason_count">写っているレシートの枚数と、読み取った行の数が合いません。</p>
+<p data-demo-text="demo_reason_multi">1枚の写真に、読み取りの上限を超える枚数のレシートが写っています。1枚ずつ撮り直すと読みやすくなります。</p>
+<p data-demo-text="demo_reason_mixed">1枚に違う種類の買い物が混ざっているかもしれません。画像を見て確かめてください。</p>
+<p data-demo-text="demo_reason_pdf_pages_missing">PDFの{pages}ページ目が読み取れていないかもしれません。そのページを開いて、レシートが写っていれば、写真で撮って送るか、手で入力してください。</p>
+</div>
+<div id="demo-alt-texts" hidden>
+<p data-demo-text="demo_alt_cafe">喫茶店の領収書の見本画像。喫茶ことり・2026年12月4日・現金・650円。</p>
+<p data-demo-text="demo_alt_stationery">文具のレシートの見本画像。文具のヤマダ・2026年12月3日・クレジット・1,100円。</p>
+<p data-demo-text="demo_alt_pdf">PDFの領収書の見本画像。ネットの本屋 みほん堂・2026年12月5日・クレジット・お支払い済み・3,300円（書籍）。</p>
+</div>
+</div></section>
+<!-- DEMO:END -->
 
 <section class="alt"><div class="in">
 <h2 id="flow" data-label="HOW IT WORKS">使う流れ</h2>
@@ -365,7 +459,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <div class="qalist">
 <details class="qa"><summary>Q. 会計ソフトを使っていなくても使えますか。</summary><div class="ans"><p>A. 使えます。「合計」シートで科目ごとの金額をまとめられます。申告書への書き方は国税庁の案内をご覧になるか、税務署・税理士へご確認ください。</p></div></details>
 <details class="qa"><summary>Q. 読み取りは正確ですか。</summary><div class="ans"><p>A. AIが読み取るため間違えることがあります。色の付いた行は画像と見比べてから「確認済み」にしてください。</p></div></details>
-<details class="qa"><summary>Q. レシートの写真は販売元に届きますか。</summary><div class="ans"><p>A. 届きません。写真とシートはご自身のGoogleドライブに保存されます。<br>また、文字を読み取るため写真はGoogleのAIへ送られます。無料の枠での扱いは「必要なもの」の「ご注意」をご覧ください。</p></div></details>
+<details class="qa"><summary>Q. レシートの写真は販売元に届きますか。</summary><div class="ans"><p>A. 届きません。写真とシートはご自身のGoogleドライブに保存されます。ただし申込ページの「1枚お試し」で送った写真・PDFは読み取りのため販売元を経由します。販売元は保存しません。<br>また、文字を読み取るため写真はGoogleのAIへ送られます。無料の枠での扱いは「必要なもの」の「ご注意」をご覧ください。</p></div></details>
 <details class="qa"><summary>Q. 経費になるかどうかを教えてもらえますか。</summary><div class="ans"><p>A. お答えできません。経費になるか・どの科目にするか・消費税の扱いなどは税務署や税理士へご相談ください。</p></div></details>
 <details class="qa"><summary>Q. 読み取りに料金はかかりますか。</summary><div class="ans"><p>A. 無料の枠で使えます。1日に読み取れる枚数には上限があります。上限の数はGoogleが決めており変わることがあります。上限に達した日は枠がもとに戻ったあとに残りを自動で読み取ります。有料の枠を使う場合はGoogleが定める料金がかかることがあり、お支払いはお客さまとGoogleの間で行われます。</p></div></details>
 <details class="qa"><summary>Q. 来年も同じシートで使えますか。</summary><div class="ans"><p>A. 使えます。年が変わったら、前の年の書き出しが終わってからシートの「設定」にある「対象の年」を書き換えます。</p></div></details>
@@ -411,5 +505,8 @@ table[data-kind="price"] td+td{margin-top:16px}
 <footer class="foot"><div class="foot-in">
 <p class="foot-brand">レシート整理シート<span class="foot-seller">販売元：ネコノテ（屋号）</span></p>
 <nav aria-label="ご案内"><a href="#price">料金・お申し込み</a><a href="https://nekonote.help/legal/tokushoho/" rel="noopener">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a></nav></div></footer>
+<script src="/demo/config.js"></script>
+<script src="/demo/samples.js"></script>
+<script src="/demo/demo.js"></script>
 </body>
 </html>
