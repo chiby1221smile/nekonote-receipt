@@ -199,6 +199,20 @@ body.mobile .card {
 .choice-miss {
   margin: 8px 0 0 0;
 }
+.select-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #222;
+  background: #fff;
+  border: 1px solid #b8c2d0;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-family: sans-serif;
+}
 .btn-row .btn-choice {
   white-space: nowrap;
   padding-left: 4px;
@@ -488,6 +502,7 @@ var UI_LABELS = {
   op_failed: '送れませんでした。少し時間をおいて、もう一度押してください',
   op_screen_head: 'どの画面で困っていますか（1つ選んでください）',
   op_screen_missing: 'どの画面で困っているか、1つ選んでください',
+  op_screen_pick: '選んでください',
   op_device_head: '使っている機械（わかれば）',
   op_shown_head: '画面に出た文（あれば、そのまま書いてください）',
   op_shown_ph: '画面に出た文を、そのまま書いてください。コピーして貼ってもかまいません',
@@ -1917,6 +1932,59 @@ function buildPortalChoiceGroup(headText, choices, asRow, canClear, onChange) {
   };
 }
 
+function buildPortalChoiceSelect(headText, choices, placeholderText) {
+  var group = document.createElement('div');
+  group.className = 'choice-group';
+
+  var head = document.createElement('div');
+  head.className = 'group-heading';
+  head.textContent = headText;
+  group.appendChild(head);
+
+  var selectEl = document.createElement('select');
+  selectEl.className = 'select-input';
+  selectEl.setAttribute('aria-label', headText);
+
+  var emptyOpt = document.createElement('option');
+  emptyOpt.value = '';
+  emptyOpt.textContent = placeholderText;
+  selectEl.appendChild(emptyOpt);
+  for (var c = 0; c < choices.length; c++) {
+    var opt = document.createElement('option');
+    opt.value = choices[c];
+    opt.textContent = choices[c];
+    selectEl.appendChild(opt);
+  }
+  selectEl.value = '';
+  group.appendChild(selectEl);
+
+  var missEl = document.createElement('div');
+  missEl.className = 'status-box status-warn choice-miss';
+  missEl.hidden = true;
+  group.appendChild(missEl);
+
+  selectEl.addEventListener('change', function() {
+    group.classList.remove('is-missing');
+    missEl.hidden = true;
+  });
+
+  return {
+    el: group,
+    getValue: function() {
+      var v = selectEl.value;
+      for (var i = 0; i < choices.length; i++) {
+        if (choices[i] === v) return v;
+      }
+      return '';
+    },
+    showMissing: function(text) {
+      missEl.textContent = text;
+      missEl.hidden = false;
+      group.classList.add('is-missing');
+    }
+  };
+}
+
 function buildPortalOperatorSendBlock(recordId, alreadySent, showChoices) {
   var box = document.createElement('div');
   box.style.marginTop = '12px';
@@ -1971,7 +2039,7 @@ function buildPortalOperatorSendBlock(recordId, alreadySent, showChoices) {
   var shownArea = null;
 
   if (useChoiceForm) {
-    screenGroup = buildPortalChoiceGroup(formatPortalUiLabel('op_screen_head'), screenChoices, false, false, noopChoiceChange);
+    screenGroup = buildPortalChoiceSelect(formatPortalUiLabel('op_screen_head'), screenChoices, formatPortalUiLabel('op_screen_pick'));
     formWrap.appendChild(screenGroup.el);
 
     if (deviceChoices.length > 0) {
