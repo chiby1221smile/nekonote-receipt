@@ -10,7 +10,7 @@
   var EXT_MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic', heif: 'image/heif', pdf: PDF_MIME };
   var ERROR_KEYS = { file_type: 'demo_file_type', file_too_big: 'demo_file_too_big', pdf_pages_over: 'demo_pdf_pages_over', limit_day: 'demo_limit_day' };
   var SAMPLE_BUTTONS = [['demo-btn-cafe', 'cafe'], ['demo-btn-stationery', 'stationery'], ['demo-btn-pdf', 'pdf']];
-  var OWN_BUTTONS = ['demo-btn-photo', 'demo-btn-pdfpick'];
+  var OWN_BUTTONS = ['demo-btn-camera', 'demo-btn-photo', 'demo-btn-pdfpick'];
   var demoMemoryUses = 0;
   var ui = null;
 
@@ -222,10 +222,30 @@
   function demoResetInputs() {
     var a = demoById('demo-file-photo');
     var b = demoById('demo-file-pdf');
+    var c = demoById('demo-file-camera');
     try {
       if (a) a.value = '';
       if (b) b.value = '';
+      if (c) c.value = '';
     } catch (e) { }
+  }
+
+  // Touch devices (pointer: coarse) get the camera button as the main button; others keep the old layout.
+  function demoApplyCameraLayout() {
+    var coarse = false;
+    try {
+      coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    } catch (e) {
+      coarse = false;
+    }
+    var camera = demoById('demo-btn-camera');
+    if (!coarse || !camera) return;
+    camera.hidden = false;
+    var ids = ['demo-btn-photo', 'demo-btn-pdfpick'];
+    for (var i = 0; i < ids.length; i++) {
+      var b = demoById(ids[i]);
+      if (b) b.classList.remove('demo-btn-main');
+    }
   }
 
   function demoClearMessage() {
@@ -628,6 +648,7 @@
     } else {
       ui.uses = demoReadUses(ui.storage, cfg);
       if (own) own.hidden = false;
+      demoApplyCameraLayout();
       demoRenderCount();
       var bindOwn = function (btnId, inputId) {
         var btn = demoById(btnId);
@@ -645,6 +666,7 @@
           }
         });
       };
+      bindOwn('demo-btn-camera', 'demo-file-camera');
       bindOwn('demo-btn-photo', 'demo-file-photo');
       bindOwn('demo-btn-pdfpick', 'demo-file-pdf');
       if (demoLimitReached()) {
@@ -667,7 +689,8 @@
     demoScale: demoScale,
     demoCheckFile: demoCheckFile,
     demoErrorToKey: demoErrorToKey,
-    demoBuildBody: demoBuildBody
+    demoBuildBody: demoBuildBody,
+    demoApplyCameraLayout: demoApplyCameraLayout
   };
 
   if (typeof document !== 'undefined') {

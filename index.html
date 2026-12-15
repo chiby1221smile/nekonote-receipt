@@ -326,9 +326,11 @@ table[data-kind="price"] td+td{margin-top:16px}
 <div class="demo-block" id="demo-own" hidden>
 <h3 data-demo-text="demo_own_head">自分のレシートを1枚試す</h3>
 <div class="demo-btns">
-<button type="button" class="demo-btn demo-btn-main" id="demo-btn-photo" data-demo-text="demo_own_btn_photo">写真を撮る・選ぶ</button>
+<button type="button" class="demo-btn demo-btn-main" id="demo-btn-camera" data-demo-text="demo_own_btn_camera" hidden>カメラで撮る</button>
+<button type="button" class="demo-btn demo-btn-main" id="demo-btn-photo" data-demo-text="demo_own_btn_photo">写真を選ぶ</button>
 <button type="button" class="demo-btn demo-btn-main" id="demo-btn-pdfpick" data-demo-text="demo_own_btn_pdf">PDFを選ぶ</button>
 </div>
+<input type="file" id="demo-file-camera" accept="image/*" capture="environment" hidden>
 <input type="file" id="demo-file-photo" accept="image/*" hidden>
 <input type="file" id="demo-file-pdf" accept="application/pdf" hidden>
 <p class="demo-note" data-demo-text="demo_own_note">お試しの写真・PDFは、読み取りのためGoogleのAIへ送られます。販売元は保存しません。詳しくは「<a href="/privacy/">プライバシーポリシー</a>」をご覧ください。お試しは、1つのブラウザで3回まで使えます。</p>
