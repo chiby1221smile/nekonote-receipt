@@ -98,6 +98,7 @@
   .foot{margin-top:56px;padding-top:18px;border-top:1px solid #ddd;font-size:14px;color:#777}
   .big{background:#4a6572;color:#fff;border-radius:8px;padding:16px 20px;margin:26px 0;font-size:16px}
   .big b{font-size:18px;display:block;margin-bottom:4px}
+.big a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
   @media (max-width:860px){
     body{font-size:15px;padding:24px 16px 56px}
@@ -321,7 +322,7 @@
     <div class="note">
       <b>コピーの前に2つ確かめてください。</b>
       <ul style="list-style:none;padding-left:4px;margin:8px 0 6px">
-        <li>①スマホで使っているGoogleアカウントのメールアドレスを確かめてください（Androidは設定の「Google」、iPhoneはGmailのアプリの右上の丸い絵で見られます。機種によって見た目が違うことがあります）。</li>
+        <li>①スマホで使っているGoogleアカウントのメールアドレスを確かめてください。Androidは「設定」のいちばん上の、名前の下に <span class="scr">Google サービスと設定</span> と出ている所を押すと出ます。iPhoneはGmailのアプリの右上の丸い絵を押すと出ます。機種によって見た目が違うことがあります。</li>
         <li>②パソコンのブラウザ右上の丸いアイコン（あなたのアカウントの絵）で、いま開いているアカウントが①と同じか確かめてください。</li>
       </ul>
     </div>
@@ -331,6 +332,12 @@
     <img loading="lazy" class="shot" src="/guide/img/h02_portal_home.png" alt="購入者専用ページのホーム。見出しは「山田 花子様専用ページ」。いちばん上の青いボタン「コピー用リンクを開く」に赤い枠がついている。その下に「使い方」「よくある質問」「困ったとき」「MF自動送信サポート」のボタンが並び、そのボタンの下に「確認済みのレシートをマネーフォワード クラウド確定申告へ送るための有料オプションです。ファイルを作って取り込む「確認して書き出す」とは別の使い方です。」の文がある。いちばん下に「特定商取引法に基づく表記」「プライバシーポリシー」「利用規約」のリンクがある">
     <img loading="lazy" class="shot shot-gap" src="/guide/img/h02_portal_check.png" alt="「コピー用リンクを開く」を押したあとの確かめの画面。見出し「山田 花子様専用ページ」の下に、まず「コピーを作る前に次の3つを確かめてください。」と、「・コピーはパソコンで作ります。」「・スマホで使っているGoogleアカウントと同じアカウントで作ってください。違うアカウントで作るとスマホから写真を送れません。」「・読み取りに送った写真・PDFと返ってきた答えはGoogleのサービスの改善に使われることがあり、人が読むことがあります。」「同意できないときや用意できないときは「開く」を押さないでください。」が出ている。その下に、「開く」を押す前であれば期限なく返金すること、「開く」を押したあとは返金できないこと、「開く」を押した日時は販売元に残る記録で確認することが書かれている。青い「開く」に赤い枠がついていて、右に「やめる」がある">
     <p class="cap">上：購入者専用ページのホーム。赤い枠の「コピー用リンクを開く」を押してください　下：「コピー用リンクを開く」を押したあとに出る確かめの画面です。コピーを作る前に確かめる3つと、返金の条件が書かれています。赤い枠の「開く」は、両方を読んでから押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h02_acc_and_1.png" alt="Android の「設定」のいちばん上。検索欄の下に、名前と「Google サービスと設定」と出ている行があり、赤い枠と①がついている。名前と顔の絵はぼかしてある。その下に「ファミリー」「ネットワークとインターネット」「接続設定」が並んでいる">
+    <img loading="lazy" class="shot" src="/guide/img/h02_acc_and_2.png" alt="①を押すと出る「Google サービス」の画面。名前の下のメールアドレスに赤い枠と①がついている。名前・メールアドレス・顔の絵はぼかしてある">
+    <p class="cap">Android：「設定」のいちばん上（上の写真の①）を押すと、メールアドレス（下の写真の①）が出ます。写真では名前とメールアドレスをぼかしてあります</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h02_acc_ip_1.png" alt="iPhone の Gmail のアプリのいちばん上。「メールを検索」の欄の右の丸い絵に赤い枠と①がついている。丸い絵はぼかしてある">
+    <img loading="lazy" class="shot" src="/guide/img/h02_acc_ip_2.png" alt="丸い絵を押すと出る画面。右上に「完了」。いちばん上のアカウントのメールアドレスに赤い枠と①がついている。その下に別のアカウント、「別のアカウントを追加」「このデバイスのアカウントを管理」が並んでいる。名前・メールアドレス・顔の絵はぼかしてある">
+    <p class="cap">iPhone：Gmailのアプリの右上の丸い絵（上の写真の①）を押すと、いちばん上にいま使っているアカウントのメールアドレス（下の写真の①）が出ます。写真では名前とメールアドレスをぼかしてあります</p>
   </div>
 </div>
 
@@ -925,8 +932,9 @@
   <div class="step-text">
     <div class="step-h"><span class="step-n">28</span><span class="t">開いたアプリを、ホーム画面に追加しておく</span></div>
     <p>写真を送るアプリの上に、ホーム画面に追加しておくと次からすぐ開ける、という案内が出ます。</p>
-    <p>iPhoneの方はSafariで開き、画面の下にある共有ボタン（四角に上向きの矢印）を押してください。一覧の「ホーム画面に追加」を選んでおくと次からはホーム画面のアイコンで開けます。</p>
-    <p>Androidの方は、ブラウザのメニューのボタン（「⋮」など）を押して「ホーム画面に追加」を選んでください。メニューの場所や見た目は、ブラウザによって違います。</p>
+    <p>iPhoneの方はSafariで開いてください。画面の下の帯の、アドレスの左にある <span class="scr">≡</span> のボタン（①）を押してください。出た一覧の <span class="scr">共有</span> を押してください。次に出る一覧を下へ送ると <span class="scr">ホーム画面に追加</span> があります。それを押してください。<span class="scr">ホーム画面に追加</span> の画面が出たら、右上の <span class="scr">追加</span> を押してください。</p>
+    <p>下の帯に共有のボタン（四角に上向きの矢印）が出ているiPhoneでは、それを押すと同じ一覧が出ます。</p>
+    <p>Androidの方はChromeで開いてください。右上の <span class="scr">⋮</span>（①）を押し、一覧の <span class="scr">ホーム画面に追加</span> を押してください。下に <span class="scr">ホーム画面に追加</span> の一覧が出ます。<span class="scr">インストール</span> は <span class="scr">このアプリはインストールできません。</span> と出ていて使えないので、<span class="scr">ショートカットを作成</span> を押してください。小窓で <span class="scr">追加</span> を押し、次の画面で <span class="scr">ホーム画面に追加</span> を押してください。ほかのブラウザでは、メニューの場所や見た目が違います。</p>
     <div class="see">アプリの上に <span class="scr">このアプリケーションは Google Apps Script のユーザーによって作成されたものです</span> という帯が出ます。Googleが出すお知らせです。<b>不具合ではありません。</b>右の「×」で閉じてかまいません。</div>
     <div class="see"><b>確かめるところ：</b>スマホのホーム画面に、アイコンが1つ増えること</div>
     <div class="see">アイコンを消したときや、スマホを替えたときは、パソコンでスプレッドシートのメニュー <span class="scr">レシート整理</span> → <span class="scr">写真を送るアプリを開く</span> → <span class="scr">スマホにメールでもう一度送る</span> を押してください。届いたメールのリンクから、もう一度開けます。</div>
@@ -934,6 +942,17 @@
   <div class="step-shot">
     <img loading="lazy" class="shot" src="/guide/img/h28_phone_app.png" alt="スマホで開いた写真を送るアプリの画面。上にブラウザのアドレス欄があり、アドレスの後ろの部分はぼかしてある。その下に「このアプリケーションは Google Apps Script のユーザーによって作成されたものです」の青い帯と「不正行為を報告」「詳細」がある。見出しは「レシートの写真を送る」。その下の赤い枠に「ホーム画面に追加しておくと、次からすぐ開けます。」の案内があり、青いボタン「カメラで撮る」と、灰色のボタン「写真を選ぶ」「PDFを選ぶ」が並んでいる">
     <p class="cap">スマホで開いた、写真を送るアプリ。赤い枠の案内のとおり、ホーム画面に追加しておくと次からすぐ開けます。写真では、アドレス欄のURLの後ろの部分をぼかしてあります。URLは人によって違います</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h28_and_1_dots.png" alt="Android の Chrome で開いた写真を送るアプリのいちばん上。右上の「⋮」に赤い枠と①がついている。アドレスの後ろはぼかしてある">
+    <img loading="lazy" class="shot" src="/guide/img/h28_and_2_menu.png" alt="「⋮」を押すと出る一覧。下のほうの「ホーム画面に追加」に赤い枠と①がついている">
+    <img loading="lazy" class="shot" src="/guide/img/h28_and_3_choose.png" alt="下に出た「ホーム画面に追加」の一覧。「インストール」（このアプリはインストールできません。）と「ショートカットを作成」（ショートカットは Chrome で開きます）があり、「ショートカットを作成」に赤い枠と①がついている">
+    <img loading="lazy" class="shot" src="/guide/img/h28_and_4_shortcut.png" alt="「ショートカットを作成」の小窓。名前は「レシートの写真を送る」。右下の「追加」に赤い枠と①がついている">
+    <img loading="lazy" class="shot" src="/guide/img/h28_and_5_add.png" alt="「Chrome」の画面。「レシートの写真を送る」のアイコン。右下の「ホーム画面に追加」に赤い枠と①がついている">
+    <p class="cap">Android（Chrome）：上から順に、各写真の赤い枠の①を押してください</p>
+    <img loading="lazy" class="shot shot-gap" src="/guide/img/h28_ip_1_bar.png" alt="iPhone の Safari の下の帯。アドレスの左の「≡」のボタンに赤い枠と①がついている">
+    <img loading="lazy" class="shot" src="/guide/img/h28_ip_2_menu.png" alt="「≡」を押すと出る一覧。いちばん上が「リーダーを表示」、その下の「共有」に赤い枠と①がついている">
+    <img loading="lazy" class="shot" src="/guide/img/h28_ip_3_share.png" alt="「共有」を押すと出る一覧を下へ送った所。「ブックマークの追加先…」「お気に入りに追加」「クイックメモに追加」「ページを検索」の下の「ホーム画面に追加」に赤い枠と①がついている">
+    <img loading="lazy" class="shot" src="/guide/img/h28_ip_4_add.png" alt="「ホーム画面に追加」の画面。右上の青い「追加」に赤い枠と①がついている。名前・アドレス・アイコンの欄はぼかしてある。下に「ウェブアプリとして開く」がある">
+    <p class="cap">iPhone（Safari）：上から順に、各写真の赤い枠の①を押してください。写真は申し込みページで撮ったものです。名前とアドレスの欄はぼかしてあります</p>
   </div>
 </div>
 

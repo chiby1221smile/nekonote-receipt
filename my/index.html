@@ -177,6 +177,33 @@ body.mobile .card {
   margin-top: 0;
   flex: 1;
 }
+.choice-group {
+  margin-top: 6px;
+  padding: 2px 8px 8px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.choice-group.is-missing {
+  background: #fff7e0;
+  border-color: #e6c670;
+}
+.btn-choice.is-selected {
+  background: #e8f0fe;
+  color: #174ea6;
+  font-weight: bold;
+  box-shadow: inset 0 0 0 2px #1f5fbf;
+}
+.btn-choice.is-selected::before {
+  content: "✓ ";
+}
+.choice-miss {
+  margin: 8px 0 0 0;
+}
+.btn-row .btn-choice {
+  white-space: nowrap;
+  padding-left: 4px;
+  padding-right: 4px;
+}
 .text-input,
 .textarea-input {
   display: block;
@@ -367,6 +394,9 @@ body.mobile .card {
         <div id="mf-after-text" class="pre-text" hidden></div>
         <div id="mf-copy-pc-only" class="status-box status-info" hidden></div>
         <button id="btn-mf-copy-confirm" type="button" class="btn btn-primary"></button>
+        <button id="btn-freee-copy-confirm" type="button" class="btn btn-primary" hidden></button>
+        <div id="freee-not-ready-text" class="status-box status-info" hidden></div>
+        <a id="link-freee-guide" href="/guide/freee/" class="btn btn-outline btn-left link-guide-book" hidden></a>
       </div>
       <div id="mf-before-wrap" hidden>
         <div id="mf-offer-text" class="pre-text" hidden></div>
@@ -406,9 +436,11 @@ var UI_LABELS = {
   home_guide: '使い方',
   home_faq: 'よくある質問',
   home_help: '困ったとき',
-  home_mf: 'MF自動送信サポート',
+  home_mf: 'MF・freee自動送信サポート',
   mf_buy: '{name}を申し込む',
-  mf_copy_open: '送るシートのコピー用リンクを開く',
+  mf_copy_open: 'マネーフォワード用のコピー用リンクを開く',
+  freee_copy_open: 'freee用のコピー用リンクを開く',
+  freee_copy_not_ready: 'freeeに送るシートは準備中です',
   mf_refund_head: '返金の条件',
   mf_none: 'いまは準備中です',
   mf_fail: '読み込めませんでした。少し時間をおいて、もう一度開いてください',
@@ -432,6 +464,7 @@ var UI_LABELS = {
   guide_book_lead: '画面の写真つきで、はじめから順に読みたい方はこちら。',
   guide_book_hajimete: '画面の写真つきの使い方ガイド（はじめて編）',
   guide_book_mainichi: '画面の写真つきの使い方ガイド（毎日編）',
+  guide_book_freee: '画面の写真つきの使い方ガイド（freeeにつなぐ編）',
   related_head: '近い手順はこちらです',
   faq_busy: 'いま混み合っています。少し待って、もう一度押してください',
   guide_none: '使い方は準備中です',
@@ -453,6 +486,13 @@ var UI_LABELS = {
   op_too_long: '書ける文字数は{n}文字までです',
   op_limit: '今日は送れる件数の上限です。明日またお送りください',
   op_failed: '送れませんでした。少し時間をおいて、もう一度押してください',
+  op_screen_head: 'どの画面で困っていますか（1つ選んでください）',
+  op_screen_missing: 'どの画面で困っているか、1つ選んでください',
+  op_device_head: '使っている機械（わかれば）',
+  op_shown_head: '画面に出た文（あれば、そのまま書いてください）',
+  op_shown_ph: '画面に出た文を、そのまま書いてください。コピーして貼ってもかまいません',
+  op_note_head: '困っていること',
+  op_note_ph2: '何を押して、どうなったかを書いてください（空でも送れます）',
   resolved_thanks: 'ありがとうございました',
   link_tokushoho: '特定商取引法に基づく表記',
   link_privacy: 'プライバシーポリシー',
@@ -509,7 +549,8 @@ var portalState = {
   mfOption: false,
   mfOffer: null,
   mfOfferSeq: 0,
-  isOpeningMfCopy: false
+  isOpeningMfCopy: false,
+  copyTarget: 'mf'
 };
 
 var HTTPS_SCHEME = 'https:' + '/' + '/';
@@ -1430,17 +1471,42 @@ function renderPortalMfOffer(res) {
         afterTextEl.hidden = true;
       }
     }
-    // スマホ・タブレットでは［送るシートのコピー用リンクを開く］を出さず、「パソコンで」の文を出す
+    // スマホ・タブレットでは使っている会計ソフトのコピー用リンクのボタンを出さず、「パソコンで」の文を出す
     var mfCopyBtn = document.getElementById('btn-mf-copy-confirm');
+    var freeeCopyBtn = document.getElementById('btn-freee-copy-confirm');
+    var freeeNotReadyEl = document.getElementById('freee-not-ready-text');
+    var freeeGuideLink = document.getElementById('link-freee-guide');
     var mfPcBox = document.getElementById('mf-copy-pc-only');
+    var isFreeeReady = Boolean(res && res.freeeReady === true);
     if (portalState.copyBlocked) {
       if (mfCopyBtn) mfCopyBtn.hidden = true;
+      if (freeeCopyBtn) freeeCopyBtn.hidden = true;
+      if (freeeGuideLink) freeeGuideLink.hidden = true;
+      if (freeeNotReadyEl) {
+        freeeNotReadyEl.textContent = '';
+        freeeNotReadyEl.hidden = true;
+      }
       if (mfPcBox) {
         mfPcBox.textContent = getPortalScreenText('mf_copy_pc_only');
         mfPcBox.hidden = false;
       }
     } else {
       if (mfCopyBtn) mfCopyBtn.hidden = false;
+      if (isFreeeReady) {
+        if (freeeCopyBtn) freeeCopyBtn.hidden = false;
+        if (freeeGuideLink) freeeGuideLink.hidden = false;
+        if (freeeNotReadyEl) {
+          freeeNotReadyEl.textContent = '';
+          freeeNotReadyEl.hidden = true;
+        }
+      } else {
+        if (freeeCopyBtn) freeeCopyBtn.hidden = true;
+        if (freeeGuideLink) freeeGuideLink.hidden = true;
+        if (freeeNotReadyEl) {
+          freeeNotReadyEl.textContent = formatPortalUiLabel('freee_copy_not_ready');
+          freeeNotReadyEl.hidden = false;
+        }
+      }
       if (mfPcBox) {
         mfPcBox.textContent = '';
         mfPcBox.hidden = true;
@@ -1603,8 +1669,9 @@ function openPortalMfView() {
   });
 }
 
-function openPortalMfCopyConfirmView() {
+function openPortalMfCopyConfirmView(target) {
   if (portalState.copyBlocked) return;
+  portalState.copyTarget = (target === 'freee') ? 'freee' : 'mf';
   stopPortalBusyTimer();
   var refundEl = document.getElementById('mf-copy-refund-text');
   var errBox = document.getElementById('mf-copy-error-box');
@@ -1669,7 +1736,7 @@ function handlePortalMfCopyOpenClick() {
     popupWin = null;
   }
 
-  portalRun('getMfCopyUrl', [portalState.activeKey], function(res) {
+  var onCopyUrlOk = function(res) {
     portalState.isOpeningMfCopy = false;
     if (btnOpen) btnOpen.disabled = false;
 
@@ -1708,7 +1775,8 @@ function handlePortalMfCopyOpenClick() {
       errBox.textContent = formatPortalUiLabel('copy_fail');
       errBox.hidden = false;
     }
-  }, function() {
+  };
+  var onCopyUrlFail = function() {
     portalState.isOpeningMfCopy = false;
     if (btnOpen) btnOpen.disabled = false;
     try {
@@ -1722,7 +1790,13 @@ function handlePortalMfCopyOpenClick() {
       errBox.textContent = formatPortalUiLabel('copy_fail');
       errBox.hidden = false;
     }
-  });
+  };
+
+  if (portalState.copyTarget === 'freee') {
+    portalRun('getFreeeCopyUrl', [portalState.activeKey], onCopyUrlOk, onCopyUrlFail);
+  } else {
+    portalRun('getMfCopyUrl', [portalState.activeKey], onCopyUrlOk, onCopyUrlFail);
+  }
 }
 
 function handlePortalLoginSendClick() {
@@ -1768,7 +1842,82 @@ function getOperatorSentMessageText() {
   return formatPortalUiLabel('op_sent_plain');
 }
 
-function buildPortalOperatorSendBlock(recordId, alreadySent) {
+function buildPortalChoiceGroup(headText, choices, asRow, canClear, onChange) {
+  var group = document.createElement('div');
+  group.className = 'choice-group';
+
+  var head = document.createElement('div');
+  head.className = 'group-heading';
+  head.textContent = headText;
+  group.appendChild(head);
+
+  var listEl = document.createElement('div');
+  if (asRow) listEl.className = 'btn-row';
+  var btns = [];
+  var selected = '';
+  var canClearFlag = (canClear === true);
+
+  function refresh() {
+    for (var i = 0; i < btns.length; i++) {
+      var on = (btns[i].label === selected);
+      if (on) {
+        btns[i].el.classList.add('is-selected');
+      } else {
+        btns[i].el.classList.remove('is-selected');
+      }
+      if (typeof btns[i].el.setAttribute === 'function') {
+        btns[i].el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+  }
+
+  var missEl = document.createElement('div');
+  missEl.className = 'status-box status-warn choice-miss';
+  missEl.hidden = true;
+
+  for (var c = 0; c < choices.length; c++) {
+    (function(label) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = asRow ? 'btn btn-outline btn-choice' : 'btn btn-outline btn-left btn-choice';
+      b.textContent = label;
+      if (typeof b.setAttribute === 'function') {
+        b.setAttribute('aria-pressed', 'false');
+      }
+      b.addEventListener('click', function() {
+        if (selected === label) {
+          if (canClearFlag) {
+            selected = '';
+          }
+        } else {
+          selected = label;
+        }
+        refresh();
+        group.classList.remove('is-missing');
+        missEl.hidden = true;
+        if (typeof onChange === 'function') {
+          onChange();
+        }
+      });
+      btns.push({ el: b, label: label });
+      listEl.appendChild(b);
+    })(choices[c]);
+  }
+  group.appendChild(listEl);
+  group.appendChild(missEl);
+
+  return {
+    el: group,
+    getValue: function() { return selected; },
+    showMissing: function(text) {
+      missEl.textContent = text;
+      missEl.hidden = false;
+      group.classList.add('is-missing');
+    }
+  };
+}
+
+function buildPortalOperatorSendBlock(recordId, alreadySent, showChoices) {
   var box = document.createElement('div');
   box.style.marginTop = '12px';
 
@@ -1793,11 +1942,63 @@ function buildPortalOperatorSendBlock(recordId, alreadySent) {
     return box;
   }
 
+  var screenChoices = [];
+  var deviceChoices = [];
+  if (showChoices === true && portalState.publicInfo) {
+    var rawScreens = portalState.publicInfo.opScreenChoices;
+    if (Array.isArray(rawScreens)) {
+      for (var si = 0; si < rawScreens.length; si++) {
+        if (typeof rawScreens[si] === 'string' && rawScreens[si].trim() !== '') {
+          screenChoices.push(rawScreens[si].trim());
+        }
+      }
+    }
+    var rawDevices = portalState.publicInfo.opDeviceChoices;
+    if (Array.isArray(rawDevices)) {
+      for (var di = 0; di < rawDevices.length; di++) {
+        if (typeof rawDevices[di] === 'string' && rawDevices[di].trim() !== '') {
+          deviceChoices.push(rawDevices[di].trim());
+        }
+      }
+    }
+  }
+  var useChoiceForm = (screenChoices.length > 0);
+  var noopChoiceChange = function() {};
+
   var formWrap = document.createElement('div');
+  var screenGroup = null;
+  var deviceGroup = null;
+  var shownArea = null;
+
+  if (useChoiceForm) {
+    screenGroup = buildPortalChoiceGroup(formatPortalUiLabel('op_screen_head'), screenChoices, false, false, noopChoiceChange);
+    formWrap.appendChild(screenGroup.el);
+
+    if (deviceChoices.length > 0) {
+      deviceGroup = buildPortalChoiceGroup(formatPortalUiLabel('op_device_head'), deviceChoices, true, true, noopChoiceChange);
+      formWrap.appendChild(deviceGroup.el);
+    }
+
+    var shownHead = document.createElement('div');
+    shownHead.className = 'group-heading';
+    shownHead.textContent = formatPortalUiLabel('op_shown_head');
+    formWrap.appendChild(shownHead);
+    shownArea = document.createElement('textarea');
+    shownArea.className = 'textarea-input';
+    shownArea.rows = 2;
+    shownArea.placeholder = formatPortalUiLabel('op_shown_ph');
+    formWrap.appendChild(shownArea);
+
+    var noteHead = document.createElement('div');
+    noteHead.className = 'group-heading';
+    noteHead.textContent = formatPortalUiLabel('op_note_head');
+    formWrap.appendChild(noteHead);
+  }
+
   var noteArea = document.createElement('textarea');
   noteArea.className = 'textarea-input';
   noteArea.rows = 3;
-  noteArea.placeholder = formatPortalUiLabel('op_note_ph');
+  noteArea.placeholder = formatPortalUiLabel(useChoiceForm ? 'op_note_ph2' : 'op_note_ph');
 
   var opBtnLabel = (portalState.publicInfo && portalState.publicInfo.callNames && portalState.publicInfo.callNames['問い合わせボタン名'])
     ? String(portalState.publicInfo.callNames['問い合わせボタン名'])
@@ -1815,11 +2016,23 @@ function buildPortalOperatorSendBlock(recordId, alreadySent) {
   sendBtn.addEventListener('click', function() {
     if (isSendingOp) return;
     var noteVal = String(noteArea.value || '').trim();
+    var shownVal = shownArea ? String(shownArea.value || '').trim() : '';
+    var screenVal = screenGroup ? screenGroup.getValue() : '';
+    var deviceVal = deviceGroup ? deviceGroup.getValue() : '';
     var noteMax = (portalState.publicInfo && Number(portalState.publicInfo.noteMax) > 0)
       ? Math.floor(Number(portalState.publicInfo.noteMax))
       : 500;
 
-    if (noteVal.length > noteMax) {
+    if (useChoiceForm && !screenVal) {
+      msgEl.hidden = true;
+      screenGroup.showMissing(formatPortalUiLabel('op_screen_missing'));
+      if (typeof screenGroup.el.scrollIntoView === 'function') {
+        screenGroup.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      return;
+    }
+
+    if (noteVal.length > noteMax || (useChoiceForm && shownVal.length > noteMax)) {
       msgEl.className = 'status-box status-warn';
       msgEl.textContent = formatPortalUiLabel('op_too_long', { n: noteMax });
       msgEl.hidden = false;
@@ -1830,12 +2043,20 @@ function buildPortalOperatorSendBlock(recordId, alreadySent) {
     sendBtn.disabled = true;
     msgEl.hidden = true;
 
-    portalRun('sendToOperator', [portalState.activeKey, String(recordId === null || recordId === undefined ? '' : recordId), noteVal], function(res) {
+    var recIdStr = String(recordId === null || recordId === undefined ? '' : recordId);
+    var sendArgs = useChoiceForm
+      ? [portalState.activeKey, recIdStr, noteVal, screenVal, deviceVal, shownVal]
+      : [portalState.activeKey, recIdStr, noteVal];
+
+    portalRun('sendToOperator', sendArgs, function(res) {
       if (res && res.ok) {
         formWrap.hidden = true;
         msgEl.className = 'status-box status-ok';
         msgEl.textContent = getOperatorSentMessageText();
         msgEl.hidden = false;
+        if (typeof msgEl.scrollIntoView === 'function') {
+          msgEl.scrollIntoView({ block: 'nearest' });
+        }
         return;
       }
       isSendingOp = false;
@@ -2043,7 +2264,7 @@ function renderPortalAnswerCard(hostEl, ansData, returnViewName, opts) {
       thkEl.textContent = formatPortalUiLabel('resolved_thanks');
       wrap.appendChild(thkEl);
     } else if (ansData.resolved === 'いいえ') {
-      wrap.appendChild(buildPortalOperatorSendBlock(recordId, false));
+      wrap.appendChild(buildPortalOperatorSendBlock(recordId, false, true));
     } else if (recordId) {
       var resWrap = document.createElement('div');
       resWrap.style.marginTop = '14px';
@@ -2092,7 +2313,7 @@ function renderPortalAnswerCard(hostEl, ansData, returnViewName, opts) {
               okBox.textContent = formatPortalUiLabel('resolved_thanks');
               afterSlot.appendChild(okBox);
             } else {
-              afterSlot.appendChild(buildPortalOperatorSendBlock(recordId, false));
+              afterSlot.appendChild(buildPortalOperatorSendBlock(recordId, false, true));
             }
             return;
           }
@@ -2449,7 +2670,18 @@ function bindPortalStaticEvents() {
   if (btnMfBack) btnMfBack.addEventListener('click', showPortalHomeView);
 
   var btnMfCopyConfirm = document.getElementById('btn-mf-copy-confirm');
-  if (btnMfCopyConfirm) btnMfCopyConfirm.addEventListener('click', openPortalMfCopyConfirmView);
+  if (btnMfCopyConfirm) {
+    btnMfCopyConfirm.addEventListener('click', function() {
+      openPortalMfCopyConfirmView('mf');
+    });
+  }
+
+  var btnFreeeCopyConfirm = document.getElementById('btn-freee-copy-confirm');
+  if (btnFreeeCopyConfirm) {
+    btnFreeeCopyConfirm.addEventListener('click', function() {
+      openPortalMfCopyConfirmView('freee');
+    });
+  }
 
   var btnMfCopyOpen = document.getElementById('btn-mf-copy-open');
   if (btnMfCopyOpen) btnMfCopyOpen.addEventListener('click', handlePortalMfCopyOpenClick);
@@ -2527,6 +2759,10 @@ function initPortalPage() {
 
   var mfCopyConfirmBtn = document.getElementById('btn-mf-copy-confirm');
   if (mfCopyConfirmBtn) mfCopyConfirmBtn.textContent = formatPortalUiLabel('mf_copy_open');
+  var freeeCopyConfirmBtn = document.getElementById('btn-freee-copy-confirm');
+  if (freeeCopyConfirmBtn) freeeCopyConfirmBtn.textContent = formatPortalUiLabel('freee_copy_open');
+  var freeeGuideLinkEl = document.getElementById('link-freee-guide');
+  if (freeeGuideLinkEl) freeeGuideLinkEl.textContent = formatPortalUiLabel('guide_book_freee');
   var mfCopyOpenBtn = document.getElementById('btn-mf-copy-open');
   if (mfCopyOpenBtn) mfCopyOpenBtn.textContent = formatPortalUiLabel('copy_confirm_open');
   var mfCopyCancelBtn = document.getElementById('btn-mf-copy-cancel');

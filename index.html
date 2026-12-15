@@ -88,7 +88,9 @@ h2[data-label]::before,h3[data-label]::before{content:attr(data-label);display:b
 .needs strong{position:relative;padding-left:20px}
 .needs strong::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:8px;border-radius:50%;background:#f5b800}
 .needs li{margin:0;padding:22px 0;border-top:1px solid #3a3a6a;color:#a8a8cc}
-.important{padding:8px 0 8px 24px;border-left:6px solid #f5b800}
+.needs-prep{margin:0 0 40px}
+.needs-prep p{margin:0 0 12px}
+.important{padding:20px 24px;border:1px solid #3a3a6a;border-radius:12px;background:#12122a}
 .important h3{margin-top:0}
 .important ul{margin:0;padding-left:1.2em}
 table[data-kind="price"],table[data-kind="price"] tbody{display:block}
@@ -205,7 +207,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 .demo-note{margin:16px 0 0;color:#a8a8cc}
 .demo-count{margin:12px 0 0;font-weight:700;color:#f3f2ee}
 .demo-msg:not(:empty){margin:0 0 24px}
-.demo-msg p{margin:0;padding:16px 20px;border:1px solid #3a3a6a;border-left:6px solid #f5b800;border-radius:12px;background:#12122a;color:#f3f2ee}
+.demo-msg p{margin:0;padding:16px 20px;border:1px solid #3a3a6a;border-radius:12px;background:#12122a;color:#f3f2ee}
 .demo-result{margin:0 0 8px}
 .demo-sample-note{margin:0 0 16px;font-weight:700}
 .demo-img{margin:0 0 20px;border-radius:8px;background:#fff}
@@ -408,8 +410,12 @@ table[data-kind="price"] td+td{margin-top:16px}
 <li><strong>パソコン</strong><br>初期設定・内容の確認・書き出しに使います。スマホだけでは使えません。</li>
 <li><strong>スマホ</strong><br>写真の送信に使います。ストアからアプリを入れる必要はありません。届いたメールのリンクからブラウザで開きます。ブラウザではパソコンと同じGoogleアカウントにログインしておきます。</li>
 <li><strong>読み取りの鍵</strong><br>Googleのページでご自身が作成してシートに貼り付けます。無料の枠で使えます。1日に読み取れる枚数には上限があります。まとめて送ると読み取りが何日かに分かれることがあります。</li>
-<li><strong>会計ソフト（なくても使えます）</strong><br>マネーフォワード クラウド確定申告・freee・弥生（やよいの青色申告 オンライン）に取り込むファイルを作れます。会計ソフトを使わない方も、このシートだけで使えます。<br>マネーフォワードへ送るオプション「MF自動送信サポート」を使うにはマネーフォワード クラウド確定申告の有料プランが必要です。</li>
+<li><strong>会計ソフト（なくても使えます）</strong><br>マネーフォワード クラウド確定申告・freee・弥生（やよいの青色申告 オンライン）に取り込むファイルを作れます。会計ソフトを使わない方も、このシートだけで使えます。<br>オプション「MF・freee自動送信サポート」を使う場合、マネーフォワードへ送るにはマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送るにはfreee会計の契約とパソコンでの設定が必要です。ご自身のfreeeの画面でシートとつなぐ設定をします（画面共有で手伝います）。</li>
 </ul>
+<div class="needs-prep">
+<p>スプレッドシートのコピーを作ってからスマホで写真を送れるようになるまでの準備には30分〜1時間ほどかかります。</p>
+<p>パソコンの操作に自信がないときは、準備を始める前に有料の「初期設定サポート」を申し込めます。画面共有で販売元といっしょに準備を進めます。料金は11,000円（税込）です。本体を買った方が申し込めます。</p>
+</div>
 <div class="important">
 <h3>ご注意</h3>
 <ul>
@@ -429,17 +435,19 @@ table[data-kind="price"] td+td{margin-top:16px}
 <tbody>
 <tr><th scope="row">レシート整理シート</th><td data-label="料金"><span class="yen">21,780円</span><span class="tax">（税込／税別19,800円）</span></td><td data-label="内容">買い切りの本体です。ご自身のGoogleドライブにスプレッドシートのコピーを作って使います。1つのご購入で、ご本人の事業に使えます。ご家族など別の方が使うときは、別にお申し込みください。</td></tr>
 <tr><th scope="row">初期設定サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="内容">レシート整理シートの初期設定を画面共有で一緒に進めます。1回・60分までです。</td></tr>
-<tr><th scope="row">MF自動送信サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="内容">確認済みのレシートをマネーフォワード クラウド確定申告へ送るための「送るシート」を用意します。送る準備は画面共有で手伝います（1回・60分まで）。準備のあとは送るシートのメニューから、レシート1枚を1件の仕訳として送れます。ファイルを書き出して取り込む作業は要りません。マネーフォワード クラウド確定申告の有料プランが必要です。</td></tr>
-<tr><th scope="row">サポートセット（初期設定サポート＋MF自動送信サポート）</th><td data-label="料金"><span class="yen">16,500円</span><span class="tax">（税込／税別15,000円）</span></td><td data-label="内容">初期設定サポートとMF自動送信サポートのセットです。画面共有の手伝いはそれぞれ1回・60分までです。レシート整理シート（本体）は含みません。2つを別々に申し込むより税込で5,500円安くなります。</td></tr>
+<tr><th scope="row">MF・freee自動送信サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="内容">確認済みのレシートを、マネーフォワード クラウド確定申告かfreee会計へ直接送るための「送るシート」を用意します。送るシートはマネーフォワード用とfreee用の2つです。お使いの会計ソフトの方を購入者専用ページで開きます。送る準備は画面共有で手伝います（1回・60分まで）。準備のあとは送るシートのメニューから、レシート1枚を、マネーフォワードでは1件の仕訳として、freeeでは1件の取引として送れます。ファイルを書き出して取り込む作業は要りません。マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。</td></tr>
+<tr><th scope="row">サポートセット（初期設定サポート＋MF・freee自動送信サポート）</th><td data-label="料金"><span class="yen">16,500円</span><span class="tax">（税込／税別15,000円）</span></td><td data-label="内容">初期設定サポートとMF・freee自動送信サポートのセットです。画面共有の手伝いはそれぞれ1回・60分までです。レシート整理シート（本体）は含みません。2つを別々に申し込むより税込で5,500円安くなります。</td></tr>
 </tbody>
 </table>
 <h3>オプションについて</h3>
 <ul>
 <li>オプションは、本体を買った方が申し込めます。本体の支払いと同じメールアドレスで支払ってください（照合のためです）。違うメールアドレスで支払った場合は、販売元からご連絡し、本体の購入を確認します。確認できないときは、オプションの代金を全額返金します。</li>
-<li><strong>MF自動送信サポート</strong>にはマネーフォワード クラウド確定申告の有料プランが必要です。<br>マネーフォワードのサーバメンテナンス中はデータを送ることができません。</li>
+<li><strong>MF・freee自動送信サポート</strong>のうち、マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。<br>マネーフォワードのサーバメンテナンス中はデータを送ることができません。</li>
 <li><strong>マネーフォワード社が提供・認定したものではありません。</strong></li>
+<li><strong>freee株式会社が提供・認定したものではありません。</strong></li>
 <li>支払いはStripeでのクレジットカード一括払いのみです。</li>
-<li>読み取りに有料の枠を使う場合、Googleの料金は商品代とは別です。マネーフォワードの有料プランの料金も別です。</li>
+<li>読み取りに有料の枠を使う場合、Googleの料金は商品代とは別です。マネーフォワードの有料プランの料金も別です。freee会計の契約の料金も別です。</li>
+<li>freeeへ送る場合はfreeeの画面での設定と、その画面に出る規約への同意をご本人が行います。</li>
 </ul>
 </div></section>
 
@@ -452,7 +460,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <li><strong>シートのメニュー「はじめに」で準備する</strong><br>パソコンで読み取りの鍵を貼ります。写真を送るアプリを使えるようにして試しに1枚読み取ります。</li>
 <li><strong>普段はスマホで写真を送る</strong><br>困ったときはシートのメニュー「お問い合わせ」か購入者専用ページの「困ったとき」から質問できます。まず使い方をもとにした自動の答えが出ます。解決しないときはそこから販売元へ送れます。</li>
 </ol>
-<p>初期設定サポート・MF自動送信サポートは、お申し込みから3営業日以内に日程のご連絡をします。</p>
+<p>初期設定サポート・MF・freee自動送信サポートは、お申し込みから3営業日以内に日程のご連絡をします。</p>
 <p>準備や普段の操作手順は「使い方ガイド（はじめて編）」「使い方ガイド（毎日編）」にまとめています。購入後に購入者専用ページから開けます。</p>
 </div></section>
 
@@ -465,7 +473,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <details class="qa"><summary>Q. 経費になるかどうかを教えてもらえますか。</summary><div class="ans"><p>A. お答えできません。経費になるか・どの科目にするか・消費税の扱いなどは税務署や税理士へご相談ください。</p></div></details>
 <details class="qa"><summary>Q. 読み取りに料金はかかりますか。</summary><div class="ans"><p>A. 無料の枠で使えます。1日に読み取れる枚数には上限があります。上限の数はGoogleが決めており変わることがあります。上限に達した日は枠がもとに戻ったあとに残りを自動で読み取ります。有料の枠を使う場合はGoogleが定める料金がかかることがあり、お支払いはお客さまとGoogleの間で行われます。</p></div></details>
 <details class="qa"><summary>Q. 来年も同じシートで使えますか。</summary><div class="ans"><p>A. 使えます。年が変わったら、前の年の書き出しが終わってからシートの「設定」にある「対象の年」を書き換えます。</p></div></details>
-<details class="qa"><summary>Q. 返金はできますか。</summary><div class="ans"><p>A. 本体は、購入者専用ページで「コピー用リンクを開く」を押すと、返金の条件の画面が出ます。その画面で「開く」を押したあとは、コピーを作り終えていなくても返金できません。「開く」を押す前なら、期限なく返金します。<br>初期設定サポートは、お手伝いを始めたあとは返金できません。始める前なら全額返金します。<br>MF自動送信サポートは、「送るシートのコピー用リンクを開く」を押し、次の画面で「開く」を押したあとは返金できません。「開く」を押す前なら、期限なく全額返金します。<br>サポートセットは、初期設定サポートの手伝いを始める前で、送るシートの「開く」も押す前であれば、セット全額の16,500円（税込）を返金します。片方だけ受けて、もう片方を返金するときは、差額の5,500円（税込）を返金します。<br>返金条件の例外（表示と明らかに違うときや、マネーフォワードの条件で使えなかったときなど）と、返金のお申し出方法は、<a href="https://nekonote.help/legal/tokushoho/#refund" rel="noopener">特定商取引法に基づく表記の「返品・返金（重要）」</a>をご覧ください。お申し出は、お支払いに使ったメールアドレスからお送りください。</p></div></details>
+<details class="qa"><summary>Q. 返金はできますか。</summary><div class="ans"><p>A. 本体は、購入者専用ページで「コピー用リンクを開く」を押すと、返金の条件の画面が出ます。その画面で「開く」を押したあとは、コピーを作り終えていなくても返金できません。「開く」を押す前なら、期限なく返金します。<br>初期設定サポートは、お手伝いを始めたあとは返金できません。始める前なら全額返金します。<br>MF・freee自動送信サポートは、「送るシートのコピー用リンクを開く」を押し（マネーフォワード用・freee用のどちらか）、次の画面で「開く」を押したあとは返金できません。「開く」を押す前なら、期限なく全額返金します。<br>サポートセットは、初期設定サポートの手伝いを始める前で、送るシートの「開く」も押す前であれば、セット全額の16,500円（税込）を返金します。片方だけ受けて、もう片方を返金するときは、差額の5,500円（税込）を返金します。<br>返金条件の例外（表示と明らかに違うときや、会計ソフト側の条件で使えなかったときなど）と、返金のお申し出方法は、<a href="https://nekonote.help/legal/tokushoho/#refund" rel="noopener">特定商取引法に基づく表記の「返品・返金（重要）」</a>をご覧ください。お申し出は、お支払いに使ったメールアドレスからお送りください。</p></div></details>
 <details class="qa"><summary>Q. 買ったあとに設定を直すことはありますか。</summary><div class="ans"><p>A. Googleが読み取りのAIを新しいものに替えたときはシートの「設定」にあるAIの名前を書き換えます。そのときは販売元からメールで手順をお知らせします。</p></div></details>
 <details class="qa"><summary>Q. 写真を送るアプリはどこから開けますか。</summary><div class="ans"><p>A. アプリの公開時にご自身のGoogleアカウントへ届くメールのリンクから開けます。スマホのホーム画面に追加しておくと次からすぐ開けます。メールを消してしまったときはパソコンでシートのメニュー「写真を送るアプリを開く」を押します。続けて「スマホにメールでもう一度送る」を押すと同じメールが届きます。</p></div></details>
 </div>
@@ -477,10 +485,10 @@ table[data-kind="price"] td+td{margin-top:16px}
 <thead><tr><th>商品</th><th>料金</th><th>申し込み</th></tr></thead>
 <!-- APPLY:BEGIN -->
 <tbody>
-<tr><th scope="row">レシート整理シート</th><td data-label="料金"><span class="yen">21,780円</span><span class="tax">（税込／税別19,800円）</span></td><td data-label="申し込み"><span class="soon" id="buy-main">お申し込みの受付は、まだ始まっていません。</span></td></tr>
-<tr><th scope="row">初期設定サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="申し込み"><span class="soon" id="buy-setup">お申し込みの受付は、まだ始まっていません。</span><span class="note">本体を買った方だけ申し込めます。</span></td></tr>
-<tr><th scope="row">MF自動送信サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="申し込み"><span class="soon" id="buy-mf">お申し込みの受付は、まだ始まっていません。</span><span class="note">本体を買った方だけ申し込めます。マネーフォワード クラウド確定申告の有料プランが必要です。</span></td></tr>
-<tr><th scope="row">サポートセット（初期設定サポート＋MF自動送信サポート）</th><td data-label="料金"><span class="yen">16,500円</span><span class="tax">（税込／税別15,000円）</span></td><td data-label="申し込み"><span class="soon" id="buy-set">お申し込みの受付は、まだ始まっていません。</span><span class="note">本体を買った方だけ申し込めます。マネーフォワード クラウド確定申告の有料プランが必要です。</span></td></tr>
+<tr><th scope="row">レシート整理シート</th><td data-label="料金"><span class="yen">21,780円</span><span class="tax">（税込／税別19,800円）</span></td><td data-label="申し込み"><a class="btn" id="buy-main" href="https://buy.stripe.com/fZucN6a6O2x2g7H4npgjC00" rel="noopener">お申し込みへ進む</a></td></tr>
+<tr><th scope="row">初期設定サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="申し込み"><a class="btn" id="buy-setup" href="https://buy.stripe.com/00waEY4Mu8VqbRrf23gjC03" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。</span></td></tr>
+<tr><th scope="row">MF・freee自動送信サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="申し込み"><a class="btn" id="buy-mf" href="https://buy.stripe.com/4gM00ka6OefK1cNcTVgjC01" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。</span></td></tr>
+<tr><th scope="row">サポートセット（初期設定サポート＋MF・freee自動送信サポート）</th><td data-label="料金"><span class="yen">16,500円</span><span class="tax">（税込／税別15,000円）</span></td><td data-label="申し込み"><a class="btn" id="buy-set" href="https://buy.stripe.com/9B63cw4Mu6Nif3D1bdgjC02" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。</span></td></tr>
 </tbody>
 <!-- APPLY:END -->
 </table>
@@ -489,7 +497,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <ul>
 <li>本体：購入者専用ページで「コピー用リンクを開く」を押すと、返金の条件の画面が表示されます。その画面で「開く」を押したあとは返金できません。「開く」を押す前であれば、期限なく返金します。</li>
 <li>初期設定サポート：お手伝いを始めたあとは返金できません。始める前なら全額返金します。</li>
-<li>MF自動送信サポート：「送るシートのコピー用リンクを開く」を押し、次の画面で「開く」を押したあとは返金できません。「開く」を押す前なら期限なく全額返金します。</li>
+<li>MF・freee自動送信サポート：「送るシートのコピー用リンクを開く」を押し（マネーフォワード用・freee用のどちらか）、次の画面で「開く」を押したあとは返金できません。「開く」を押す前なら期限なく全額返金します。</li>
 <li>サポートセット：初期設定サポートの手伝いを始める前で、送るシートの「開く」も押す前であれば、セット全額の16,500円（税込）を返金します。片方だけ受けて、もう片方を返金するときは、差額の5,500円（税込）を返金します。</li>
 </ul>
 <p>例外とお申し出の方法は<a href="https://nekonote.help/legal/tokushoho/#refund" rel="noopener">特定商取引法に基づく表記の「返品・返金（重要）」</a>をご覧ください。</p>
