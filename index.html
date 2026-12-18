@@ -218,6 +218,9 @@ table[data-kind="price"] td+td{margin-top:16px}
 .demo-flag,.demo-flag td{background:#fde2c8;color:#26262a}
 .demo-check{margin:20px 0 0;font-weight:700}
 .demo-ai{margin:8px 0 20px;color:#a8a8cc}
+.trial-entry{margin:40px 0 0;padding:32px 0 0;border-top:1px solid #3a3a6a}
+.trial-entry h3{margin:0 0 16px}
+.trial-entry .cta{margin:20px 0 0}
 @media (min-width:601px){table[data-kind="price"] tbody{grid-template-columns:repeat(2,1fr)}.yen{font-size:40px}.mock .outs{grid-template-columns:1fr 1fr}}
 @media (min-width:601px){.demo-btns{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:760px}#demo-table th,#demo-table td:nth-child(1),#demo-table td:nth-child(3),#demo-table td:nth-child(4),#demo-table td:nth-child(5){white-space:nowrap}#demo-table th:nth-child(2),#demo-table td:nth-child(2){min-width:8em}#demo-table th:nth-child(6),#demo-table td:nth-child(6){min-width:12em}}
 @media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
@@ -235,7 +238,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <p class="lead">レシートがたまると会計ソフトに入れる前の整理に手間がかかります。<br>「レシート整理シート」を使うと、スマホで撮ったレシートの写真がご自身のGoogleドライブ内のスプレッドシートに集まります。写真の文字は自動で読み取られます。確認と書き出しもそのスプレッドシートで行えます。</p>
 <ul class="points">
 <li>会計ソフトの代わりではありません。取り込む前の整理に使います。</li>
-<li>写真もシートもご自身のGoogleドライブに保存されます。販売元が預かることはありません。ただし申込ページの「1枚お試し」で送った写真・PDFは読み取りのため販売元を通ります。販売元は保存しません。</li>
+<li>写真もシートもご自身のGoogleドライブに保存されます。販売元には届きません（お試しで送った写真を除きます）。</li>
 </ul>
 <p class="cta"><a class="btn" href="#apply">お申し込みへ</a></p>
 </div>
@@ -335,7 +338,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <input type="file" id="demo-file-camera" accept="image/*" capture="environment" hidden>
 <input type="file" id="demo-file-photo" accept="image/*" hidden>
 <input type="file" id="demo-file-pdf" accept="application/pdf" hidden>
-<p class="demo-note" data-demo-text="demo_own_note">お試しの写真・PDFは、読み取りのためGoogleのAIへ送られます。販売元は保存しません。詳しくは「<a href="/privacy/">プライバシーポリシー</a>」をご覧ください。お試しは、1つのブラウザで3回まで使えます。</p>
+<p class="demo-note" data-demo-text="demo_own_note">お試しの写真・PDFは、読み取りのためGoogleのAIへ送られます。この1枚お試しでは、販売元は写真・PDFを保存しません。詳しくは「<a href="/privacy/">プライバシーポリシー</a>」をご覧ください。お試しは、1つのブラウザで3回まで使えます。</p>
 <p class="demo-count" id="demo-count"></p>
 </div>
 <div id="demo-msg" class="demo-msg" role="status" aria-live="polite"></div>
@@ -382,8 +385,16 @@ table[data-kind="price"] td+td{margin-top:16px}
 <p data-demo-text="demo_alt_stationery">文具のレシートの見本画像。文具のヤマダ・2026年12月3日・クレジット・1,100円。</p>
 <p data-demo-text="demo_alt_pdf">PDFの領収書の見本画像。ネットの本屋 みほん堂・2026年12月5日・クレジット・お支払い済み・3,300円（書籍）。</p>
 </div>
-</div></section>
 <!-- DEMO:END -->
+<!-- TRIAL:BEGIN -->
+<div class="trial-entry">
+<h3 data-trial-text="lp_trial_title">本物で試すお試し（無料）</h3>
+<p data-trial-text="lp_trial_lead">レシートの写真を10枚まで送って、お試し用のシートに行が並ぶところまで試せます。</p>
+<p class="demo-note" data-trial-text="lp_trial_keep">写真とシートは販売元の Google ドライブに保存し、7日を過ぎた次の朝までに自動で消します。</p>
+<p class="cta"><a class="btn" href="/trial/" data-trial-text="lp_trial_btn">くわしく見る</a></p>
+</div>
+<!-- TRIAL:END -->
+</div></section>
 
 <section class="alt"><div class="in">
 <h2 id="flow" data-label="HOW IT WORKS">使う流れ</h2>
@@ -469,7 +480,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <div class="qalist">
 <details class="qa"><summary>Q. 会計ソフトを使っていなくても使えますか。</summary><div class="ans"><p>A. 使えます。「合計」シートで科目ごとの金額をまとめられます。申告書への書き方は国税庁の案内をご覧になるか、税務署・税理士へご確認ください。</p></div></details>
 <details class="qa"><summary>Q. 読み取りは正確ですか。</summary><div class="ans"><p>A. AIが読み取るため間違えることがあります。色の付いた行は画像と見比べてから「確認済み」にしてください。</p></div></details>
-<details class="qa"><summary>Q. レシートの写真は販売元に届きますか。</summary><div class="ans"><p>A. 届きません。写真とシートはご自身のGoogleドライブに保存されます。ただし申込ページの「1枚お試し」で送った写真・PDFは読み取りのため販売元を経由します。販売元は保存しません。<br>また、文字を読み取るため写真はGoogleのAIへ送られます。無料の枠での扱いは「必要なもの」の「ご注意」をご覧ください。</p></div></details>
+<details class="qa"><summary>Q. レシートの写真は販売元に届きますか。</summary><div class="ans"><p>A. 届きません。写真とシートはご自身のGoogleドライブに保存されます。お試しで送った写真だけは販売元に届きます。「1枚お試し」の写真は保存しません。「本物で試すお試し」の写真は、7日を過ぎた次の朝までに自動で消します。<br>また、文字を読み取るため写真はGoogleのAIへ送られます。無料の枠での扱いは「必要なもの」の「ご注意」をご覧ください。</p></div></details>
 <details class="qa"><summary>Q. 経費になるかどうかを教えてもらえますか。</summary><div class="ans"><p>A. お答えできません。経費になるか・どの科目にするか・消費税の扱いなどは税務署や税理士へご相談ください。</p></div></details>
 <details class="qa"><summary>Q. 読み取りに料金はかかりますか。</summary><div class="ans"><p>A. 無料の枠で使えます。1日に読み取れる枚数には上限があります。上限の数はGoogleが決めており変わることがあります。上限に達した日は枠がもとに戻ったあとに残りを自動で読み取ります。有料の枠を使う場合はGoogleが定める料金がかかることがあり、お支払いはお客さまとGoogleの間で行われます。</p></div></details>
 <details class="qa"><summary>Q. 来年も同じシートで使えますか。</summary><div class="ans"><p>A. 使えます。年が変わったら、前の年の書き出しが終わってからシートの「設定」にある「対象の年」を書き換えます。</p></div></details>
