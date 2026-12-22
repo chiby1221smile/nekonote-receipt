@@ -53,6 +53,9 @@ main>section.alt{background:#111128}
 .points li{position:relative;margin:0 0 10px;padding-left:24px}
 .points li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:8px;border-radius:50%;background:#f5b800}
 .cta{margin:0}
+.cta-sub{max-width:360px;margin:8px 0 0;text-align:center}
+.cta-sub a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+@media (max-width:600px){#first h1{font-size:min(34px,calc((100vw - 40px) / 14.2))}}
 .stage{position:relative}
 .win{overflow:hidden;border:1px solid #3a3a6a;border-radius:12px;background:#fff;box-shadow:0 20px 48px rgba(0,0,0,.45)}
 .win-bar{display:flex;align-items:center;gap:7px;height:30px;padding:0 12px;background:#d9dadf}
@@ -234,13 +237,14 @@ table[data-kind="price"] td+td{margin-top:16px}
 <main>
 <section id="first"><div class="in"><div class="hero-grid">
 <div class="hero-text">
-<h1>スマホで撮ったレシートを自動で読み取り、<span class="hl">会計ソフトに取り込むファイル</span>まで作れます</h1>
-<p class="lead">レシートがたまると会計ソフトに入れる前の整理に手間がかかります。<br>「レシート整理シート」を使うと、スマホで撮ったレシートの写真がご自身のGoogleドライブ内のスプレッドシートに集まります。写真の文字は自動で読み取られます。確認と書き出しもそのスプレッドシートで行えます。</p>
+<h1>レシートは、撮って送るだけ。<br><span class="hl">その場で仕分けなくていい。</span></h1>
+<p class="lead">日付・店名・金額と科目の候補を自動で読み取り、スプレッドシートの表に並べます。<br>確認はあとでまとめてできます。会計ソフト（マネーフォワード・freee・弥生）に取り込むファイルも作れます。</p>
 <ul class="points">
 <li>会計ソフトの代わりではありません。取り込む前の整理に使います。</li>
 <li>写真もシートもご自身のGoogleドライブに保存されます。販売元には届きません（お試しで送った写真を除きます）。</li>
 </ul>
-<p class="cta"><a class="btn" href="#apply">お申し込みへ</a></p>
+<p class="cta"><a class="btn" href="/trial/">無料で試す（登録なし）</a></p>
+<p class="cta-sub"><a href="#price">料金・お申し込み</a></p>
 </div>
 <div class="stage" aria-hidden="true">
 <div class="win"><div class="win-bar"><i></i><i></i><i></i></div>
