@@ -56,17 +56,9 @@ main>section.alt{background:#111128}
 .cta-sub{max-width:360px;margin:8px 0 0;text-align:center}
 .cta-sub a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
 @media (max-width:600px){#first h1{font-size:min(34px,calc((100vw - 40px) / 14.2))}}
-.stage{position:relative}
-.win{overflow:hidden;border:1px solid #3a3a6a;border-radius:12px;background:#fff;box-shadow:0 20px 48px rgba(0,0,0,.45)}
-.win-bar{display:flex;align-items:center;gap:7px;height:30px;padding:0 12px;background:#d9dadf}
-.win-bar i{display:block;width:11px;height:11px;border-radius:50%;background:#9ea1a9}
-.win img{width:100%;height:192px;object-fit:cover;object-position:right center}
-.phone{position:relative;width:220px;max-width:100%;margin:-40px auto 0;overflow:hidden;border:10px solid #050506;border-radius:36px;background:#050506;box-shadow:0 0 0 1px #3a3a6a,0 24px 48px rgba(0,0,0,.5)}
-.phone img{width:100%}
 h2[data-label]::before,h3[data-label]::before{content:attr(data-label);display:block;margin:0 0 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:600;letter-spacing:.12em;color:#f5b800}
-.rows{list-style:none;display:grid;gap:16px;margin:0;padding:0;counter-reset:row}
-.rows li{margin:0;padding:24px 24px 26px;border:1px solid #3a3a6a;border-radius:14px;background:#12122a;font-size:18px;font-weight:700;line-height:1.6;counter-increment:row}
-.rows li::before{content:counter(row,decimal-leading-zero);display:block;margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;font-weight:600;line-height:1.4;color:#f5b800}
+.rows{list-style:none;display:grid;gap:16px;margin:0;padding:0}
+.rows li{margin:0;padding:24px 24px 26px;border:1px solid #3a3a6a;border-radius:14px;background:#12122a;font-size:18px;font-weight:700;line-height:1.6}
 .notfit{margin-top:40px;padding:24px 28px;border:1px solid #3a3a6a;border-radius:12px;color:#a8a8cc}
 .notfit h3{margin:0 0 12px;color:#f3f2ee}
 .notfit ul{list-style:none;margin:0;padding:0}
@@ -74,19 +66,14 @@ h2[data-label]::before,h3[data-label]::before{content:attr(data-label);display:b
 .notfit li::before{content:"\00d7";position:absolute;left:0;color:#a8a8cc;font-weight:800}
 .needs strong,.timeline strong{display:block;margin-bottom:6px;font-size:20px;color:#f3f2ee}
 .needs strong+br,.timeline strong+br{display:none}
-.feats{margin:0}
+.feats{margin:56px 0 0}
 .feat{display:grid;gap:32px;margin-top:56px;padding-top:56px;border-top:1px solid #3a3a6a}
 .feat:first-child{margin-top:0;padding-top:0;border-top:0}
 .feat-text h3{margin:0 0 16px;font-size:clamp(24px,3.4vw,32px);font-weight:800;line-height:1.4}
 .feat-text p{color:#a8a8cc}
 .feat-text p:last-child{margin-bottom:0}
-.flowbox{display:grid;gap:40px;align-items:center}
-.flow4{list-style:none;margin:0;padding:0}
-.flow4>li{margin:0}
-.flow4>li:not(.arr){display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;padding:16px 18px;border:1px solid #3a3a6a;border-radius:14px;background:#12122a;color:#f3f2ee}
-.flow4 .arr{padding:4px 0;color:#f5b800;font-weight:800;line-height:1.5;text-align:center}
+.feat-text .when{margin:0 0 14px;color:#f5b800}
 .when{display:block;width:fit-content;max-width:100%;margin:0 0 6px;padding:0 10px;border:1px solid #f5b800;border-radius:999px;color:#f5b800;font-weight:800;line-height:1.7}
-.flowtext p{color:#a8a8cc}
 .needs{list-style:none;display:grid;gap:0 56px;margin:0 0 40px;padding:0}
 .needs strong{position:relative;padding-left:20px}
 .needs strong::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:8px;border-radius:50%;background:#f5b800}
@@ -104,6 +91,9 @@ table[data-kind="price"] tr{display:flex;flex-direction:column;padding:28px 24px
 table[data-kind="price"] th,table[data-kind="price"] td{display:block;padding:0;border:0;text-align:left;color:#a8a8cc}
 table[data-kind="price"] th{margin-bottom:14px;font-size:20px;font-weight:800;line-height:1.5;color:#f3f2ee}
 table[data-kind="price"] td+td{margin-top:16px}
+.btn.sub{background:transparent;border:1px solid #f5b800;color:#f5b800;box-shadow:none}
+table[data-kind="price"] tr.main{border:2px solid #f5b800}
+table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 .yen{display:block;font-size:32px;font-weight:900;line-height:1.3;color:#f3f2ee}
 .tax{display:block;font-size:16px;color:#a8a8cc}
 .soon{display:block;padding:16px;border:2px dashed #4a4a7a;border-radius:12px;background:transparent;color:#9a9ac0;font-weight:700;text-align:center}
@@ -186,23 +176,6 @@ table[data-kind="price"] td+td{margin-top:16px}
 .mock .fc{padding:18px;border-radius:12px;background:#1a1a3a;color:#f3f2ee;font-size:13px}
 .mock .fc svg{display:block;margin:0 0 8px}
 .mock .fc b{display:block;margin:0 0 10px;font-size:14px;font-weight:800}
-.mock.m-dev{position:relative;flex:none;width:76px}
-.mock .scr{width:76px;height:48px;padding:4px;border:3px solid #c9cbd3;border-radius:4px;background:#fff}
-.mock .scr i{display:block;height:6px;border-bottom:1px solid #e4e6ec}
-.mock .scr .hd{background:#d9dadf;border-bottom:0}
-.mock .scr .k1{position:relative}
-.mock .scr .k1::after{content:"";position:absolute;top:0;right:0;bottom:0;width:50%;border:1.5px solid #f5b800}
-.mock .scr .f3{position:relative;background:#fde2c8}
-.mock .scr .f3::before{content:"";position:absolute;left:1px;top:0;width:5px;height:5px;background:#2e9e5b}
-.mock .base{width:88px;height:5px;margin:0 -6px;border-radius:0 0 4px 4px;background:#c9cbd3}
-.mock .doc{position:absolute;right:-9px;bottom:6px;width:18px;height:22px;border:1px solid #9ea1a9;background:#fff}
-.mock .doc::after{content:"";position:absolute;top:0;right:0;width:6px;height:6px;border-left:1px solid #9ea1a9;border-bottom:1px solid #9ea1a9;background:#d9dadf}
-.mock .sp{width:34px;height:60px;margin:0 auto;padding:4px 0;overflow:hidden;border:3px solid #050506;border-radius:7px;outline:1px solid #3a3a6a;background:#f4f5f9}
-.mock .sp i{display:block}
-.mock .sp .t{width:14px;height:3px;margin:0 0 5px 3px;background:#d9dadf}
-.mock .sp .b{width:22px;height:7px;margin:0 auto 5px;border-radius:2px;background:#1f5fbf}
-.mock .sp .c{height:22px;margin:0 3px;border-radius:2px;background:#fff}
-.mock .sp .c::before,.mock .sp .c::after{content:"";display:block;height:2px;margin:5px 3px 0;background:#e4e6ec}
 .foot{background:#06060f;border-top:1px solid #3a3a6a;color:#a8a8cc;font-size:13px}
 .foot-in{display:flex;flex-direction:column;gap:12px;max-width:1000px;margin:0 auto;padding:24px 20px}
 .foot p{margin:0}
@@ -212,20 +185,22 @@ table[data-kind="price"] td+td{margin-top:16px}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot a{display:inline-flex;align-items:center;min-height:32px;color:#a8a8cc}
 .toc a{display:flex;align-items:center;min-height:44px}
-.movie{display:block;width:100%;max-width:480px;height:auto;margin:32px auto 0;border-radius:16px;background:#060614}
+.movie{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:16px;background:#060614}
+.hero-movie p{margin:12px 0 0;color:#a8a8cc;text-align:center}
+.hero-movie span{display:inline-block}
 .demo-note{margin:16px 0 0;color:#a8a8cc}
-.trial-entry{margin:40px 0 0;padding:32px 0 0;border-top:1px solid #3a3a6a}
-.trial-entry h3{margin:0 0 16px}
+.trial-entry{margin:72px 0 0;padding:32px 24px;border:2px solid #f5b800;border-radius:16px;background:#1a1a3a}
+.trial-entry h3{margin:0 0 16px;font-size:clamp(22px,3vw,28px)}
 .trial-entry .cta{margin:20px 0 0}
-@media (min-width:601px){table[data-kind="price"] tbody{grid-template-columns:repeat(2,1fr)}.yen{font-size:40px}}
+@media (min-width:601px){table[data-kind="price"] tbody{grid-template-columns:repeat(2,1fr)}table[data-kind="price"] tr.main,table[data-kind="price"] tr.wide{grid-column:1/-1}.yen{font-size:40px}}
 @media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
-@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}h1{font-size:clamp(34px,5vw,56px)}.phone{width:240px;margin:-40px 0 0 24px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:96px;padding-top:96px}.feat:nth-of-type(even) .mock{order:-1}.flowbox{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}}
+@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}h1{font-size:clamp(34px,5vw,56px)}.movie{max-width:400px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}}
 @media (max-width:600px){.stack thead{display:none}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#a8a8cc}table[data-kind="price"] td[data-label]::before{display:none}}
-@media (max-width:359px){.flow4>li:not(.arr){grid-template-columns:1fr;gap:10px}}
+@media (max-width:359px){.top{padding:0 12px}.top-btn{padding:0 12px}}
 </style>
 </head>
 <body>
-<header class="top"><p class="brand">レシート整理シート</p><div class="top-r"><nav aria-label="ページ内の節"><a href="#features">できること</a><a href="#flow">使う流れ</a><a href="#price">料金</a><a href="#faq">よくある質問</a></nav><a class="top-btn" href="#apply">お申し込みへ</a></div></header>
+<header class="top"><p class="brand">レシート整理シート</p><div class="top-r"><nav aria-label="ページ内の節"><a href="#flow">使う流れ</a><a href="#needs">必要なもの</a><a href="#faq">よくある質問</a><a href="#price">料金</a></nav><a class="top-btn" href="#apply">お申し込みへ</a></div></header>
 <main>
 <section id="first"><div class="in"><div class="hero-grid">
 <div class="hero-text">
@@ -238,39 +213,22 @@ table[data-kind="price"] td+td{margin-top:16px}
 <p class="cta"><a class="btn" href="/trial/">無料で試す（登録なし）</a></p>
 <p class="cta-sub"><a href="#price">料金・お申し込み</a></p>
 </div>
-<div class="stage" aria-hidden="true">
-<div class="win"><div class="win-bar"><i></i><i></i><i></i></div>
-<img src="/img/sheet.png" width="955" height="192" alt="">
+<!-- MOVIE:BEGIN -->
+<div class="hero-movie">
+<video class="movie" src="/movie/ugoki_20261223.mp4" poster="/img/movie_poster.png" width="1080" height="1350" controls playsinline preload="metadata" aria-label="レシートを撮ってから会計ソフト用のファイルを作るまでの動画"></video>
+<p><span>押すと再生します。</span><span>約50秒・声つきの動画です。</span></p>
 </div>
-<div class="phone">
-<img src="/img/app.png" width="378" height="605" alt="">
-</div>
-</div>
+<!-- MOVIE:END -->
 </div></div></section>
 
 <section class="alt"><div class="in">
-<h2 id="audience" data-label="FOR YOU">こんな方に</h2>
-<ul class="rows">
-<li>個人事業主でレシートや領収書が毎月たまっている方</li>
-<li>マネーフォワード・freee・弥生に取り込む前の準備に時間がかかっている方</li>
-<li>会計ソフトを使わず科目ごとの合計をシートで出したい方</li>
-<li>医療費の領収書を家族ぶんまとめて集計している方</li>
-</ul>
-<div class="notfit">
-<h3>向いていない方</h3>
-<ul>
-<li>会計ソフトの代わりに帳簿そのものを付けたい方</li>
-<li>経費になるかなど税金の判断を任せたい方（販売元ではお答えできません）</li>
-</ul>
-</div>
-</div></section>
-
-<section><div class="in">
-<h2 id="features" data-label="FEATURES">できること</h2>
+<h2 id="flow" data-label="HOW IT WORKS">使う流れ</h2>
+<p class="lead">はじめに1回だけ、パソコンで準備をします（30分〜1時間ほど）。そのあとは次の順で使います。</p>
 <div class="feats">
 <div class="feat">
 <div class="feat-text">
-<h3 data-label="FEATURE 01 — SEND">スマホで撮って送る</h3>
+<p class="when">毎日・スマホ</p>
+<h3>スマホで撮って送る</h3>
 <p>写真を送るアプリでレシートを撮って送ります。スマホに入っている写真やPDFも選べます。パソコンからも、写真やPDFを選んで送れます。1枚の写真にはレシートを3枚まで写せます。</p>
 </div>
 <div class="mock m-send" aria-hidden="true">
@@ -281,7 +239,8 @@ table[data-kind="price"] td+td{margin-top:16px}
 </div>
 <div class="feat">
 <div class="feat-text">
-<h3 data-label="FEATURE 02 — READ">自動で読み取って並べる</h3>
+<p class="when">自動</p>
+<h3>自動で読み取って並べる</h3>
 <p>送った写真から日付・店名・金額が自動で読み取られます。科目の候補と一緒にシートに1行ずつ並びます。</p>
 <p>確認が必要な行には色が付きます。<span class="note step-note">※AIが読み取るため間違えることもあります。</span></p>
 </div>
@@ -296,7 +255,8 @@ table[data-kind="price"] td+td{margin-top:16px}
 </div>
 <div class="feat">
 <div class="feat-text">
-<h3 data-label="FEATURE 03 — EXPORT">確認して書き出す</h3>
+<p class="when">ふだんと申告の前・パソコン</p>
+<h3>確認して書き出す</h3>
 <p>色の付いた行は画像と見比べて「確認済み」にします。色の付いていない行も画像と見比べておくと安心です。色の付いていない行はそのまま書き出せます。書き出すと、会計ソフトに取り込むファイルができます。</p>
 <p>会計ソフトを使っていない方は「合計」シートで科目ごとの金額をまとめられます。</p>
 </div>
@@ -316,7 +276,8 @@ table[data-kind="price"] td+td{margin-top:16px}
 </div>
 <div class="feat">
 <div class="feat-text">
-<h3 data-label="FEATURE 04 — MEDICAL">医療費を分けて合計する</h3>
+<p class="when">医療費の領収書がある方</p>
+<h3>医療費を分けて合計する</h3>
 <p>医療費のレシートを経費と分けて、人と病院・薬局ごとに合計できます。合計は国税庁の医療費集計フォームの形で書き出せます。控除額の計算は含みません。</p>
 </div>
 <div class="mock m-med" aria-hidden="true">
@@ -331,50 +292,41 @@ table[data-kind="price"] td+td{margin-top:16px}
 </div><!--/mock-->
 </div>
 </div>
-</div></section>
-
-<!-- MOVIE:BEGIN -->
-<section id="movie-section"><div class="in">
-<h2 id="movie" data-label="MOVIE">実際の動きを見る</h2>
-<p class="lead">押すと再生します。約50秒・声つきの動画です。</p>
-<video class="movie" src="/movie/ugoki_20261223.mp4" poster="/img/movie_poster.png" width="1080" height="1350" controls playsinline preload="metadata" aria-label="レシートを撮ってから会計ソフト用のファイルを作るまでの動画"></video>
-<!-- MOVIE:END -->
 <!-- TRIAL:BEGIN -->
 <div class="trial-entry">
 <h3 data-trial-text="lp_trial_title">本物で試すお試し（無料）</h3>
 <p data-trial-text="lp_trial_lead">レシートの写真を10枚まで送って、お試し用のシートに行が並ぶところまで試せます。</p>
 <p class="demo-note" data-trial-text="lp_trial_keep">写真とシートは販売元の Google ドライブに保存し、7日を過ぎた次の朝までに自動で消します。</p>
-<p class="cta"><a class="btn" href="/trial/" data-trial-text="lp_trial_btn">くわしく見る</a></p>
+<p class="cta"><a class="btn" href="/trial/" data-trial-text="lp_trial_btn">無料で試す（登録なし）</a></p>
 </div>
 <!-- TRIAL:END -->
 </div></section>
 
-<section class="alt"><div class="in">
-<h2 id="flow" data-label="HOW IT WORKS">使う流れ</h2>
-<div class="flowbox">
-<ol class="flow4">
-<li><div class="mock m-dev" aria-hidden="true"><div class="scr"><i class="hd"></i><i></i><i class="k1"></i><i></i><i></i></div><div class="base"></div></div><!--/mock--><div><span class="when">最初に1回・パソコン</span>読み取りの鍵を作って貼るなどの準備をする</div></li>
-<li class="arr">↓</li>
-<li><div class="mock m-dev" aria-hidden="true"><div class="sp"><i class="t"></i><i class="b"></i><i class="c"></i></div></div><!--/mock--><div><span class="when">毎日・スマホ</span>レシートの写真を撮って送る</div></li>
-<li class="arr">↓ 自動で読み取られます</li>
-<li><div class="mock m-dev" aria-hidden="true"><div class="scr"><i class="hd"></i><i></i><i></i><i class="f3"></i><i></i></div><div class="base"></div></div><!--/mock--><div><span class="when">ふだん・パソコン</span>色の付いた行を画像と見比べて「確認済み」にする（色の付いていない行も画像と見比べておくと安心です）</div></li>
-<li class="arr">↓</li>
-<li><div class="mock m-dev" aria-hidden="true"><div class="scr"><i class="hd"></i><i></i><i></i><i></i><i></i></div><div class="base"></div><span class="doc"></span></div><!--/mock--><div><span class="when">申告の前・パソコン</span>ファイルを書き出す／「合計」シートで集計する</div></li>
-</ol>
-<div class="flowtext">
-<p>毎日やることはスマホでの写真送信です。読み取りは自動で進みます。<br>書き出しはレシートがたまったときや申告の前にまとめて行えます。</p>
-</div>
+<section><div class="in">
+<h2 id="audience" data-label="FOR YOU">こんな方に</h2>
+<ul class="rows">
+<li>個人事業主でレシートや領収書が毎月たまっている方</li>
+<li>マネーフォワード・freee・弥生に取り込む前の準備に時間がかかっている方</li>
+<li>会計ソフトを使わず科目ごとの合計をシートで出したい方</li>
+<li>医療費の領収書を家族ぶんまとめて集計している方</li>
+</ul>
+<div class="notfit">
+<h3>向いていない方</h3>
+<ul>
+<li>会計ソフトの代わりに帳簿そのものを付けたい方</li>
+<li>経費になるかなど税金の判断を任せたい方（販売元ではお答えできません）</li>
+</ul>
 </div>
 </div></section>
 
-<section><div class="in">
+<section class="alt"><div class="in">
 <h2 id="needs" data-label="WHAT YOU NEED">必要なもの</h2>
 <ul class="needs">
 <li><strong>Googleアカウント（1つ）</strong><br>パソコンとスマホで同じGoogleアカウントを使います。シートと写真はこのアカウントのGoogleドライブに保存されます。そのためドライブに空きが必要です。</li>
 <li><strong>パソコン</strong><br>初期設定・内容の確認・書き出しに使います。スマホだけでは使えません。</li>
 <li><strong>スマホ</strong><br>写真の送信に使います。ストアからアプリを入れる必要はありません。届いたメールのリンクからブラウザで開きます。ブラウザではパソコンと同じGoogleアカウントにログインしておきます。</li>
 <li><strong>読み取りの鍵</strong><br>Googleのページでご自身が作成してシートに貼り付けます。無料の枠で使えます。1日に読み取れる枚数には上限があります。まとめて送ると読み取りが何日かに分かれることがあります。</li>
-<li><strong>会計ソフト（なくても使えます）</strong><br>マネーフォワード クラウド確定申告・freee・弥生（やよいの青色申告 オンライン）に取り込むファイルを作れます。会計ソフトを使わない方も、このシートだけで使えます。<br>オプション「MF・freee自動送信サポート」を使う場合、マネーフォワードへ送るにはマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送るにはfreee会計の契約とパソコンでの設定が必要です。ご自身のfreeeの画面でシートとつなぐ設定をします（画面共有で手伝います）。</li>
+<li><strong>会計ソフト（なくても使えます）</strong><br>マネーフォワード クラウド確定申告・freee・弥生（やよいの青色申告 オンライン）に取り込むファイルを作れます。会計ソフトを使わない方も、このシートだけで使えます。</li>
 </ul>
 <div class="needs-prep">
 <p>スプレッドシートのコピーを作ってからスマホで写真を送れるようになるまでの準備には30分〜1時間ほどかかります。</p>
@@ -392,29 +344,6 @@ table[data-kind="price"] td+td{margin-top:16px}
 </div>
 </div></section>
 
-<section class="alt"><div class="in">
-<h2 id="price" data-label="PRICING">料金とオプション</h2>
-<table class="stack" data-kind="price">
-<thead><tr><th>商品</th><th>料金</th><th>内容</th></tr></thead>
-<tbody>
-<tr><th scope="row">レシート整理シート</th><td data-label="料金"><span class="yen">21,780円</span><span class="tax">（税込／税別19,800円）</span></td><td data-label="内容">買い切りの本体です。ご自身のGoogleドライブにスプレッドシートのコピーを作って使います。1つのご購入で、ご本人の事業に使えます。ご家族など別の方が使うときは、別にお申し込みください。</td></tr>
-<tr><th scope="row">初期設定サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="内容">レシート整理シートの初期設定を画面共有で一緒に進めます。1回・60分までです。</td></tr>
-<tr><th scope="row">MF・freee自動送信サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="内容">確認済みのレシートを、マネーフォワード クラウド確定申告かfreee会計へ直接送るための「送るシート」を用意します。送るシートはマネーフォワード用とfreee用の2つです。お使いの会計ソフトの方を購入者専用ページで開きます。送る準備は画面共有で手伝います（1回・60分まで）。準備のあとは送るシートのメニューから、レシート1枚を、マネーフォワードでは1件の仕訳として、freeeでは1件の取引として送れます。ファイルを書き出して取り込む作業は要りません。マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。</td></tr>
-<tr><th scope="row">サポートセット（初期設定サポート＋MF・freee自動送信サポート）</th><td data-label="料金"><span class="yen">16,500円</span><span class="tax">（税込／税別15,000円）</span></td><td data-label="内容">初期設定サポートとMF・freee自動送信サポートのセットです。画面共有の手伝いはそれぞれ1回・60分までです。レシート整理シート（本体）は含みません。2つを別々に申し込むより税込で5,500円安くなります。</td></tr>
-</tbody>
-</table>
-<h3>オプションについて</h3>
-<ul>
-<li>オプションは、本体を買った方が申し込めます。本体の支払いと同じメールアドレスで支払ってください（照合のためです）。違うメールアドレスで支払った場合は、販売元からご連絡し、本体の購入を確認します。確認できないときは、オプションの代金を全額返金します。</li>
-<li><strong>MF・freee自動送信サポート</strong>のうち、マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。<br>マネーフォワードのサーバメンテナンス中はデータを送ることができません。</li>
-<li><strong>マネーフォワード社が提供・認定したものではありません。</strong></li>
-<li><strong>freee株式会社が提供・認定したものではありません。</strong></li>
-<li>支払いはStripeでのクレジットカード一括払いのみです。</li>
-<li>読み取りに有料の枠を使う場合、Googleの料金は商品代とは別です。マネーフォワードの有料プランの料金も別です。freee会計の契約の料金も別です。</li>
-<li>freeeへ送る場合はfreeeの画面での設定と、その画面に出る規約への同意をご本人が行います。</li>
-</ul>
-</div></section>
-
 <section><div class="in">
 <h2 id="after" data-label="AFTER PURCHASE">購入後の流れ</h2>
 <ol class="timeline">
@@ -428,7 +357,7 @@ table[data-kind="price"] td+td{margin-top:16px}
 <p>準備や普段の操作手順は「使い方ガイド（はじめて編）」「使い方ガイド（毎日編）」にまとめています。購入後に購入者専用ページから開けます。</p>
 </div></section>
 
-<section><div class="in">
+<section class="alt"><div class="in">
 <h2 id="faq" data-label="FAQ">よくある質問</h2>
 <div class="qalist">
 <details class="qa"><summary>Q. 会計ソフトを使っていなくても使えますか。</summary><div class="ans"><p>A. 使えます。「合計」シートで科目ごとの金額をまとめられます。申告書への書き方は国税庁の案内をご覧になるか、税務署・税理士へご確認ください。</p></div></details>
@@ -437,25 +366,34 @@ table[data-kind="price"] td+td{margin-top:16px}
 <details class="qa"><summary>Q. 経費になるかどうかを教えてもらえますか。</summary><div class="ans"><p>A. お答えできません。経費になるか・どの科目にするか・消費税の扱いなどは税務署や税理士へご相談ください。</p></div></details>
 <details class="qa"><summary>Q. 読み取りに料金はかかりますか。</summary><div class="ans"><p>A. 無料の枠で使えます。1日に読み取れる枚数には上限があります。上限の数はGoogleが決めており変わることがあります。上限に達した日は枠がもとに戻ったあとに残りを自動で読み取ります。有料の枠を使う場合はGoogleが定める料金がかかることがあり、お支払いはお客さまとGoogleの間で行われます。</p></div></details>
 <details class="qa"><summary>Q. 来年も同じシートで使えますか。</summary><div class="ans"><p>A. 使えます。年が変わったら、前の年の書き出しが終わってからシートの「設定」にある「対象の年」を書き換えます。</p></div></details>
-<details class="qa"><summary>Q. 返金はできますか。</summary><div class="ans"><p>A. 本体は、購入者専用ページで「コピー用リンクを開く」を押すと、返金の条件の画面が出ます。その画面で「開く」を押したあとは、コピーを作り終えていなくても返金できません。「開く」を押す前なら、期限なく返金します。<br>初期設定サポートは、お手伝いを始めたあとは返金できません。始める前なら全額返金します。<br>MF・freee自動送信サポートは、「送るシートのコピー用リンクを開く」を押し（マネーフォワード用・freee用のどちらか）、次の画面で「開く」を押したあとは返金できません。「開く」を押す前なら、期限なく全額返金します。<br>サポートセットは、初期設定サポートの手伝いを始める前で、送るシートの「開く」も押す前であれば、セット全額の16,500円（税込）を返金します。片方だけ受けて、もう片方を返金するときは、差額の5,500円（税込）を返金します。<br>返金条件の例外（表示と明らかに違うときや、会計ソフト側の条件で使えなかったときなど）と、返金のお申し出方法は、<a href="https://nekonote.help/legal/tokushoho/#refund" rel="noopener">特定商取引法に基づく表記の「返品・返金（重要）」</a>をご覧ください。お申し出は、お支払いに使ったメールアドレスからお送りください。</p></div></details>
+<details class="qa"><summary>Q. 返金はできますか。</summary><div class="ans"><p>A. 条件があります。下の「料金と申し込み」にある<a href="#refund">「返金について」</a>をご覧ください。</p></div></details>
 <details class="qa"><summary>Q. 買ったあとに設定を直すことはありますか。</summary><div class="ans"><p>A. Googleが読み取りのAIを新しいものに替えたときはシートの「設定」にあるAIの名前を書き換えます。そのときは販売元からメールで手順をお知らせします。</p></div></details>
 <details class="qa"><summary>Q. 写真を送るアプリはどこから開けますか。</summary><div class="ans"><p>A. アプリの公開時にご自身のGoogleアカウントへ届くメールのリンクから開けます。スマホのホーム画面に追加しておくと次からすぐ開けます。メールを消してしまったときはパソコンでシートのメニュー「写真を送るアプリを開く」を押します。続けて「スマホにメールでもう一度送る」を押すと同じメールが届きます。</p></div></details>
 </div>
 </div></section>
 
-<section><div class="in">
-<h2 id="apply" data-label="APPLY">申し込み</h2>
+<section id="apply"><div class="in">
+<h2 id="price" data-label="PRICING">料金と申し込み</h2>
 <table class="stack" data-kind="price">
-<thead><tr><th>商品</th><th>料金</th><th>申し込み</th></tr></thead>
+<thead><tr><th>商品</th><th>料金</th><th>内容</th><th>申し込み</th></tr></thead>
 <!-- APPLY:BEGIN -->
 <tbody>
-<tr><th scope="row">レシート整理シート</th><td data-label="料金"><span class="yen">21,780円</span><span class="tax">（税込／税別19,800円）</span></td><td data-label="申し込み"><a class="btn" id="buy-main" href="https://buy.stripe.com/fZucN6a6O2x2g7H4npgjC00" rel="noopener">お申し込みへ進む</a></td></tr>
-<tr><th scope="row">初期設定サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="申し込み"><a class="btn" id="buy-setup" href="https://buy.stripe.com/00waEY4Mu8VqbRrf23gjC03" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。</span></td></tr>
-<tr><th scope="row">MF・freee自動送信サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="申し込み"><a class="btn" id="buy-mf" href="https://buy.stripe.com/4gM00ka6OefK1cNcTVgjC01" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。</span></td></tr>
-<tr><th scope="row">サポートセット（初期設定サポート＋MF・freee自動送信サポート）</th><td data-label="料金"><span class="yen">16,500円</span><span class="tax">（税込／税別15,000円）</span></td><td data-label="申し込み"><a class="btn" id="buy-set" href="https://buy.stripe.com/9B63cw4Mu6Nif3D1bdgjC02" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。</span></td></tr>
+<tr class="main"><th scope="row">レシート整理シート</th><td data-label="料金"><span class="yen">21,780円</span><span class="tax">（税込／税別19,800円）</span></td><td data-label="内容">買い切りの本体です。ご自身のGoogleドライブにスプレッドシートのコピーを作って使います。1つのご購入で、ご本人の事業に使えます。ご家族など別の方が使うときは、別にお申し込みください。</td><td data-label="申し込み"><a class="btn" id="buy-main" href="https://buy.stripe.com/fZucN6a6O2x2g7H4npgjC00" rel="noopener">お申し込みへ進む</a></td></tr>
+<tr><th scope="row">初期設定サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="内容">レシート整理シートの初期設定を画面共有で一緒に進めます。1回・60分までです。</td><td data-label="申し込み"><a class="btn sub" id="buy-setup" href="https://buy.stripe.com/00waEY4Mu8VqbRrf23gjC03" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。</span></td></tr>
+<tr><th scope="row">MF・freee自動送信サポート</th><td data-label="料金"><span class="yen">11,000円</span><span class="tax">（税込／税別10,000円）</span></td><td data-label="内容">確認済みのレシートを、マネーフォワード クラウド確定申告かfreee会計へ直接送るための「送るシート」を用意します。送るシートはマネーフォワード用とfreee用の2つです。お使いの会計ソフトの方を購入者専用ページで開きます。送る準備は画面共有で手伝います（1回・60分まで）。準備のあとは送るシートのメニューから、レシート1枚を、マネーフォワードでは1件の仕訳として、freeeでは1件の取引として送れます。ファイルを書き出して取り込む作業は要りません。マネーフォワードへ送る場合はマネーフォワード クラウド確定申告の有料プランが必要です。freeeへ送る場合はfreee会計の契約が必要です。</td><td data-label="申し込み"><a class="btn sub" id="buy-mf" href="https://buy.stripe.com/4gM00ka6OefK1cNcTVgjC01" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。</span></td></tr>
+<tr class="wide"><th scope="row">サポートセット（初期設定サポート＋MF・freee自動送信サポート）</th><td data-label="料金"><span class="yen">16,500円</span><span class="tax">（税込／税別15,000円）</span></td><td data-label="内容">初期設定サポートとMF・freee自動送信サポートのセットです。画面共有の手伝いはそれぞれ1回・60分までです。レシート整理シート（本体）は含みません。2つを別々に申し込むより税込で5,500円安くなります。</td><td data-label="申し込み"><a class="btn sub" id="buy-set" href="https://buy.stripe.com/9B63cw4Mu6Nif3D1bdgjC02" rel="noopener">お申し込みへ進む</a><span class="note">本体を買った方だけ申し込めます。マネーフォワード・freeeの契約の条件は「MF・freee自動送信サポート」と同じです。</span></td></tr>
 </tbody>
 <!-- APPLY:END -->
 </table>
+<h3>オプションについて</h3>
+<ul>
+<li>オプションは、本体を買った方が申し込めます。本体の支払いと同じメールアドレスで支払ってください（照合のためです）。違うメールアドレスで支払った場合は、販売元からご連絡し、本体の購入を確認します。確認できないときは、オプションの代金を全額返金します。</li>
+<li>マネーフォワードのサーバメンテナンス中はデータを送ることができません。</li>
+<li><strong>マネーフォワード社が提供・認定したものではありません。</strong></li>
+<li><strong>freee株式会社が提供・認定したものではありません。</strong></li>
+<li>読み取りに有料の枠を使う場合、Googleの料金は商品代とは別です。マネーフォワードの有料プランの料金も別です。freee会計の契約の料金も別です。</li>
+<li>freeeへ送る場合はfreeeの画面での設定と、その画面に出る規約への同意をご本人が行います。</li>
+</ul>
 <div class="refund-note">
 <h3 id="refund">返金について</h3>
 <ul>
@@ -470,7 +408,6 @@ table[data-kind="price"] td+td{margin-top:16px}
 <li>お申し込みの前に<a href="https://receipt.nekonote.help/terms/" rel="noopener">利用規約</a>と<a href="https://nekonote.help/legal/tokushoho/" rel="noopener">特定商取引法に基づく表記</a>をお読みください。</li>
 <li>ご購入いただいた方は利用規約に同意したものとします。</li>
 <li>お支払いは申し込み時のクレジットカード一括払いのみです。</li>
-<li>オプションを申し込むときは本体と同じメールアドレスでお支払いください。</li>
 <li>購入前のご質問は<a href="https://nekonote.help/legal/tokushoho/" rel="noopener">特定商取引法に基づく表記</a>のページにあるメールアドレスへお送りください。返信の目安は3営業日です。</li>
 </ul>
 </div></section>
