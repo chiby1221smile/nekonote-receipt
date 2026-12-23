@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>データで届いた領収書の残し方｜レシート整理シート</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;
+    color:#1f2328;line-height:1.85;background:#fff;font-size:16px;
+    padding:36px 24px 72px;max-width:1000px;margin-inline:auto;
+  }
+  h1{font-size:26px;color:#fff;background:#4a6572;padding:20px 22px;border-radius:8px;line-height:1.5}
+  .sub{color:#5b6270;font-size:15px;margin:10px 0 28px}
+  h2{font-size:21px;margin:48px 0 14px;padding:0 0 8px;border-bottom:3px solid #4a6572}
+  h3{font-size:17px;margin:24px 0 8px}
+  p{margin-bottom:12px}
+  ul,ol{padding-left:26px;margin-bottom:14px}
+  li{margin-bottom:8px}
+
+  .lead{background:#f5f7f8;border:1px solid #cfd8dc;border-radius:8px;padding:16px 20px;margin:20px 0}
+  .lead b{display:block;margin-bottom:6px}
+  .big{background:#4a6572;color:#fff;border-radius:8px;padding:16px 20px;margin:26px 0;font-size:16px}
+  .big b{font-size:18px;display:block;margin-bottom:4px}
+  .big a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .ng{color:#c0392b;font-weight:700}
+  .scr{color:#c0392b;font-weight:700}
+  .note{background:#fff8e1;padding:11px 15px;font-size:15px;margin-top:12px}
+  .note b{color:#b26a00}
+
+  table.t{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 18px}
+  table.t th,table.t td{border:1px solid #d7dbe0;padding:9px 11px;text-align:left;vertical-align:top}
+  table.t th{background:#f4f6f8;font-weight:700;white-space:nowrap}
+  table.t td.c{font-weight:700;background:#fafafa;white-space:nowrap}
+
+  .flow{margin-top:22px}
+  .step{position:relative;padding:0 0 38px 58px}
+  .step::before{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:2px;background:#dfe4e8}
+  .step:last-child{padding-bottom:8px}
+  .step:last-child::before{display:none}
+  .step-n{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#e53935;color:#fff;font-size:19px;font-weight:700}
+  .step-h{font-size:20px;font-weight:700;line-height:1.5;padding-top:4px;margin-bottom:12px}
+  .do{list-style:none;padding:0;margin:0 0 14px;counter-reset:d}
+  .do>li{counter-increment:d;position:relative;padding-left:30px;margin-bottom:12px}
+  .do>li::before{content:counter(d) ".";position:absolute;left:4px;top:0;font-weight:700;color:#4a6572}
+  .name{display:block;width:fit-content;max-width:100%;background:#f1f4f6;border-radius:6px;padding:7px 14px;margin:6px 0 2px;font-weight:700;overflow-wrap:anywhere}
+  .btn{display:inline-block;background:#4a6572;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:9px 18px;margin:0 0 2px}
+  .step .note p{margin-bottom:4px}
+  .step .note p:last-child{margin-bottom:0}
+  .items{background:#f1f4f6;border-radius:6px;padding:14px 18px 14px 40px;margin:0;columns:2;column-gap:36px}
+  .items li{margin-bottom:4px;break-inside:avoid}
+
+  .qa{border:1px solid #d7dbe0;border-radius:8px;padding:12px 16px;margin:12px 0}
+  .qa .q{font-weight:700;margin-bottom:6px}
+  .qa .a p{margin-bottom:4px}
+
+  .foot{margin-top:56px;padding-top:18px;border-top:1px solid #ddd;font-size:14px;color:#5b6270}
+  .foot li{margin-bottom:6px}
+
+  @media (max-width:860px){
+    body{font-size:15px;padding:24px 16px 56px}
+    h1{font-size:22px}
+    .step{padding-left:48px}
+    .step-n{width:34px;height:34px;font-size:17px}
+    .step::before{left:16px;top:38px}
+    .step-h{font-size:18px;padding-top:3px}
+    .items{columns:1}
+    table.t th,table.t td{white-space:normal;word-break:break-all}
+    table.t th{white-space:normal}
+    table.t td.c{white-space:normal}
+  }
+  @media print{
+    body{padding:0;font-size:13px}
+    h2{page-break-after:avoid}
+    .step,table.t,.qa{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<h1>データで届いた領収書の残し方</h1>
+<p class="sub">ご購入いただいた方へ／ネコノテ／2026年12月</p>
+
+<p>電子帳簿保存法という法律で、データで届いた領収書は、データのまま残すことになっています。このページは、その残し方の案内です。国税庁が個人事業主向けに示しているやり方をもとにしています。お金をかけずに、Googleドライブとパソコンでできます。</p>
+
+<div class="big">
+  <b>紙の領収書を捨てられるようになる案内ではありません。</b>
+  紙でもらった領収書は、これまでどおり残してください。このページは、データで届いた領収書だけが対象です。
+</div>
+
+<h2>1. どの領収書のことか</h2>
+
+<p>手元の領収書が次のどれに当たるかを見てください。</p>
+
+<table class="t">
+  <tr><th>領収書の形</th><th>残すもの</th></tr>
+  <tr><td>紙でもらったもの</td><td>紙の原本を保管してください。このページの作業は要りません。</td></tr>
+  <tr><td>メールに付いていたPDF</td><td>そのPDFを残してください。</td></tr>
+  <tr><td>サイトからダウンロードしたもの</td><td>そのファイルを残してください。</td></tr>
+  <tr><td>画面に出るだけのもの</td><td>画面をスクリーンショット（画面の写真）で残してください。</td></tr>
+  <tr><td>メールの本文に金額などが書いてあるもの</td><td>そのメールを残してください。PDFにして残してもかまいません。</td></tr>
+</table>
+
+<p>請求書も同じです。</p>
+
+<div class="note"><b>注意：</b>サイトで見られる領収書も、見られなくなることがあります。ダウンロードして残してください。</div>
+
+<h2>2. やること</h2>
+
+<div class="flow">
+<div class="step">
+  <span class="step-n">1</span>
+  <div class="step-h">Googleドライブに年ごとのフォルダを作る</div>
+  <ol class="do">
+    <li>Googleドライブで、新しいフォルダを作ります。名前には年を入れてください。<span class="name">データで届いた領収書_2026年</span></li>
+    <li>届いたデータを、そのフォルダに入れます。中身は変えずに入れてください。</li>
+  </ol>
+  <div class="note">
+    <p>写真を送るアプリで送ったものは、画像が小さくなっています。元のデータも、このフォルダへ入れてください。</p>
+    <p>レシート整理シートが使うフォルダの中には作らないでください。</p>
+  </div>
+</div>
+<div class="step">
+  <span class="step-n">2</span>
+  <div class="step-h">規程のひな形を1枚用意する</div>
+  <p>規程は「入れたデータを勝手に直したり消したりしない」と決めておく文書です。</p>
+  <ol class="do">
+    <li><a class="btn" href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/0021006-031.htm">国税庁のページを開く</a></li>
+    <li>次の名前のひな形をダウンロードします。<span class="name">電子取引データの訂正及び削除の防止に関する事務処理規程（個人事業者の例）</span></li>
+    <li>いちばん下の「令和○年○月○日」の○に、このやり方を始める日を入れます。</li>
+    <li>手順1のフォルダと同じ場所に置きます。年が変わっても、同じ規程を使えます。</li>
+  </ol>
+</div>
+<div class="step">
+  <span class="step-n">3</span>
+  <div class="step-h">規程のとおりに続ける</div>
+  <p>入れたデータは、直さない・消さないのが基本です。</p>
+  <p>やむを得ず直す・消すときは、「取引情報訂正・削除申請書」という題の紙かファイルを作り、次の8つを書いて残します。</p>
+  <ol class="items">
+    <li>申請日</li><li>取引伝票番号</li><li>取引件名</li><li>取引先名</li>
+    <li>訂正・削除日付</li><li>訂正・削除内容</li><li>訂正・削除理由</li><li>処理担当者名</li>
+  </ol>
+</div>
+<div class="step">
+  <span class="step-n">4</span>
+  <div class="step-h">税務署の人に求められたら渡せるようにする</div>
+  <p>次の3つができるようにしておきます。</p>
+  <ol class="do">
+    <li>データのコピーを渡す</li>
+    <li>データをパソコンの画面で見せる</li>
+    <li>印刷する。プリンターが無いときは、近くの有料プリンターで速やかに出せれば大丈夫です。</li>
+  </ol>
+</div>
+<div class="step">
+  <span class="step-n">5</span>
+  <div class="step-h">2年前の売上が5,000万円を超える方だけ</div>
+  <p>ファイル名に、日付・取引先・金額を入れます。<span class="name">20260131_○○商店_11000</span></p>
+  <p>それ以外の方は、この手順は飛ばして大丈夫です。2年前にまだ事業を始めていなかった方も、この手順は要りません。</p>
+</div>
+</div>
+
+<h2>3. よくあるご質問</h2>
+
+<div class="qa">
+  <div class="q">Q. 印刷して紙で残すだけではだめですか？</div>
+  <div class="a"><p>だめです。届いたデータは、データのまま残してください。印刷した紙だけでは足りません。</p></div>
+</div>
+
+<div class="qa">
+  <div class="q">Q. まだ準備ができていないときは、どうすればいいですか？</div>
+  <div class="a">
+    <p>準備が間に合わない事情があるときは、データを消さずに残してください。税務署の人に求められたら、いまの状況とこれからの見通しを説明し、データのコピーと印刷した紙の両方を渡せるようにしておきます。</p>
+    <p>税務署長が事情を認めたときは、準備が整うまで、ほかの細かい条件は求められません。準備ができるのにしていない場合は、対象になりません。</p>
+    <p>事前の申請は要りません。準備ができたら、規程どおりのやり方に切り替えてください。</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="q">Q. 何年残しておけばいいですか？</div>
+  <div class="a"><p>青色申告の方は原則7年、白色申告の方は5年です。白色申告でも、消費税を納めている方は7年残してください。どちらか迷うときは、7年残しておけば足ります。</p><p>数えるのは、受け取った年の翌年3月15日の次の日からです。2026年に受け取った領収書なら、2034年3月15日まで残せば7年です。</p></div>
+</div>
+
+<div class="qa">
+  <div class="q">Q. 紙の領収書を撮って、紙を捨てたいです。</div>
+  <div class="a"><p>このシートでは、その方法には対応していません。紙を撮って保存する方法は、対応している会計ソフトなどの案内で確かめてください。</p></div>
+</div>
+
+<div class="foot">
+  <ul>
+    <li>この案内は、国税庁「電子帳簿保存法一問一答（電子取引関係）令和8年7月版」をもとにまとめたものです。<br><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/pdf/0026007-006_06.pdf">https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/pdf/0026007-006_06.pdf</a></li>
+    <li>2026年12月時点の内容です。</li>
+    <li>ご自身の場合にどうなるかは、税務署か税理士にご確認ください。</li>
+    <li>販売元は、税金の判断（経費になるかなど）には答えられません。</li>
+  </ul>
+</div>
+
+</body>
+</html>
