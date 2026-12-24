@@ -1,6 +1,6 @@
 'use strict';
 
-var decodeText, parseDelimited, findMonthHeader, readTable, estimateProfit, findMarks;
+var decodeText, parseDelimited, findMonthHeader, readTable, readPasted, estimateProfit, findMarks;
 
 (function () {
   var MAX_PASTE_ROWS = 2000;
@@ -561,6 +561,111 @@ var decodeText, parseDelimited, findMonthHeader, readTable, estimateProfit, find
       senju: senju
     };
   };
+  // 会計ソフトの画面からコピーした表を、「名前＋月ごとの金額」の行に並べ直す。
+  // 画面からコピーすると、名前と金額が別の行に分かれる（マネーフォワード）、
+  // 1マスずつ別の行になる（freee）、見出しの行だけ1列ずれる（弥生）。
+  // 金額の数が見出しの列の数と合わない行が1つでもあれば、読み違えないように null を返す。
+  function reflowPasted(text) {
+    var tokens = [];
+    var lines = String(text).split(/\r\n|\r|\n/);
+    for (var li = 0; li < lines.length; li++) {
+      var parts = lines[li].split('\t');
+      for (var pi = 0; pi < parts.length; pi++) {
+        if (normText(parts[pi]) !== '') tokens.push({ text: parts[pi].trim(), line: li });
+      }
+    }
+
+    var start = -1;
+    var count = 0;
+    for (var i = 0; i < tokens.length && count < 12; i++) {
+      var first = parseMonthCell(tokens[i].text, false);
+      if (!first) continue;
+      var n = 1;
+      while (i + n < tokens.length) {
+        var nx = parseMonthCell(tokens[i + n].text, false);
+        if (!nx || nx.month !== first.month + n) break;
+        n++;
+      }
+      if (n >= 2 && n > count) { start = i; count = n; }
+      i += n - 1;
+    }
+    if (start < 0) return null;
+
+    var pos = start + count;
+    while (pos < tokens.length && /^(?:決算整理|合計|期間累計|期間残高)$/.test(normText(tokens[pos].text))) pos++;
+    var head = tokens.slice(start, pos).map(function (t) { return t.text; });
+
+    function isAmount(t) {
+      return /^[−－ー―‐–-]$/.test(t) || (/[0-9０-９]/.test(t) && parseAmountCell(t).ok);
+    }
+
+    var found = [];
+    var names = [];
+    while (pos < tokens.length) {
+      if (!isAmount(tokens[pos].text)) {
+        names.push(tokens[pos]);
+        pos++;
+        continue;
+      }
+      var amounts = [];
+      var amountLine = tokens[pos].line;
+      while (pos < tokens.length && isAmount(tokens[pos].text)) {
+        amounts.push(tokens[pos].text);
+        pos++;
+      }
+      if (names.length === 0 || amounts.length !== head.length) return null;
+      var own = names.pop();
+      for (var h = 0; h < names.length; h++) found.push({ name: names[h].text, amounts: null });
+      names = [];
+      found.push({ name: own.text, amounts: amounts, sameLine: own.line === amountLine });
+      if (/^\[?(?:控除前の?)?所得金額\]?$/.test(normText(own.text))) break;
+    }
+
+    function indexOfName(name) {
+      for (var f = 0; f < found.length; f++) {
+        if (found[f].amounts && normText(found[f].name) === name) return f;
+      }
+      return -1;
+    }
+    var blanks = head.map(function () { return ''; });
+    var costsAt = indexOfName('経費合計');
+    if (costsAt < 0) {
+      return [[''].concat(head)].concat(found.map(function (r) {
+        return [r.name].concat(r.amounts || blanks);
+      }));
+    }
+
+    // マネーフォワード：ファイルと同じ「区分・勘定科目・補助科目」の3列にそろえる。
+    // 補助科目を開いた画面では、勘定科目は名前だけの行、補助科目は名前と金額が同じ行になる
+    var itemsFrom = indexOfName('売上総利益') + 1;
+    var hasSplit = false;
+    for (var s1 = itemsFrom; s1 < costsAt; s1++) {
+      if (found[s1].amounts && !found[s1].sameLine) hasSplit = true;
+    }
+    var out = [['', '', ''].concat(head)];
+    for (var r1 = 0; r1 < found.length; r1++) {
+      var rec = found[r1];
+      if (itemsFrom > 0 && r1 === itemsFrom) out.push(['経費', '', ''].concat(blanks));
+      if (!rec.amounts) continue;
+      if (itemsFrom > 0 && r1 >= itemsFrom && r1 < costsAt) {
+        var isSub = hasSplit && rec.sameLine;
+        out.push(['', isSub ? '' : rec.name, isSub ? rec.name : ''].concat(rec.amounts));
+      } else {
+        out.push([rec.name, '', ''].concat(rec.amounts));
+      }
+    }
+    return out;
+  }
+
+  readPasted = function readPasted(text) {
+    var direct = readTable(parseDelimited(text), false);
+    if (direct.ok || (direct.code !== 'no_months' && direct.code !== 'wrong_table')) return direct;
+    var rows = reflowPasted(text);
+    if (!rows) return direct;
+    var again = readTable(rows, false);
+    return (again.ok || again.code === 'empty_table') ? again : direct;
+  };
+
   estimateProfit = function estimateProfit(table, today, months) {
     var hasYear = table && table.year !== null && table.year !== undefined;
     var limit = (today && hasYear && table.year >= today.y) ? Math.max(1, today.m - 1) : 12;
@@ -713,6 +818,7 @@ if (typeof module !== 'undefined') {
     parseDelimited: parseDelimited,
     findMonthHeader: findMonthHeader,
     readTable: readTable,
+    readPasted: readPasted,
     estimateProfit: estimateProfit,
     findMarks: findMarks
   };

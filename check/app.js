@@ -1440,8 +1440,7 @@ function onPaste() {
     return;
   }
   try {
-    var rows = parseDelimited(raw);
-    var res = readTable(rows, false);
+    var res = readPasted(raw);
     if (seq !== readSeq) return;
     handleParsedTable(res);
   } catch (err) {
