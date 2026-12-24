@@ -475,6 +475,11 @@ var PORTAL_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 var PORTAL_CHECK_PASS_STORAGE = 'nekonote_receipt_check_pass';
 var PORTAL_CHECK_PASS_MS = 30 * 24 * 60 * 60 * 1000;
 var PORTAL_CACHE_MAX_CHARS = 2000000;
+// まだ送れていない利用の記録（開いた画面・エラーの記号と時刻だけ。お名前・合鍵・入力した文は入れない）
+var PORTAL_USE_STORAGE = 'nekonote_receipt_use_queue';
+var PORTAL_USE_MAX = 20;
+var PORTAL_USE_WAIT_MS = 1500;
+var PORTAL_USE_JS_ERROR_MAX = 5;
 var PORTAL_TITLE_NAME_MAX = 40;
 var PORTAL_SOURCE_BUTTON_MAX = 5;
 var PORTAL_DEFAULT_MENU = ['copy', 'guide', 'faq', 'help', 'mf'];
@@ -507,6 +512,7 @@ var portalState = {
   sectionsLoaded: false,
   currentView: 'loading',
   guideMode: 'list',
+  guideSectionId: '',
   guideReturnView: '',
   lastAnswerLoaded: false,
   hasShownAnswerInHelp: false,
@@ -524,6 +530,8 @@ var portalState = {
   isOpeningMfCopy: false,
   copyTarget: 'mf'
 };
+
+var portalUse = { last: '', timer: null, leaving: false, jsErrors: 0 };
 
 var HTTPS_SCHEME = 'https:' + '/' + '/';
 
@@ -543,7 +551,7 @@ function isPortalApiReady_() {
 }
 
 // 裏（GAS の入口）へ1回送る。成功は onOk(result)、それ以外は onFail({reason})。再試行はしない
-function portalRun(fn, args, onOk, onFail) {
+function sendPortalRequest(fn, args, onOk, onFail) {
   if (!isPortalApiReady_()) {
     setTimeout(function() {
       onFail({ reason: 'not_ready' });
@@ -566,6 +574,7 @@ function portalRun(fn, args, onOk, onFail) {
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ fn: fn, args: args }),
     credentials: 'omit',
+    keepalive: fn === 'recordPortalUse',
     signal: controller.signal
   }).then(function(res) {
     return res.json();
@@ -580,6 +589,85 @@ function portalRun(fn, args, onOk, onFail) {
     clearTimeout(timerId);
     onFail({ reason: timedOut ? 'timeout' : 'network' });
   });
+}
+
+// 画面が使う入口。失敗したときは、利用の記録にも残す
+function portalRun(fn, args, onOk, onFail) {
+  sendPortalRequest(fn, args, function(result) {
+    if (result && result.ok === false && typeof result.reasonKey === 'string') notePortalError(fn, result.reasonKey);
+    onOk(result);
+  }, function(failInfo) {
+    notePortalError(fn, failInfo.reason);
+    onFail(failInfo);
+  });
+}
+
+function readPortalUseQueue() {
+  try {
+    var list = JSON.parse(readPortalStorage(PORTAL_USE_STORAGE) || '[]');
+    return Array.isArray(list) ? list : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writePortalUseQueue(list) {
+  if (list.length === 0) {
+    removePortalStorage(PORTAL_USE_STORAGE);
+    return;
+  }
+  writePortalStorage(PORTAL_USE_STORAGE, JSON.stringify(list.slice(-PORTAL_USE_MAX)));
+}
+
+// だれの記録か分からないとき（リンクなしで開いた人）は残さない
+function addPortalUse(ev) {
+  var key = portalState.activeKey || portalState.openKey;
+  if (!key) return;
+  ev.a = Date.now();
+  ev.p = portalKeyFingerprint(key);
+  writePortalUseQueue(readPortalUseQueue().concat([ev]));
+  if (portalUse.timer !== null) return;
+  portalUse.timer = setTimeout(function() {
+    portalUse.timer = null;
+    flushPortalUse();
+  }, PORTAL_USE_WAIT_MS);
+}
+
+function notePortalOpen(screen, itemId) {
+  var mark = screen + '|' + (itemId || '');
+  if (portalUse.last === mark) return;
+  portalUse.last = mark;
+  addPortalUse({ k: 'o', s: screen, i: itemId || '' });
+}
+
+function notePortalError(fn, reason) {
+  // ページを離れたために切れた通信は、エラーに数えない
+  if (portalUse.leaving) return;
+  addPortalUse({ k: 'e', s: portalState.currentView, f: fn, r: String(reason) });
+}
+
+// 取っておいた分をまとめて送る。送れなかったら戻しておき、次に何か起きたときに送り直す
+function flushPortalUse() {
+  var key = portalState.activeKey || portalState.openKey;
+  if (!key) return;
+  // 同じブラウザで別の人のリンクを開いたとき、前の人の分を混ぜない（合わない分は捨てる）
+  var mark = portalKeyFingerprint(key);
+  var list = readPortalUseQueue().filter(function(ev) { return ev && ev.p === mark; });
+  writePortalUseQueue([]);
+  if (list.length === 0) return;
+  var putBack = function() { writePortalUseQueue(list.concat(readPortalUseQueue())); };
+  sendPortalRequest('recordPortalUse', [key, JSON.stringify({ m: isPortalPhoneOrTablet() ? 'sp' : 'pc', e: list })], function(res) {
+    if (res && res.ok === false && (res.reasonKey === 'busy' || res.reasonKey === 'error')) putBack();
+  }, putBack);
+}
+
+function handlePortalScriptError(err, fileName, lineNo) {
+  // ブラウザに入れた拡張機能などのエラーは数えない
+  if (fileName && String(fileName).indexOf(window.location.origin) !== 0) return;
+  portalUse.jsErrors++;
+  if (portalUse.jsErrors > PORTAL_USE_JS_ERROR_MAX) return;
+  var name = String((err && err.name) || 'Error').replace(/[^A-Za-z0-9]/g, '').slice(0, 40) || 'Error';
+  notePortalError('js', name + (lineNo ? '_' + lineNo : ''));
 }
 
 function formatPortalUiLabel(labelKey, vars) {
@@ -722,6 +810,8 @@ function writePortalCheckPass() {
 function openPortalCheckPage() {
   if (!portalState.buyerReady) return;
   writePortalCheckPass();
+  notePortalOpen('check');
+  flushPortalUse();
   window.location.href = '/check/';
 }
 
@@ -729,6 +819,7 @@ function openPortalCheckPage() {
 function clearPortalBuyerData() {
   removePortalStorage(PORTAL_KEY_STORAGE);
   removePortalStorage(PORTAL_CHECK_PASS_STORAGE);
+  removePortalStorage(PORTAL_USE_STORAGE);
   portalState.buyerReady = false;
   portalState.sectionsFromCache = false;
   var raw = readPortalStorage(PORTAL_CACHE_STORAGE);
@@ -801,6 +892,11 @@ function switchPortalView(viewName) {
     portalState.firstBoxPending = false;
   }
   portalState.currentView = viewName;
+  if (viewName === 'guide' && portalState.guideMode === 'detail') {
+    notePortalOpen('section', portalState.guideSectionId);
+  } else if (viewName !== 'loading' && viewName !== 'preparing' && viewName !== 'login') {
+    notePortalOpen(viewName);
+  }
   document.body.setAttribute('data-view', viewName);
   var viewMap = {
     loading: 'view-loading',
@@ -1065,6 +1161,8 @@ function handlePortalAppMenuClick() {
 }
 
 function openPortalAppUrl(url) {
+  notePortalOpen('app');
+  flushPortalUse();
   window.location.href = url;
 }
 
@@ -1197,8 +1295,8 @@ var PORTAL_GUIDE_GROUPS = [
 ];
 
 var GUIDE_BOOK_LINKS = [
-  { labelKey: 'guide_book_hajimete', href: '/guide/hajimete/' },
-  { labelKey: 'guide_book_mainichi', href: '/guide/mainichi/' }
+  { labelKey: 'guide_book_hajimete', href: '/guide/hajimete/', use: 'book_hajimete' },
+  { labelKey: 'guide_book_mainichi', href: '/guide/mainichi/', use: 'book_mainichi' }
 ];
 
 function renderPortalGuideBookLinks() {
@@ -1210,6 +1308,7 @@ function renderPortalGuideBookLinks() {
     linkEl.className = 'book link-guide-book';
     linkEl.href = GUIDE_BOOK_LINKS[k].href;
     linkEl.textContent = formatPortalUiLabel(GUIDE_BOOK_LINKS[k].labelKey);
+    linkEl.addEventListener('click', notePortalOpen.bind(null, GUIDE_BOOK_LINKS[k].use, ''));
     boxEl.appendChild(linkEl);
   }
 }
@@ -1376,6 +1475,7 @@ function showSection(sectionId) {
     }
 
     portalState.guideMode = 'detail';
+    portalState.guideSectionId = targetId;
     var listWrap = document.getElementById('guide-list-wrap');
     var detailWrap = document.getElementById('guide-detail-wrap');
     var headEl = document.getElementById('guide-detail-heading');
@@ -3069,6 +3169,7 @@ function applyOpenPortalResult(res, candidateKey, usedCache) {
       showPortalPreparingView(false);
       return;
     }
+    notePortalError('getPublicInfo', info.reasonKey || 'error');
     applyOpenPortalFailure(candidateKey, usedCache);
     return;
   }
@@ -3077,6 +3178,7 @@ function applyOpenPortalResult(res, candidateKey, usedCache) {
   var enterIsOk = Boolean(enterRes) && enterRes.status === 'ok';
   if (enterRes && !enterIsOk && enterRes.reasonKey === 'error') {
     // 裏側の一時的な失敗。合鍵は消さない
+    notePortalError('enter', 'error');
     applyOpenPortalFailure(candidateKey, usedCache);
     return;
   }
@@ -3301,6 +3403,20 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 
 window.addEventListener('resize', applyMobileScale);
+
+window.addEventListener('error', function(ev) {
+  if (ev && ev.error) handlePortalScriptError(ev.error, ev.filename, ev.lineno);
+});
+window.addEventListener('unhandledrejection', function(ev) {
+  handlePortalScriptError(ev && ev.reason, '', 0);
+});
+window.addEventListener('pagehide', function() {
+  portalUse.leaving = true;
+  flushPortalUse();
+});
+window.addEventListener('pageshow', function() {
+  portalUse.leaving = false;
+});
 </script>
 </body>
 </html>
