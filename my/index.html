@@ -142,11 +142,17 @@ body[data-view=guide] .portal-heading,body[data-view=faq] .portal-heading,body[d
 .ai-badge{display:inline-block;margin:0 0 10px;padding:0 10px;border:1px solid #1c2f6b;border-radius:4px;font-size:14px;font-weight:700}
 
 /* ログイン */
-.login-grid{display:grid;gap:56px}
+.login-grid{display:grid;gap:28px;max-width:560px}
 .login-box{padding:24px 20px 26px;border-radius:8px;background:#fff;box-shadow:0 3px 14px rgba(28,47,107,.18)}
 .login-box .status-box:not(.status-ok):not(.status-err){margin:20px 0 0;padding:0;border:0;background:none;color:#555c73;font-size:15px}
 body[data-view=login],body[data-view=home]{--band:210px}
-body[data-view=login] .sub-heading{font-size:24px;margin-bottom:16px}
+.login-faq>button{position:relative;display:block;width:100%;margin:0;min-height:56px;padding:14px 44px 14px 0;border:0;border-top:1px solid #ccd2e2;border-bottom:1px solid #ccd2e2;border-radius:0;background:none;color:#1c2f6b;font:inherit;font-size:17px;font-weight:800;line-height:1.6;text-align:left;cursor:pointer}
+.login-faq>button::after{content:"+";position:absolute;right:6px;top:6px;font-size:30px;font-weight:400;line-height:1.4}
+.login-faq>button[aria-expanded=true]::after{content:"\2212"}
+.login-faq #login-faq-container{padding:4px 0 0 14px}
+.login-faq .fold:first-child{border-top:0}
+.login-faq .fold>summary{font-size:16px}
+.login-faq .quiet{margin:20px 0 0 14px}
 
 .portal-footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding:20px max(20px,calc((100% - 1000px)/2)) 28px;background:#fff;border-top:1px solid #e3e5ee}
 .footer-link{display:inline-flex;align-items:center;min-height:44px;color:#555c73;font-size:15px;text-decoration:none}
@@ -163,7 +169,6 @@ body[data-view=login] .sub-heading{font-size:24px;margin-bottom:16px}
   body[data-view=home] #home-first-box{grid-column:1;grid-row:2}
   body[data-view=home] #home-receipt{grid-column:2;grid-row:1/span 3}
   .paper{padding:32px 32px 42px}
-  .login-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
   .books{grid-template-columns:1fr 1fr}
   body:not([data-view=home]):not([data-view=login]) .portal-main{padding-top:28px}
 }
@@ -209,10 +214,12 @@ body[data-view=login] .sub-heading{font-size:24px;margin-bottom:16px}
         <div id="login-reply-box" class="status-box status-ok" hidden></div>
         <div id="login-device-note" class="status-box"></div>
       </section>
-      <section>
-        <h2 id="login-faq-heading" class="sub-heading"></h2>
-        <div id="login-faq-container"></div>
-        <div id="login-latest-ai" class="quiet" hidden></div>
+      <section class="login-faq">
+        <button id="login-faq-heading" type="button" aria-expanded="false" aria-controls="login-faq-body"></button>
+        <div id="login-faq-body" hidden>
+          <div id="login-faq-container"></div>
+          <div id="login-latest-ai" class="quiet" hidden></div>
+        </div>
       </section>
     </div>
   </div>
@@ -415,7 +422,9 @@ var UI_LABELS = {
   copy_go: 'コピーの画面へ進む',
   copy_fail: 'コピー用リンクを開けませんでした。少し時間をおいて、もう一度押してください',
   login_email_ph: 'ご購入時のメールアドレス',
-  login_send: 'ボタン付きのメールを送る',
+  login_send: '専用ページを開くメールを送る',
+  login_title: '{name}に入る',
+  login_faq: 'よくある質問を見る',
   latest_ai: '最新の読み取りのAIの名前：{name}',
   guide_checked: '最後に確かめた日：{date}',
   guide_book_lead: '画面の写真つきで、はじめから順に読みたい方はこちら。',
@@ -947,7 +956,7 @@ function renderPortalFaqList(containerEl, withAuth, targetViewName) {
   }
 }
 
-// 見出し：この回の結果が届いてお名前があれば「{お名前}様専用ページ」。それ以外は呼び名の値。<title> は常に呼び名の値
+// 見出し：この回の結果が届いてお名前があれば「{お名前}様専用ページ」。入る前の画面は「{呼び名}に入る」。それ以外は呼び名の値。<title> は常に呼び名の値
 function renderPortalHeading() {
   var titleEl = document.getElementById('portal-title');
   var info = portalState.publicInfo;
@@ -961,6 +970,8 @@ function renderPortalHeading() {
       ? nameChars.slice(0, PORTAL_TITLE_NAME_MAX).join('') + '…'
       : nameChars.join('');
     headingText = formatPortalUiLabel('title_logged_in', { name: shownName });
+  } else if (portalName && portalState.currentView === 'login' && portalState.buyerReady !== true) {
+    headingText = formatPortalUiLabel('login_title', { name: portalName });
   }
   if (titleEl && headingText) {
     titleEl.textContent = headingText;
@@ -1013,16 +1024,16 @@ function showPortalLoginView() {
   stopPortalBusyTimer();
   portalState.authenticated = false;
   portalState.renderSig = JSON.stringify([portalState.publicInfo, portalState.faqs]);
-  renderPortalHeading();
   applyPortalLatestAiBanner('login-latest-ai');
   var scrEl = document.getElementById('login-screen-text');
   if (scrEl) scrEl.textContent = getPortalScreenText('login_screen');
   var devEl = document.getElementById('login-device-note');
   if (devEl) devEl.textContent = getPortalScreenText('device_note');
   var faqHead = document.getElementById('login-faq-heading');
-  if (faqHead) faqHead.textContent = formatPortalUiLabel('home_faq');
+  if (faqHead) faqHead.textContent = formatPortalUiLabel('login_faq');
   renderPortalFaqList(document.getElementById('login-faq-container'), false, 'login');
   switchPortalView('login');
+  renderPortalHeading();
   renderPortalFooter();
 }
 
@@ -2813,6 +2824,12 @@ function bindPortalStaticEvents() {
 
   var btnLoginSend = document.getElementById('btn-login-send');
   if (btnLoginSend) btnLoginSend.addEventListener('click', handlePortalLoginSendClick);
+  var btnLoginFaq = document.getElementById('login-faq-heading');
+  if (btnLoginFaq) btnLoginFaq.addEventListener('click', function() {
+    var faqBody = document.getElementById('login-faq-body');
+    faqBody.hidden = !faqBody.hidden;
+    btnLoginFaq.setAttribute('aria-expanded', String(!faqBody.hidden));
+  });
 
   var btnMenuCopy = document.getElementById('btn-menu-copy');
   if (btnMenuCopy) btnMenuCopy.addEventListener('click', openPortalCopyConfirmView);
