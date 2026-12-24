@@ -1360,6 +1360,13 @@ function readFileBytes(file) {
   return Promise.reject({ code: 'broken' });
 }
 
+// 写真・動画・音声か。端末が種類の名前を付けないことがあるので、そのときはファイル名の終わりで見る
+function isMediaFile(file) {
+  var type = String(file.type || '');
+  if (type) return /^(image|video|audio)\//.test(type);
+  return /\.(jpe?g|png|gif|webp|bmp|heic|heif|avif|tiff?|mp4|mov|m4v|webm|3gp|avi|mkv|mp3|m4a|aac|wav|ogg)$/i.test(String(file.name || ''));
+}
+
 function onFile(file) {
   var seq = beginRead();
   function clearInput() {
@@ -1368,6 +1375,12 @@ function onFile(file) {
   if (!file) {
     clearInput();
     showReadError('empty_file');
+    return Promise.resolve();
+  }
+  // 選ぶ画面では種類を絞らない（スマホでCSVが灰色になるため）ので、写真などはここで断る
+  if (isMediaFile(file)) {
+    clearInput();
+    showReadError('not_table');
     return Promise.resolve();
   }
   var knownLen = typeof file.size === 'number' ? file.size : (typeof file.byteLength === 'number' ? file.byteLength : null);
