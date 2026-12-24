@@ -16,6 +16,16 @@
 <noscript><p class="msg">ページを動かすしくみ（JavaScript）が止まっています。ブラウザの設定で使えるようにしてください</p></noscript>
 <h1>個人事業主の手残り＆<br>国保・税金チェッカー</h1>
 <p class="lead">利益の見込み（または会計ソフトの月次推移表）から、手元に残るお金の目安・国保の割引ライン・来年の支払い予定がわかります</p>
+
+<section class="card" id="gate" hidden>
+  <p class="gate-title">レシート整理シートを購入した方だけが使えるページです</p>
+  <p>購入者専用ページを開いて、「手残りと国保・税金の目安」を押してください。前に使えていたのにこの画面が出たときも、同じように開けます</p>
+  <a class="gate-btn" href="/my/">購入者専用ページを開く</a>
+  <a class="link gate-link" href="/">レシート整理シートについて見る</a>
+</section>
+
+<div id="tool" hidden>
+<p class="back-my"><a href="/my/">購入者専用ページに戻る</a></p>
 <p class="target">市区町村の国民健康保険に入っている人向けです（国保組合・会社の健康保険の人は、計算が違います）</p>
 <p class="safe"><svg class="lock-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>入力した内容はこのブラウザの中だけで計算し、外部に送りません</p>
 <p class="keep">都道府県などの設定はこの端末に残り、利益と読んだ表は残りません</p>
@@ -203,6 +213,7 @@
 
 <div class="note">
   <p id="noteMain"></p>
+</div>
 </div>
 </main>
 <footer class="foot"><div class="foot-in">

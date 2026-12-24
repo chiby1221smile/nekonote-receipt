@@ -1,6 +1,9 @@
 'use strict';
 
 var STORAGE_KEY = 'receipt_check_v1';
+// 購入者専用ページ（/my/）が、買った人だと確かめたときに付ける印。中身は期限の時刻
+var PASS_KEY = 'nekonote_receipt_check_pass';
+var PASS_MAX_MS = 31 * 24 * 60 * 60 * 1000;
 var MAX_YEN = 1000000000;
 var TOO_BIG = '金額が大きすぎます。桁を確かめてください';
 
@@ -2248,11 +2251,27 @@ function initStaticNotes() {
   }
 }
 
+function hasPass() {
+  var raw = null;
+  try {
+    raw = window.localStorage.getItem(PASS_KEY);
+  } catch (e) {
+    return false;
+  }
+  if (!raw || !/^\d{1,16}$/.test(raw)) return false;
+  var left = Number(raw) - Date.now();
+  return left > 0 && left <= PASS_MAX_MS;
+}
+
 function initApp() {
+  var allowed = hasPass();
+  if ($('gate')) $('gate').hidden = allowed;
+  if ($('tool')) $('tool').hidden = !allowed;
   fitScale();
   if (typeof window !== 'undefined' && window.addEventListener) {
     window.addEventListener('resize', fitScale);
   }
+  if (!allowed) return;
   buildYearBtns();
   buildRateRows();
   initStaticNotes();

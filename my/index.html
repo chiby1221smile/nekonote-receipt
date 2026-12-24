@@ -11,330 +11,251 @@
 <link rel="apple-touch-icon" href="/favicon.png">
 <script src="/my/config.js"></script>
 <style>
-[hidden] { display: none !important; }
-* { box-sizing: border-box; }
-body {
-  font-family: sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
-  color: #222;
-  background: #f5f7fa;
-  margin: 0;
-  padding: 16px;
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#22283a;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #1c2f6b;outline-offset:2px}
+h1,h2,h3,summary{word-break:auto-phrase;text-wrap:balance;line-break:strict}
+
+/* 上の帯（申込ページ・手残りのページと同じ） */
+.top{display:flex;align-items:center;min-height:64px;padding:0 max(20px,calc((100% - 1000px)/2));background:#fff;border-bottom:1px solid #e3e5ee}
+.brand{display:flex;align-items:center;gap:12px;margin:0;font-weight:800;color:#1c2f6b;white-space:nowrap}
+.brand::before{content:"";flex:none;width:14px;height:14px;border-radius:3px;background:#f7ce55}
+
+.portal-wrap{display:flex;flex-direction:column;min-height:calc(100vh - 64px)}
+.portal-main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:16px 20px 64px}
+
+/* 紺の画面：読み込み中・ログイン・最初の画面 */
+body[data-view=login],body[data-view=home]{background:linear-gradient(#fff7dc 0 0) 0 64px/100% var(--band,190px) no-repeat #fff}
+body[data-view=login] .portal-main,body[data-view=home] .portal-main,body[data-view=loading] .portal-main,body[data-view=preparing] .portal-main{max-width:1040px;padding:36px 20px 72px}
+.portal-heading{margin:0 0 24px;font-size:clamp(28px,7.6vw,46px);font-weight:900;line-height:1.35;color:#1c2f6b}
+body[data-view=guide] .portal-heading,body[data-view=faq] .portal-heading,body[data-view=help] .portal-heading,body[data-view=mf] .portal-heading,body[data-view=copy] .portal-heading,body[data-view=mf-copy] .portal-heading{display:none}
+
+/* レシートの紙 */
+#home-receipt{filter:drop-shadow(0 3px 10px rgba(28,47,107,.2))}
+.paper{position:relative;margin:0;border-radius:6px 6px 0 0;padding:26px 20px 34px;background:#fff;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.paper-group{margin:22px 0 0;padding:14px 0 0;border-top:2px dashed #b9c0d6;font-size:14px;font-weight:700;line-height:1.5;color:#5f667c}
+.sec:first-child>.paper-group,.sec[hidden]:first-child+.sec>.paper-group{margin-top:0;padding-top:0;border-top:0}
+
+/* 明細の行（ボタン） */
+.line{position:relative;display:block;width:100%;min-height:64px;margin:0;padding:14px 32px 14px 0;border:0;border-top:1px solid #e3e6ef;background:none;color:#1c2f6b;font:inherit;font-size:19px;font-weight:800;line-height:1.5;text-align:left;cursor:pointer}
+.line[data-desc]::after{content:attr(data-desc);text-wrap:pretty;word-break:normal;display:block;margin-top:2px;font-size:15px;font-weight:400;line-height:1.65;color:#555c73}
+.line::before,.row::before{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg)}
+.paper-group+.line{border-top:0}
+.line{text-wrap:balance;word-break:auto-phrase;line-break:strict}
+.line:hover{background:#fff8de}
+.line:disabled{opacity:.45;cursor:not-allowed}
+.meta-line{margin:0 0 10px;font-size:15px;line-height:1.7;color:#555c73}
+.paper .meta-line{margin:8px 0 0}
+
+/* 下の小さいリンク */
+.small-links{margin-top:14px;padding-top:8px;border-top:2px dashed #b9c0d6}
+.small-link{display:block;width:100%;min-height:44px;padding:8px 0;border:0;background:none;color:#555c73;font:inherit;font-size:14px;line-height:1.6;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.small-link:disabled{opacity:.45}
+
+/* 写真を送るアプリの案内 */
+.app-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 20px;border:0;border-radius:10px;background:#fff;color:#22283a;overflow:auto;box-shadow:0 8px 40px rgba(28,47,107,.35)}
+.app-dialog::backdrop{background:rgba(28,47,107,.4)}
+.app-dialog h2{margin:0 0 12px;font-size:21px;font-weight:900;line-height:1.45;color:#1c2f6b}
+.app-dialog h3{margin:22px 0 4px;font-size:16px;font-weight:800;line-height:1.5;color:#1c2f6b}
+.app-dialog p{margin:0;font-size:15px;line-height:1.75}
+.app-dialog .note{margin-top:8px;font-size:14px;color:#555c73}
+.support{margin:0 0 32px}
+.support:not([hidden])~#mf-before-wrap{padding-top:32px;border-top:1px solid #ccd2e2}
+.support h3{margin-top:0}
+
+.first-box{margin:0 0 20px;padding:12px 16px 2px;border-radius:8px;background:#fff;box-shadow:0 3px 14px rgba(28,47,107,.18);color:#333a52;font-size:14px;line-height:1.7}
+.first-box p{margin:0}
+.first-close{display:block;min-height:44px;margin:0 -8px 0 auto;padding:4px 8px;border:0;background:none;color:#1c2f6b;font:inherit;font-weight:700;cursor:pointer}
+
+/* 読む画面 */
+.back{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:0 0 8px;padding:0 12px 0 0;border:0;background:none;color:#1c2f6b;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.back::before{content:"";width:9px;height:9px;margin-left:4px;border-bottom:2.5px solid;border-left:2.5px solid;transform:rotate(45deg)}
+.sub-heading,.group-heading,.fold>summary{color:#1c2f6b}
+.sub-heading{margin:0 0 20px;font-size:clamp(25px,6.4vw,34px);font-weight:900;line-height:1.4}
+.sub-heading.sub{margin-top:52px;font-size:22px}
+.group-heading{margin:28px 0 4px;font-size:16px;font-weight:800;line-height:1.5}
+.pre-text{margin:0 0 16px;font-size:16px;white-space:pre-wrap}
+.body-text{font-size:17px;line-height:1.95}
+.body-text p{margin:0 0 10px}
+.body-text .step{position:relative;margin:0 0 14px;padding-left:44px}
+.body-text .step b{position:absolute;left:0;top:2px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#f7ce55;color:#1c2f6b;font-size:16px;font-weight:800;line-height:1}
+.body-text h3{margin:28px 0 12px;font-size:21px;font-weight:900;line-height:1.45;color:#1c2f6b}
+.body-text .label{display:block;margin-top:18px;font-weight:800;color:#1c2f6b}
+.guide-img{display:block;max-width:100%;height:auto;margin:16px 0;border:1px solid #d9dde9;border-radius:8px}
+
+/* たたむ一覧 */
+.fold{border-top:1px solid #ccd2e2}
+.fold:last-of-type{border-bottom:1px solid #ccd2e2}
+.fold>summary{position:relative;display:flex;align-items:baseline;gap:10px;min-height:60px;padding:16px 44px 16px 0;font-size:18px;font-weight:800;line-height:1.55;list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{color:#1c2f6b;content:"+";position:absolute;right:6px;top:8px;font-size:30px;font-weight:400;line-height:1.4}
+.fold[open]>summary::after{content:"\2212"}
+.fold .num{flex:none;font-size:14px;font-weight:400;color:#5f667c}
+.fold-in{padding:0 0 18px}
+.row{position:relative;display:block;width:100%;min-height:52px;padding:12px 34px 12px 16px;border:0;border-top:1px solid #e3e6ef;background:#fff;color:#1c2f6b;font:inherit;font-size:16px;font-weight:400;line-height:1.65;text-align:left;text-decoration:none;cursor:pointer}
+.row:hover{background:#fff8de}
+.row.q::before{right:14px;margin-top:-8px;transform:rotate(135deg)}
+.row.q[aria-expanded=true]{font-weight:800}
+.row.q[aria-expanded=true]::before{margin-top:-2px;transform:rotate(-45deg)}
+.faq-open-box{padding:4px 16px 20px;background:#fff;font-size:16px;line-height:1.85;white-space:pre-wrap}
+
+/* 写真つきの使い方ガイド */
+.books{display:grid;gap:12px;margin:0 0 40px}
+.book{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:84px;padding:16px 52px 16px 20px;border:1px solid #f0e2ad;border-radius:6px;background:#fff7dc;color:#1c2f6b;font-size:18px;font-weight:800;line-height:1.5;text-decoration:none}
+.book::after{content:"";position:absolute;right:26px;top:50%;width:10px;height:10px;margin-top:-6px;border-top:2.5px solid;border-right:2.5px solid;transform:rotate(45deg)}
+.book:hover{background:#fff1c2}
+
+/* ボタンと入力 */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:14px;padding:12px 24px;border:2px solid transparent;border-radius:999px;font:inherit;font-size:17px;font-weight:800;line-height:1.45;text-align:center;text-decoration:none;cursor:pointer}
+.btn-primary{background:#1c2f6b;color:#fff}
+.btn-primary:hover{background:#263d86}
+.btn-secondary,.btn-outline{border-color:#1c2f6b;background:transparent;color:#1c2f6b}
+.btn-left{justify-content:flex-start;border-radius:8px;border-width:1px;background:#fff;font-size:16px;font-weight:700;text-align:left}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;gap:12px;margin-top:20px}
+.btn-row .btn{flex:1;margin-top:0;padding-left:8px;padding-right:8px}
+.btn-choice.is-selected{border-color:#1c2f6b;background:#1c2f6b;color:#fff}
+.choice-group{margin-top:12px;padding:4px 0 8px}
+.choice-group.is-missing{padding:8px 12px;border-left:4px solid #c99500;background:#fff6d6}
+.choice-miss{margin:8px 0 0}
+.text-input,.textarea-input,.select-input{display:block;width:100%;min-height:56px;margin-top:10px;padding:12px 16px;border:1px solid #767e97;border-radius:8px;background:#fff;color:#1c2f6b;font:inherit;font-size:17px;line-height:1.6}
+.textarea-input{min-height:140px}
+::placeholder{color:#767e97;opacity:1}
+.help-hint{margin:0 0 4px;font-size:16px}
+.help-notice{margin:18px 0 0;font-size:14px;line-height:1.8;color:#555c73;white-space:pre-line}
+
+/* お知らせ */
+.status-box{margin:14px 0;padding:12px 16px;border-left:4px solid #8a93b0;background:#f1f3f9;color:#1c2f6b;font-size:16px;line-height:1.75;white-space:pre-wrap}
+.status-info{border-color:#8a93b0;background:#f1f3f9}
+.status-ok{border-color:#2f7d4a;background:#e8f3ea}
+.status-warn{border-color:#c99500;background:#fff6d6}
+.status-err{border-color:#a3271f;background:#fdeeec}
+.quiet{margin:36px 0 0;padding:0;border:0;background:none;color:#555c73;font-size:14px}
+
+/* 答え */
+.source-card{margin:0 0 20px;padding:20px 18px 22px;border-top:4px solid #f7ce55;background:#fff;box-shadow:0 1px 0 #e3e6ef}
+.source-card .pre-text{line-height:1.9}
+.ai-badge{display:inline-block;margin:0 0 10px;padding:0 10px;border:1px solid #1c2f6b;border-radius:4px;font-size:14px;font-weight:700}
+
+/* ログイン */
+.login-grid{display:grid;gap:56px}
+.login-box{padding:24px 20px 26px;border-radius:8px;background:#fff;box-shadow:0 3px 14px rgba(28,47,107,.18)}
+.login-box .status-box:not(.status-ok):not(.status-err){margin:20px 0 0;padding:0;border:0;background:none;color:#555c73;font-size:15px}
+body[data-view=login],body[data-view=home]{--band:210px}
+body[data-view=login] .sub-heading{font-size:24px;margin-bottom:16px}
+
+.portal-footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding:20px max(20px,calc((100% - 1000px)/2)) 28px;background:#fff;border-top:1px solid #e3e5ee}
+.footer-link{display:inline-flex;align-items:center;min-height:44px;color:#555c73;font-size:15px;text-decoration:none}
+.footer-link:hover{text-decoration:underline}
+
+@media (min-width:860px){
+  body[data-view=home] .portal-main,body[data-view=login] .portal-main{padding-top:64px;padding-bottom:96px}
+  body[data-view=login],body[data-view=home]{--band:300px}
+  body[data-view=login]{--band:170px}
+  .portal-heading{font-size:36px}
+  body[data-view=home] .portal-main{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:0 64px;align-items:start}
+  body[data-view=home] #view-home{display:contents}
+  body[data-view=home] .portal-heading{grid-column:1;grid-row:1}
+  body[data-view=home] #home-first-box{grid-column:1;grid-row:2}
+  body[data-view=home] #home-receipt{grid-column:2;grid-row:1/span 3}
+  .paper{padding:32px 32px 42px}
+  .login-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+  .books{grid-template-columns:1fr 1fr}
+  body:not([data-view=home]):not([data-view=login]) .portal-main{padding-top:28px}
 }
-body.mobile {
-  padding: 10px;
-}
-.portal-wrap {
-  max-width: 640px;
-  margin: 0 auto;
-}
-body.mobile .portal-wrap {
-  max-width: 100%;
-}
-.portal-heading {
-  font-size: 20px;
-  font-weight: bold;
-  color: #1a2b49;
-  margin: 0 0 14px 0;
-  word-break: break-word;
-}
-.card {
-  background: #fff;
-  border: 1px solid #d8dee6;
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 14px;
-}
-body.mobile .card {
-  padding: 14px;
-  margin-bottom: 12px;
-}
-.sub-heading {
-  font-size: 18px;
-  font-weight: bold;
-  color: #1a2b49;
-  margin: 0 0 12px 0;
-  word-break: break-word;
-}
-.group-heading {
-  font-size: 16px;
-  font-weight: bold;
-  color: #2c3e55;
-  margin: 16px 0 8px 0;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #e2e7ef;
-  word-break: break-word;
-}
-.help-hint {
-  font-size: 15px;
-  font-weight: normal;
-  color: #555;
-  margin: 0 0 6px 0;
-  word-break: break-word;
-}
-.help-notice {
-  font-size: 15px;
-  font-weight: normal;
-  color: #555;
-  margin: 12px 0 0 0;
-  white-space: pre-line;
-  word-break: break-word;
-}
-.pre-text {
-  font-size: 16px;
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 0 0 12px 0;
-}
-.meta-line {
-  font-size: 16px;
-  color: #4a5568;
-  margin: 0 0 10px 0;
-  word-break: break-word;
-}
-.status-box {
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  font-size: 16px;
-  white-space: pre-wrap;
-  word-break: break-word;
-  border: 1px solid #d8dee6;
-  background: #f3f6fa;
-  color: #222;
-}
-.status-info {
-  background: #eef4fc;
-  border-color: #b8d0f0;
-  color: #173d73;
-}
-.status-ok {
-  background: #eaf7ee;
-  border-color: #9ad0aa;
-  color: #194d2a;
-}
-.status-warn {
-  background: #fff7e0;
-  border-color: #e6c670;
-  color: #5c4300;
-}
-.status-err {
-  background: #fdecec;
-  border-color: #e6a1a1;
-  color: #7a1c1c;
-}
-.btn {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 16px;
-  margin-top: 10px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  text-align: center;
-  text-decoration: none;
-  border: 1px solid transparent;
-  line-height: 1.4;
-  word-break: break-word;
-}
-.btn-left {
-  text-align: left;
-  font-weight: normal;
-}
-.btn-primary {
-  background: #1f5fbf;
-  color: #fff;
-  border-color: #1f5fbf;
-}
-.btn-secondary {
-  background: #eef2f7;
-  color: #1a2b49;
-  border-color: #c6d0de;
-}
-.btn-outline {
-  background: #fff;
-  color: #1a2b49;
-  border-color: #cbd5e1;
-}
-.link-guide-book {
-  min-height: 44px;
-  font-size: 16px;
-}
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.btn-row {
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-.btn-row .btn {
-  margin-top: 0;
-  flex: 1;
-}
-.choice-group {
-  margin-top: 6px;
-  padding: 2px 8px 8px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-}
-.choice-group.is-missing {
-  background: #fff7e0;
-  border-color: #e6c670;
-}
-.btn-choice.is-selected {
-  background: #e8f0fe;
-  color: #174ea6;
-  font-weight: bold;
-  box-shadow: inset 0 0 0 2px #1f5fbf;
-}
-.btn-choice.is-selected::before {
-  content: "✓ ";
-}
-.choice-miss {
-  margin: 8px 0 0 0;
-}
-.select-input {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #222;
-  background: #fff;
-  border: 1px solid #b8c2d0;
-  border-radius: 8px;
-  margin-top: 6px;
-  font-family: sans-serif;
-}
-.btn-row .btn-choice {
-  white-space: nowrap;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-.text-input,
-.textarea-input {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #222;
-  background: #fff;
-  border: 1px solid #b8c2d0;
-  border-radius: 8px;
-  margin-top: 8px;
-  font-family: sans-serif;
-}
-.guide-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin-top: 12px;
-  border: 1px solid #d8dee6;
-  border-radius: 8px;
-}
-.ai-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
-  background: #e8f0fe;
-  color: #174ea6;
-  font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-.source-card {
-  background: #fafbfc;
-  border: 1px solid #dde3ec;
-  border-radius: 8px;
-  padding: 12px;
-  margin-top: 10px;
-}
-.faq-open-box {
-  background: #f8fafd;
-  border: 1px solid #d8e1ee;
-  border-radius: 8px;
-  padding: 12px;
-  margin-top: 6px;
-  margin-bottom: 8px;
-  font-size: 16px;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.portal-footer {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid #d8dee6;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  justify-content: center;
-}
-.footer-link {
-  font-size: 16px;
-  color: #1f5fbf;
-  text-decoration: underline;
+
+/* スマホ：最初の画面を1画面に収める */
+@media (max-width:859px){
+  .top{min-height:52px}
+  .portal-wrap{min-height:calc(100vh - 52px)}
+  body[data-view=home]{--band:150px}
+  body[data-view=login],body[data-view=home]{background-position:0 52px}
+  body[data-view=home] .portal-main{padding:18px 16px 28px}
+  body[data-view=home] .portal-heading{margin-bottom:14px;font-size:clamp(24px,6.6vw,34px)}
+  .paper{padding:16px 18px 24px}
+  .paper-group{margin-top:8px;padding-top:12px}
+  .line{min-height:50px;padding:9px 28px 9px 0;font-size:18px}
+  .line[data-desc]::after{margin-top:0;font-size:14px;line-height:1.55}
+  .small-links{margin-top:8px;padding-top:4px}
+  .first-box{margin-bottom:14px}
 }
 </style>
 </head>
-<body>
+<body data-view="loading">
+<header class="top"><p class="brand">レシート整理シート</p></header>
 <div class="portal-wrap">
+<main class="portal-main">
   <h1 id="portal-title" class="portal-heading" hidden></h1>
 
-  <div id="view-loading" class="card">
+  <div id="view-loading">
     <div id="loading-text" class="pre-text"></div>
   </div>
 
-  <div id="view-preparing" class="card" hidden>
+  <div id="view-preparing" hidden>
     <div id="preparing-text" class="pre-text"></div>
     <button id="btn-preparing-reload" type="button" class="btn btn-primary" hidden></button>
   </div>
 
   <div id="view-login" hidden>
-    <div class="card">
-      <div id="login-latest-ai" class="status-box status-info" hidden></div>
-      <div id="login-screen-text" class="pre-text"></div>
-      <div id="login-device-note" class="status-box"></div>
-      <input id="inp-login-email" type="email" class="text-input" autocomplete="email">
-      <button id="btn-login-send" type="button" class="btn btn-primary"></button>
-      <div id="login-reply-box" class="status-box status-ok" hidden></div>
-    </div>
-    <div class="card">
-      <h2 id="login-faq-heading" class="sub-heading"></h2>
-      <div id="login-faq-container"></div>
+    <div class="login-grid">
+      <section class="login-box">
+        <div id="login-screen-text" class="pre-text"></div>
+        <input id="inp-login-email" type="email" class="text-input" autocomplete="email" aria-label="ご購入時のメールアドレス">
+        <button id="btn-login-send" type="button" class="btn btn-primary"></button>
+        <div id="login-reply-box" class="status-box status-ok" hidden></div>
+        <div id="login-device-note" class="status-box"></div>
+      </section>
+      <section>
+        <h2 id="login-faq-heading" class="sub-heading"></h2>
+        <div id="login-faq-container"></div>
+        <div id="login-latest-ai" class="quiet" hidden></div>
+      </section>
     </div>
   </div>
 
   <div id="view-home" hidden>
-    <div id="home-first-box" class="card" hidden>
-      <div id="home-a2hs-text" class="pre-text" hidden></div>
-      <div id="home-device-text" class="status-box"></div>
+    <div id="home-first-box" class="first-box" hidden>
+      <p id="home-a2hs-text"></p>
+      <button id="btn-first-close" type="button" class="first-close">× 閉じる</button>
     </div>
-    <div class="card">
-      <button id="btn-menu-copy" type="button" class="btn btn-primary" hidden></button>
-      <div id="home-copy-sub" class="meta-line" hidden></div>
-      <button id="btn-menu-guide" type="button" class="btn btn-secondary" hidden></button>
-      <button id="btn-menu-faq" type="button" class="btn btn-secondary" hidden></button>
-      <button id="btn-menu-help" type="button" class="btn btn-secondary" hidden></button>
-      <button id="btn-menu-mf" type="button" class="btn btn-secondary" hidden></button>
-      <div id="home-mf-sub" class="meta-line" hidden></div>
-      <div id="home-pending-text" class="meta-line" hidden></div>
-      <div id="home-reload-box" hidden>
-        <div id="home-reload-text" class="status-box status-warn"></div>
-        <button id="btn-home-reload" type="button" class="btn btn-primary"></button>
+    <div id="home-receipt">
+      <div class="paper">
+        <div id="home-sec-start" class="sec">
+          <p class="paper-group">はじめるとき</p>
+          <button id="btn-menu-copy" type="button" class="line" data-desc="パソコンで開いてください" hidden></button>
+        </div>
+        <div class="sec">
+          <p class="paper-group">ふだん使うもの</p>
+          <button id="btn-menu-app" type="button" class="line"></button>
+          <button id="btn-menu-guide" type="button" class="line" hidden></button>
+          <button id="btn-menu-check" type="button" class="line" data-desc="利益から手残りと軽減ラインを計算"></button>
+          <button id="btn-menu-mfsheet" type="button" class="line" hidden></button>
+        </div>
+        <div class="sec">
+          <p class="paper-group">サポート・追加機能</p>
+          <button id="btn-menu-help" type="button" class="line" hidden></button>
+          <button id="btn-menu-mf" type="button" class="line" hidden></button>
+        </div>
+        <div id="home-small" class="small-links" hidden>
+          <button id="btn-app-again" type="button" class="small-link"></button>
+          <button id="btn-copy-again" type="button" class="small-link"></button>
+        </div>
+        <div id="home-pending-text" class="meta-line" hidden></div>
+        <div id="home-reload-box" hidden>
+          <div id="home-reload-text" class="status-box status-warn"></div>
+          <button id="btn-home-reload" type="button" class="btn btn-primary"></button>
+        </div>
       </div>
     </div>
   </div>
 
   <div id="view-copy" hidden>
-    <div class="card">
+    <div>
+      <h2 class="sub-heading">コピー用リンクを開く</h2>
       <div id="copy-conditions-text" class="pre-text" hidden></div>
       <div id="copy-refund-text" class="pre-text"></div>
       <div class="btn-row">
@@ -349,37 +270,26 @@ body.mobile .card {
   </div>
 
   <div id="view-guide" hidden>
-    <div class="card">
-      <button id="btn-guide-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
+    <div>
+      <button id="btn-guide-back" type="button" class="back"></button>
       <div id="guide-list-wrap">
         <h2 id="guide-list-heading" class="sub-heading"></h2>
-        <div id="guide-book-links"></div>
+        <div id="guide-book-links" class="books"></div>
         <div id="guide-list-container"></div>
       </div>
       <div id="guide-detail-wrap" hidden>
         <h2 id="guide-detail-heading" class="sub-heading"></h2>
         <div id="guide-detail-checked" class="meta-line" hidden></div>
-        <div id="guide-detail-body" class="pre-text"></div>
+        <div id="guide-detail-body" class="body-text"></div>
         <div id="guide-detail-images"></div>
         <a id="link-guide-external" href="#" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
       </div>
     </div>
   </div>
 
-  <div id="view-faq" hidden>
-    <div class="card">
-      <button id="btn-faq-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
-      <h2 id="faq-view-heading" class="sub-heading"></h2>
-      <div id="faq-latest-ai" class="status-box status-info" hidden></div>
-      <div id="faq-status-box" class="status-box status-warn" hidden></div>
-      <div id="faq-answer-host"></div>
-      <div id="faq-auth-container"></div>
-    </div>
-  </div>
-
   <div id="view-help" hidden>
-    <div class="card">
-      <button id="btn-help-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
+    <div>
+      <button id="btn-help-back" type="button" class="back"></button>
       <h2 id="help-view-heading" class="sub-heading"></h2>
       <div id="help-ask-wrap">
         <div id="help-question-hint" class="help-hint"></div>
@@ -392,16 +302,25 @@ body.mobile .card {
       <div id="help-answer-host"></div>
       <button id="btn-help-again" type="button" class="btn btn-secondary" hidden></button>
     </div>
-    <div id="help-faq-section" class="card">
-      <h3 id="help-faq-heading" class="sub-heading"></h3>
-      <div id="help-faq-container"></div>
+    <div id="help-faq-section">
+      <h3 id="help-faq-heading" class="sub-heading sub"></h3>
+      <div id="faq-status-box" class="status-box status-warn" hidden></div>
+      <div id="faq-answer-host"></div>
+      <div id="faq-auth-container"></div>
+      <div id="faq-latest-ai" class="quiet" hidden></div>
     </div>
   </div>
 
   <div id="view-mf" hidden>
-    <div class="card">
-      <button id="btn-mf-back" type="button" class="btn btn-secondary" style="margin-top:0;margin-bottom:12px;"></button>
+    <div>
+      <button id="btn-mf-back" type="button" class="back"></button>
       <h2 id="mf-view-heading" class="sub-heading"></h2>
+      <div id="mf-support-box" class="body-text support" hidden>
+        <h3>初期設定サポート 11,000円（税込）</h3>
+        <p>レシート整理シートの初期設定を、画面共有で一緒に進めます。1回・60分までです。</p>
+        <p>お申し込みから3営業日以内に、日程のご連絡をします。お手伝いを始める前なら全額返金します。始めたあとは返金できません。</p>
+        <a href="/#price" class="btn btn-primary">初期設定サポートの申し込みへ</a>
+      </div>
       <div id="mf-loading-box" class="pre-text" hidden></div>
       <div id="mf-status-box" class="status-box" hidden></div>
       <div id="mf-after-wrap" hidden>
@@ -413,9 +332,9 @@ body.mobile .card {
         <a id="link-freee-guide" href="/guide/freee/" class="btn btn-outline btn-left link-guide-book" hidden></a>
       </div>
       <div id="mf-before-wrap" hidden>
-        <div id="mf-offer-text" class="pre-text" hidden></div>
+        <div id="mf-offer-text" class="body-text" hidden></div>
         <a id="link-mf-buy3" href="#" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
-        <div id="mf-set-text" class="pre-text" hidden></div>
+        <div id="mf-set-text" class="body-text" hidden></div>
         <a id="link-mf-buy4" href="#" target="_blank" rel="noopener" class="btn btn-primary" hidden></a>
         <h3 id="mf-refund-heading" class="group-heading" hidden></h3>
         <div id="mf-refund-text" class="pre-text" hidden></div>
@@ -425,7 +344,8 @@ body.mobile .card {
   </div>
 
   <div id="view-mf-copy" hidden>
-    <div class="card">
+    <div>
+      <h2 class="sub-heading">送るシートのコピー用リンクを開く</h2>
       <div id="mf-copy-refund-text" class="pre-text"></div>
       <div class="btn-row">
         <button id="btn-mf-copy-open" type="button" class="btn btn-primary"></button>
@@ -438,6 +358,20 @@ body.mobile .card {
     </div>
   </div>
 
+</main>
+  <dialog id="app-dialog" class="app-dialog" aria-labelledby="app-dialog-title">
+    <h2 id="app-dialog-title">写真を送るアプリの開き方</h2>
+    <p>初期設定が終わると届くメール「写真を送るアプリのリンク」から開けます。スマホの「ホーム画面に追加」をしておくと、次からすぐ使えます。</p>
+    <h3>このページから開けるようにする</h3>
+    <p>メールのリンクを長押ししてコピーし、下に貼ってください。1回だけで済みます。</p>
+    <input id="inp-app-url" type="url" class="text-input" autocomplete="off" placeholder="https://script.google.com/…" aria-label="写真を送るアプリのURL">
+    <div id="app-url-error" class="status-box status-err" hidden></div>
+    <button id="btn-app-save" type="button" class="btn btn-primary">このページに登録する</button>
+    <p class="note">URLはこの端末の中だけに残ります。販売元には送りません。</p>
+    <h3>メールが見つからないとき</h3>
+    <p>パソコンで「レシート整理シート」を開き、上のメニュー「レシート整理」→「写真を送るアプリを開く」を押します。URLが出て、メールの送り直しもできます。</p>
+    <button id="btn-app-close" type="button" class="btn btn-secondary">閉じる</button>
+  </dialog>
   <footer id="portal-footer" class="portal-footer" hidden>
     <a id="link-tokushoho" href="#" target="_blank" rel="noopener" class="footer-link" hidden></a>
     <a id="link-privacy" href="#" target="_blank" rel="noopener" class="footer-link" hidden></a>
@@ -447,10 +381,19 @@ body.mobile .card {
 <script>
 var UI_LABELS = {
   home_copy: 'コピー用リンクを開く',
-  home_guide: '使い方',
+  home_guide: '使い方ガイド',
+  home_check: '手残りと国保・税金の目安',
   home_faq: 'よくある質問',
-  home_help: '困ったとき',
-  home_mf: 'MF・freee自動送信サポート',
+  home_help: 'よくある質問・困ったとき',
+  home_mf: '有料サポートを追加する',
+  mf_name: 'MF・freee自動送信サポート',
+  home_app_open: '写真を送るアプリを開く',
+  home_app_how: '写真を送るアプリの開き方',
+  home_mfsheet: 'MF・freeeに送るシート',
+  app_again: '写真を送るアプリが開かないとき',
+  copy_again: 'シートをもう一度コピーする（パソコン用）',
+  app_bad: '写真を送るアプリのURLではないようです。メールのリンクを長押ししてコピーし、そのまま貼ってください。',
+  app_empty: 'メールのリンクを貼ってから押してください。',
   mf_buy: '{name}を申し込む',
   mf_copy_open: 'マネーフォワード用のコピー用リンクを開く',
   freee_copy_open: 'freee用のコピー用リンクを開く',
@@ -519,6 +462,9 @@ var PORTAL_SEEN_STORAGE = 'portal_seen';
 // 端末の覚え（公開の情報・よくある質問・使い方の節だけ。お名前・メニュー・MF の状態・合鍵は入れない）
 var PORTAL_CACHE_STORAGE = 'nekonote_receipt_portal_cache';
 var PORTAL_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+// 手残りのページ（/check/）を開ける印。中身は期限の時刻だけ（合鍵・お名前は入れない）
+var PORTAL_CHECK_PASS_STORAGE = 'nekonote_receipt_check_pass';
+var PORTAL_CHECK_PASS_MS = 30 * 24 * 60 * 60 * 1000;
 var PORTAL_CACHE_MAX_CHARS = 2000000;
 var PORTAL_TITLE_NAME_MAX = 40;
 var PORTAL_SOURCE_BUTTON_MAX = 5;
@@ -562,6 +508,8 @@ var portalState = {
   isSendingLoginMail: false,
   isOpeningCopy: false,
   mfOption: false,
+  copyOpened: false,
+  setupOption: false,
   mfOffer: null,
   mfOfferSeq: 0,
   isOpeningMfCopy: false,
@@ -757,9 +705,21 @@ function writePortalCache(candidateKey, info, faqs, sections) {
   }
 }
 
+// 買った人だと確かめられたときに、手残りのページを開ける印を30日分つける
+function writePortalCheckPass() {
+  writePortalStorage(PORTAL_CHECK_PASS_STORAGE, String(Date.now() + PORTAL_CHECK_PASS_MS));
+}
+
+function openPortalCheckPage() {
+  if (!portalState.buyerReady) return;
+  writePortalCheckPass();
+  window.location.href = '/check/';
+}
+
 // 合鍵と、覚えの「買った人の部分」（指紋と節）を消す。合鍵を消す所は全部ここを通す
 function clearPortalBuyerData() {
   removePortalStorage(PORTAL_KEY_STORAGE);
+  removePortalStorage(PORTAL_CHECK_PASS_STORAGE);
   portalState.buyerReady = false;
   portalState.sectionsFromCache = false;
   var raw = readPortalStorage(PORTAL_CACHE_STORAGE);
@@ -826,11 +786,13 @@ function stopPortalBusyTimer() {
 }
 
 function switchPortalView(viewName) {
+  if (viewName === 'faq') viewName = 'help';
   // ホームから別の画面へ移るとき、初回の案内は役目を終える
   if (portalState.currentView === 'home' && viewName !== 'home') {
     portalState.firstBoxPending = false;
   }
   portalState.currentView = viewName;
+  document.body.setAttribute('data-view', viewName);
   var viewMap = {
     loading: 'view-loading',
     preparing: 'view-preparing',
@@ -838,7 +800,6 @@ function switchPortalView(viewName) {
     home: 'view-home',
     copy: 'view-copy',
     guide: 'view-guide',
-    faq: 'view-faq',
     help: 'view-help',
     mf: 'view-mf',
     'mf-copy': 'view-mf-copy'
@@ -919,6 +880,15 @@ function groupPortalFaqsByKind(faqs) {
 
 function renderPortalFaqList(containerEl, withAuth, targetViewName) {
   if (!containerEl) return;
+  // 答えの箱は質問の下へ動かしているので、一覧を作り直す前に元の場所へ戻す
+  var inPlace = withAuth && targetViewName === 'faq';
+  var statusEl = document.getElementById('faq-status-box');
+  var hostEl = document.getElementById('faq-answer-host');
+  if (inPlace && containerEl.parentNode) {
+    containerEl.parentNode.insertBefore(statusEl, containerEl);
+    containerEl.parentNode.insertBefore(hostEl, containerEl);
+    clearPortalElement(hostEl);
+  }
   clearPortalElement(containerEl);
   var groups = groupPortalFaqsByKind(portalState.faqs);
   if (groups.length === 0) {
@@ -928,40 +898,51 @@ function renderPortalFaqList(containerEl, withAuth, targetViewName) {
     containerEl.appendChild(emptyDiv);
     return;
   }
-
+  var openBtn = null;
   for (var g = 0; g < groups.length; g++) {
-    var grp = groups[g];
-    if (grp.kind) {
-      var hEl = document.createElement('div');
-      hEl.className = 'group-heading';
-      hEl.textContent = grp.kind;
-      containerEl.appendChild(hEl);
-    }
-    for (var j = 0; j < grp.items.length; j++) {
+    var boxEl = addPortalFold(containerEl, groups[g].kind || formatPortalUiLabel('home_faq'), groups[g].items.length);
+    for (var j = 0; j < groups[g].items.length; j++) {
       (function(faqItem) {
         var wrap = document.createElement('div');
         var qBtn = document.createElement('button');
         qBtn.type = 'button';
-        qBtn.className = 'btn btn-outline btn-left';
+        qBtn.className = (withAuth && !inPlace) ? 'row' : 'row q';
         qBtn.textContent = String(faqItem.question || '');
         wrap.appendChild(qBtn);
-
         if (!withAuth) {
           var ansBox = document.createElement('div');
           ansBox.className = 'faq-open-box';
           ansBox.textContent = String(faqItem.answer || '');
           ansBox.hidden = true;
+          qBtn.setAttribute('aria-expanded', 'false');
           qBtn.addEventListener('click', function() {
             ansBox.hidden = !ansBox.hidden;
+            qBtn.setAttribute('aria-expanded', String(!ansBox.hidden));
           });
           wrap.appendChild(ansBox);
+        } else if (inPlace) {
+          qBtn.setAttribute('aria-expanded', 'false');
+          qBtn.addEventListener('click', function() {
+            if (portalState.isAskingFaq || portalState.isAskingQuestion) return;
+            var wasOpen = (openBtn === qBtn);
+            if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+            openBtn = null;
+            clearPortalElement(hostEl);
+            statusEl.hidden = true;
+            if (wasOpen) return;
+            openBtn = qBtn;
+            qBtn.setAttribute('aria-expanded', 'true');
+            wrap.appendChild(statusEl);
+            wrap.appendChild(hostEl);
+            handleAuthenticatedFaqClick({ id: faqItem.id, question: '' }, 'faq');
+          });
         } else {
           qBtn.addEventListener('click', function() {
             handleAuthenticatedFaqClick(faqItem, targetViewName);
           });
         }
-        containerEl.appendChild(wrap);
-      })(grp.items[j]);
+        boxEl.appendChild(wrap);
+      })(groups[g].items[j]);
     }
   }
 }
@@ -993,7 +974,7 @@ function renderPortalHeading() {
 // ホームの押せる・押せないをそろえる（この回の結果が届くまで、買った人の操作は押せない）
 function updatePortalBuyerLock() {
   var ready = (portalState.buyerReady === true);
-  var lockIds = ['btn-menu-copy', 'btn-menu-faq', 'btn-menu-help', 'btn-menu-mf'];
+  var lockIds = ['btn-menu-copy', 'btn-menu-check', 'btn-menu-help', 'btn-menu-mf', 'btn-menu-mfsheet', 'btn-copy-again'];
   for (var i = 0; i < lockIds.length; i++) {
     var lockEl = document.getElementById(lockIds[i]);
     if (lockEl) lockEl.disabled = !ready;
@@ -1045,31 +1026,110 @@ function showPortalLoginView() {
   renderPortalFooter();
 }
 
+// 写真を送るアプリのURL。この端末の中だけに覚える
+var PORTAL_APP_URL_STORAGE = 'nekonote_receipt_photo_app_url';
+
+// GASで公開したアプリのURLの形だけを通す（ほかのサイトへは飛ばさない）
+function pickPortalAppUrl(text) {
+  var t = String(text || '').trim();
+  var parts = t.split('?');
+  var m = parts[0].match(/^https:\/\/script\.google\.com\/(?:a\/macros\/[^\/\s#]+\/|macros\/)s\/[\w-]+\/(\w+)$/);
+  if (!m || m[1] !== 'exec' || parts.length > 2) return '';
+  if (parts.length === 2 && !/^authuser=[^\s&#]+$/.test(parts[1])) return '';
+  return t;
+}
+
+function openPortalAppDialog() {
+  var dlg = document.getElementById('app-dialog');
+  document.getElementById('inp-app-url').value = '';
+  document.getElementById('app-url-error').hidden = true;
+  dlg.showModal();
+  dlg.scrollTop = 0;
+}
+
+function handlePortalAppMenuClick() {
+  var url = pickPortalAppUrl(readPortalStorage(PORTAL_APP_URL_STORAGE));
+  if (!url) { openPortalAppDialog(); return; }
+  openPortalAppUrl(url);
+}
+
+function openPortalAppUrl(url) {
+  window.location.href = url;
+}
+
+function handlePortalAppSaveClick() {
+  var typed = document.getElementById('inp-app-url').value;
+  var url = pickPortalAppUrl(typed);
+  var errEl = document.getElementById('app-url-error');
+  if (!url) {
+    errEl.textContent = formatPortalUiLabel(typed.trim() ? 'app_bad' : 'app_empty');
+    errEl.hidden = false;
+    return;
+  }
+  writePortalStorage(PORTAL_APP_URL_STORAGE, url);
+  document.getElementById('app-dialog').close();
+  showPortalHomeView();
+}
+
+function handlePortalMfMenuClick() {
+  if (!portalState.mfOption) { openPortalMfView(); return; }
+  // 自動送信サポートを買った人には、初期設定サポートの説明だけを出す（読み込みは要らない）
+  stopPortalBusyTimer();
+  portalState.mfOfferSeq += 1;
+  document.getElementById('mf-view-heading').textContent = formatPortalUiLabel('home_mf');
+  var hideIds = ['mf-loading-box', 'mf-status-box', 'mf-after-wrap', 'mf-before-wrap', 'mf-terms-text'];
+  for (var i = 0; i < hideIds.length; i++) {
+    document.getElementById(hideIds[i]).hidden = true;
+  }
+  document.getElementById('mf-support-box').hidden = false;
+  switchPortalView('mf');
+  renderPortalFooter();
+  window.scrollTo(0, 0);
+}
+
+// 最初の画面のうち、人によって変わる所（コピー済み・アプリの登録・送るシート）
+function renderPortalHomeExtras(menuArr) {
+  var hasApp = pickPortalAppUrl(readPortalStorage(PORTAL_APP_URL_STORAGE)) !== '';
+  var appBtn = document.getElementById('btn-menu-app');
+  appBtn.textContent = formatPortalUiLabel(hasApp ? 'home_app_open' : 'home_app_how');
+  if (hasApp) appBtn.removeAttribute('data-desc');
+  else appBtn.setAttribute('data-desc', '初期設定のあとに届くメールから開けます');
+
+  var hasCopy = menuArr.indexOf('copy') !== -1;
+  var copied = hasCopy && portalState.copyOpened === true;
+  // 記録が届くまでは出さない（コピー済みの人の画面で、出てから消えて並びが動くのを防ぐ）
+  document.getElementById('home-sec-start').hidden = !hasCopy || copied || !portalState.buyerReady;
+  var copyAgain = document.getElementById('btn-copy-again');
+  copyAgain.textContent = formatPortalUiLabel('copy_again');
+  copyAgain.hidden = !copied;
+  var appAgain = document.getElementById('btn-app-again');
+  appAgain.textContent = formatPortalUiLabel('app_again');
+  appAgain.hidden = !hasApp;
+  document.getElementById('home-small').hidden = !copied && !hasApp;
+
+  var mfSheet = document.getElementById('btn-menu-mfsheet');
+  mfSheet.textContent = formatPortalUiLabel('home_mfsheet');
+  mfSheet.hidden = !(menuArr.indexOf('mf') !== -1 && portalState.mfOption);
+  // まだ買っていないサポートだけを案内する。両方買った人には行を出さない
+  var mfBtn = document.getElementById('btn-menu-mf');
+  var offers = [];
+  if (!portalState.setupOption) offers.push('初期設定の手伝い');
+  if (!portalState.mfOption) offers.push('MF/freee自動送信');
+  if (offers.length === 0) mfBtn.hidden = true;
+  mfBtn.setAttribute('data-desc', offers.join('・'));
+}
+
 function showPortalHomeView() {
   stopPortalBusyTimer();
   renderPortalHeading();
 
   var firstBox = document.getElementById('home-first-box');
   var a2hsEl = document.getElementById('home-a2hs-text');
-  var devEl = document.getElementById('home-device-text');
 
   // 初回の案内は起動時に1回決めた値（firstBoxPending）で出す。ホームを2回描いても消えない
   if (portalState.firstBoxPending) {
-    if (a2hsEl) {
-      if (!isPortalStandaloneDisplay()) {
-        a2hsEl.textContent = getPortalScreenText('a2hs_guide');
-        a2hsEl.hidden = false;
-      } else {
-        a2hsEl.textContent = '';
-        a2hsEl.hidden = true;
-      }
-    }
-    if (devEl) {
-      devEl.textContent = getPortalScreenText('device_note');
-    }
-    if (firstBox) {
-      firstBox.hidden = false;
-    }
+    if (a2hsEl) a2hsEl.textContent = getPortalScreenText('a2hs_guide');
+    if (firstBox) firstBox.hidden = isPortalStandaloneDisplay();
     if (!portalState.seenWritten) {
       portalState.seenWritten = true;
       writePortalStorage(PORTAL_SEEN_STORAGE, '1');
@@ -1082,7 +1142,6 @@ function showPortalHomeView() {
   var menuBtns = [
     { key: 'copy', id: 'btn-menu-copy', labelKey: 'home_copy' },
     { key: 'guide', id: 'btn-menu-guide', labelKey: 'home_guide' },
-    { key: 'faq', id: 'btn-menu-faq', labelKey: 'home_faq' },
     { key: 'help', id: 'btn-menu-help', labelKey: 'home_help' },
     { key: 'mf', id: 'btn-menu-mf', labelKey: 'home_mf' }
   ];
@@ -1093,30 +1152,10 @@ function showPortalHomeView() {
     btnEl.textContent = formatPortalUiLabel(mb.labelKey);
     btnEl.hidden = (menuArr.indexOf(mb.key) === -1);
   }
+  var checkBtn = document.getElementById('btn-menu-check');
+  if (checkBtn) checkBtn.textContent = formatPortalUiLabel('home_check');
 
-  // スマホ・タブレットでは、コピーの項目の下に「コピーはパソコンで」の1行を出す
-  var copySubEl = document.getElementById('home-copy-sub');
-  if (copySubEl) {
-    if (portalState.copyBlocked && menuArr.indexOf('copy') !== -1) {
-      copySubEl.textContent = getPortalScreenText('home_copy_sub');
-      copySubEl.hidden = false;
-    } else {
-      copySubEl.textContent = '';
-      copySubEl.hidden = true;
-    }
-  }
-
-  // 「MF自動送信サポート」のボタンが出ているときだけ、その下に補足の1行を出す
-  var mfSubEl = document.getElementById('home-mf-sub');
-  if (mfSubEl) {
-    if (menuArr.indexOf('mf') !== -1) {
-      mfSubEl.textContent = getPortalScreenText('home_mf_sub');
-      mfSubEl.hidden = false;
-    } else {
-      mfSubEl.textContent = '';
-      mfSubEl.hidden = true;
-    }
-  }
+  renderPortalHomeExtras(menuArr);
 
   switchPortalView('home');
   updatePortalBuyerLock();
@@ -1136,6 +1175,16 @@ function showPortalHomeView() {
 }
 
 // 写真つきの使い方ガイド2冊へのリンク（合鍵が要らない公開ページ。同じタブで開く）
+var PORTAL_GUIDE_GROUPS = [
+  { name: 'はじめの準備', re: /^start_/ },
+  { name: '写真を送る・読み取る', re: /^(photo_|read_|guide_)/ },
+  { name: '確かめて直す', re: /^(review_|sheet_|medical_)/ },
+  { name: '会計ソフトに入れる・合計を写す', re: /^(export_|totals_)/ },
+  { name: 'マネーフォワードに自動で送る', re: /^mfopt_/ },
+  { name: 'freeeに自動で送る', re: /^freeeopt_/ },
+  { name: '困ったとき・保管', re: /./ }
+];
+
 var GUIDE_BOOK_LINKS = [
   { labelKey: 'guide_book_hajimete', href: '/guide/hajimete/' },
   { labelKey: 'guide_book_mainichi', href: '/guide/mainichi/' }
@@ -1145,16 +1194,64 @@ function renderPortalGuideBookLinks() {
   var boxEl = document.getElementById('guide-book-links');
   if (!boxEl) return;
   clearPortalElement(boxEl);
-  var leadEl = document.createElement('p');
-  leadEl.className = 'meta-line';
-  leadEl.textContent = formatPortalUiLabel('guide_book_lead');
-  boxEl.appendChild(leadEl);
   for (var k = 0; k < GUIDE_BOOK_LINKS.length; k++) {
     var linkEl = document.createElement('a');
-    linkEl.className = 'btn btn-outline btn-left link-guide-book';
+    linkEl.className = 'book link-guide-book';
     linkEl.href = GUIDE_BOOK_LINKS[k].href;
     linkEl.textContent = formatPortalUiLabel(GUIDE_BOOK_LINKS[k].labelKey);
     boxEl.appendChild(linkEl);
+  }
+}
+
+// たたむ見出しを1つ作る。中身を入れる箱を返す
+function addPortalFold(containerEl, title, count) {
+  var foldEl = document.createElement('details');
+  foldEl.className = 'fold';
+  var sumEl = document.createElement('summary');
+  var nameEl = document.createElement('span');
+  nameEl.textContent = title;
+  var numEl = document.createElement('span');
+  numEl.className = 'num';
+  numEl.textContent = count + '件';
+  sumEl.appendChild(nameEl);
+  sumEl.appendChild(numEl);
+  foldEl.appendChild(sumEl);
+  var inEl = document.createElement('div');
+  inEl.className = 'fold-in';
+  foldEl.appendChild(inEl);
+  containerEl.appendChild(foldEl);
+  return inEl;
+}
+
+// 使い方の本文。「1. 」で始まる行は番号つきの手順にする
+function renderPortalBodyText(el, text, withLabels) {
+  if (!el) return;
+  clearPortalElement(el);
+  var lines = text.split('\n');
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].trim() === '') continue;
+    var m = lines[i].match(/^(\d{1,2})\.\s*(.+)$/);
+    var h = withLabels ? lines[i].match(/^【(.+?)】(.*)$/) : null;
+    var lb = withLabels ? lines[i].match(/^([^：。]{2,14})：(.*)$/) : null;
+    var p = document.createElement(h ? 'h3' : 'p');
+    if (h) {
+      p.textContent = h[1] + ' ' + h[2];
+    } else if (lb) {
+      var lbEl = document.createElement('span');
+      lbEl.className = 'label';
+      lbEl.textContent = lb[1];
+      p.appendChild(lbEl);
+      p.appendChild(document.createTextNode(lb[2]));
+    } else if (m) {
+      p.className = 'step';
+      var b = document.createElement('b');
+      b.textContent = m[1];
+      p.appendChild(b);
+      p.appendChild(document.createTextNode(m[2]));
+    } else {
+      p.textContent = lines[i];
+    }
+    el.appendChild(p);
   }
 }
 
@@ -1181,18 +1278,28 @@ function renderPortalGuideList() {
     return;
   }
 
-  for (var i = 0; i < secs.length; i++) {
+  var groups = PORTAL_GUIDE_GROUPS.map(function(g) { return { name: g.name, re: g.re, items: [] }; });
+  for (var s = 0; s < secs.length; s++) {
+    for (var g = 0; g < groups.length; g++) {
+      if (groups[g].re.test(String(secs[s].id))) { groups[g].items.push(secs[s]); break; }
+    }
+  }
+  for (var q = 0; q < groups.length; q++) {
+    if (groups[q].items.length === 0) continue;
+    var boxEl = addPortalFold(contEl, groups[q].name, groups[q].items.length);
+    for (var i = 0; i < groups[q].items.length; i++) {
     (function(secItem) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'btn btn-outline btn-left';
+      b.className = 'row';
       b.textContent = String(secItem.heading || '');
       b.addEventListener('click', function() {
         portalState.guideReturnView = '';
         showSection(secItem.id);
       });
-      contEl.appendChild(b);
-    })(secs[i]);
+      boxEl.appendChild(b);
+    })(groups[q].items[i]);
+    }
   }
 }
 
@@ -1281,7 +1388,7 @@ function showSection(sectionId) {
       }
     }
 
-    if (bodyEl) bodyEl.textContent = String(found.body || '');
+    renderPortalBodyText(bodyEl, String(found.body || ''));
 
     if (imgsEl) {
       clearPortalElement(imgsEl);
@@ -1393,6 +1500,7 @@ function handlePortalCopyOpenClick() {
   portalRun('getCopyUrl', [portalState.activeKey], function(res) {
     portalState.isOpeningCopy = false;
     if (btnOpen) btnOpen.disabled = false;
+    if (res && res.ok) portalState.copyOpened = true;
 
     if (res && res.ok && res.url && String(res.url).indexOf(HTTPS_SCHEME) === 0) {
       // 空のタブを移せたかに関係なく、必ずリンクを出す
@@ -1477,6 +1585,7 @@ function renderPortalMfOffer(res) {
   var isPurchased = Boolean(portalState.mfOption || afterStr !== '');
 
   if (isPurchased) {
+    document.getElementById('mf-support-box').hidden = true;
     if (afterTextEl) {
       if (afterStr !== '') {
         afterTextEl.textContent = String(res.afterText);
@@ -1550,7 +1659,7 @@ function renderPortalMfOffer(res) {
 
   if (offerTextEl) {
     if (offerStr !== '') {
-      offerTextEl.textContent = String(res.offerText);
+      renderPortalBodyText(offerTextEl, String(res.offerText), true);
       offerTextEl.hidden = false;
     } else {
       offerTextEl.textContent = '';
@@ -1560,7 +1669,7 @@ function renderPortalMfOffer(res) {
 
   if (buy3Link) {
     if (canShow3) {
-      var labelName3 = String(res.name3 || '').trim() || formatPortalUiLabel('home_mf');
+      var labelName3 = String(res.name3 || '').trim() || formatPortalUiLabel('mf_name');
       buy3Link.href = url3Str;
       buy3Link.textContent = formatPortalUiLabel('mf_buy', { name: labelName3 });
       buy3Link.hidden = false;
@@ -1577,7 +1686,7 @@ function renderPortalMfOffer(res) {
 
   if (setTextEl) {
     if (canShow4) {
-      setTextEl.textContent = String(res.setText);
+      renderPortalBodyText(setTextEl, String(res.setText), true);
       setTextEl.hidden = false;
     } else {
       setTextEl.textContent = '';
@@ -1587,7 +1696,7 @@ function renderPortalMfOffer(res) {
 
   if (buy4Link) {
     if (canShow4) {
-      var labelName4 = String(res.name4 || '').trim() || formatPortalUiLabel('home_mf');
+      var labelName4 = String(res.name4 || '').trim() || formatPortalUiLabel('mf_name');
       buy4Link.href = url4Str;
       buy4Link.textContent = formatPortalUiLabel('mf_buy', { name: labelName4 });
       buy4Link.hidden = false;
@@ -1632,7 +1741,8 @@ function openPortalMfView() {
   var beforeWrap = document.getElementById('mf-before-wrap');
   var termsEl = document.getElementById('mf-terms-text');
 
-  if (headEl) headEl.textContent = formatPortalUiLabel('home_mf');
+  if (headEl) headEl.textContent = formatPortalUiLabel(portalState.mfOption ? 'mf_name' : 'home_mf');
+  document.getElementById('mf-support-box').hidden = portalState.mfOption || portalState.setupOption;
   if (loadingEl) {
     loadingEl.textContent = formatPortalUiLabel('loading');
     loadingEl.hidden = false;
@@ -2513,21 +2623,6 @@ function handleAuthenticatedFaqClick(faqItem, targetViewName) {
   });
 }
 
-function openPortalFaqView() {
-  stopPortalBusyTimer();
-  var headEl = document.getElementById('faq-view-heading');
-  var statusBox = document.getElementById('faq-status-box');
-  if (headEl) headEl.textContent = formatPortalUiLabel('home_faq');
-  if (statusBox) {
-    statusBox.textContent = '';
-    statusBox.hidden = true;
-  }
-  applyPortalLatestAiBanner('faq-latest-ai');
-  renderPortalFaqList(document.getElementById('faq-auth-container'), true, 'faq');
-  switchPortalView('faq');
-  renderPortalFooter();
-}
-
 function openPortalHelpView() {
   stopPortalBusyTimer();
   var headEl = document.getElementById('help-view-heading');
@@ -2549,7 +2644,8 @@ function openPortalHelpView() {
   if (againBtn) againBtn.textContent = formatPortalUiLabel('q_again');
   if (faqHead) faqHead.textContent = formatPortalUiLabel('home_faq');
 
-  renderPortalFaqList(document.getElementById('help-faq-container'), true, 'help');
+  applyPortalLatestAiBanner('faq-latest-ai');
+  renderPortalFaqList(document.getElementById('faq-auth-container'), true, 'faq');
   switchPortalView('help');
   renderPortalFooter();
 
@@ -2710,6 +2806,11 @@ function handlePortalQuestionSendClick() {
 }
 
 function bindPortalStaticEvents() {
+  document.getElementById('btn-first-close').addEventListener('click', function() {
+    portalState.firstBoxPending = false;
+    document.getElementById('home-first-box').hidden = true;
+  });
+
   var btnLoginSend = document.getElementById('btn-login-send');
   if (btnLoginSend) btnLoginSend.addEventListener('click', handlePortalLoginSendClick);
 
@@ -2719,14 +2820,23 @@ function bindPortalStaticEvents() {
   var btnMenuGuide = document.getElementById('btn-menu-guide');
   if (btnMenuGuide) btnMenuGuide.addEventListener('click', openPortalGuideListView);
 
-  var btnMenuFaq = document.getElementById('btn-menu-faq');
-  if (btnMenuFaq) btnMenuFaq.addEventListener('click', openPortalFaqView);
+  var btnMenuCheck = document.getElementById('btn-menu-check');
+  if (btnMenuCheck) btnMenuCheck.addEventListener('click', openPortalCheckPage);
 
   var btnMenuHelp = document.getElementById('btn-menu-help');
   if (btnMenuHelp) btnMenuHelp.addEventListener('click', openPortalHelpView);
 
   var btnMenuMf = document.getElementById('btn-menu-mf');
-  if (btnMenuMf) btnMenuMf.addEventListener('click', openPortalMfView);
+  if (btnMenuMf) btnMenuMf.addEventListener('click', handlePortalMfMenuClick);
+
+  document.getElementById('btn-menu-mfsheet').addEventListener('click', openPortalMfView);
+  document.getElementById('btn-copy-again').addEventListener('click', openPortalCopyConfirmView);
+  document.getElementById('btn-menu-app').addEventListener('click', handlePortalAppMenuClick);
+  document.getElementById('btn-app-again').addEventListener('click', openPortalAppDialog);
+  document.getElementById('btn-app-save').addEventListener('click', handlePortalAppSaveClick);
+  document.getElementById('btn-app-close').addEventListener('click', function() {
+    document.getElementById('app-dialog').close();
+  });
 
   var btnCopyOpen = document.getElementById('btn-copy-open');
   if (btnCopyOpen) btnCopyOpen.addEventListener('click', handlePortalCopyOpenClick);
@@ -2781,9 +2891,6 @@ function bindPortalStaticEvents() {
     });
   }
 
-  var btnFaqBack = document.getElementById('btn-faq-back');
-  if (btnFaqBack) btnFaqBack.addEventListener('click', showPortalHomeView);
-
   var btnHelpBack = document.getElementById('btn-help-back');
   if (btnHelpBack) btnHelpBack.addEventListener('click', showPortalHomeView);
 
@@ -2836,7 +2943,7 @@ function initPortalPage() {
   var mfCopyCancelBtn = document.getElementById('btn-mf-copy-cancel');
   if (mfCopyCancelBtn) mfCopyCancelBtn.textContent = formatPortalUiLabel('copy_confirm_cancel');
 
-  var backIds = ['btn-guide-back', 'btn-faq-back', 'btn-help-back', 'btn-mf-back'];
+  var backIds = ['btn-guide-back', 'btn-help-back', 'btn-mf-back'];
   for (var b = 0; b < backIds.length; b++) {
     var bEl = document.getElementById(backIds[b]);
     if (bEl) bEl.textContent = formatPortalUiLabel('back');
@@ -2996,8 +3103,11 @@ function applyOpenPortalEnterOk(res, enterRes, candidateKey, info, newFaqs) {
   portalState.buyerName = String(enterRes.name || '').trim();
   portalState.menu = Array.isArray(enterRes.menu) ? enterRes.menu : PORTAL_DEFAULT_MENU.slice();
   portalState.mfOption = Boolean(enterRes.mfOption);
+  portalState.copyOpened = Boolean(enterRes.copyOpened);
+  portalState.setupOption = Boolean(enterRes.setupOption);
   portalState.buyerReady = true;
   writePortalStorage(PORTAL_KEY_STORAGE, candidateKey);
+  writePortalCheckPass();
 
   var secRes = res.sections;
   var sectionsForCache = null;
@@ -3036,9 +3146,6 @@ function afterPortalBuyerReady() {
   portalState.routed = true;
   if (viewNow === 'guide' && portalState.guideMode === 'list') {
     renderPortalGuideList();
-  }
-  if (viewNow === 'faq') {
-    renderPortalFaqList(document.getElementById('faq-auth-container'), true, 'faq');
   }
   updatePortalBuyerLock();
 }
@@ -3116,10 +3223,13 @@ function legacyOpenPortal(candidateKey, usedCache) {
         portalState.buyerName = String(enterRes.name || '').trim();
         portalState.menu = Array.isArray(enterRes.menu) ? enterRes.menu : PORTAL_DEFAULT_MENU.slice();
         portalState.mfOption = Boolean(enterRes.mfOption);
+        portalState.copyOpened = Boolean(enterRes.copyOpened);
+        portalState.setupOption = Boolean(enterRes.setupOption);
         portalState.buyerReady = true;
         portalState.sectionsLoaded = false;
         portalState.sectionsFromCache = false;
         writePortalStorage(PORTAL_KEY_STORAGE, candidateKey);
+        writePortalCheckPass();
 
         ensurePortalSectionsLoaded(function(canProceed) {
           if (!canProceed) return;
@@ -3132,12 +3242,17 @@ function legacyOpenPortal(candidateKey, usedCache) {
         return;
       }
 
+      if (enterRes && enterRes.reasonKey === 'error') {
+        // 裏側の一時的な失敗。合鍵も印も消さず、［もう一度読み込む］を出す
+        applyOpenPortalFailure(candidateKey, usedCache);
+        return;
+      }
+
       portalState.framed = false;
       clearPortalBuyerData();
       showPortalLoginView();
     }, function() {
-      portalState.framed = false;
-      showPortalLoginView();
+      applyOpenPortalFailure(candidateKey, usedCache);
     });
   }
 
