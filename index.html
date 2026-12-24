@@ -166,15 +166,6 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 .mock .fc{padding:18px;border-radius:12px;background:#1a1a3a;color:#f3f2ee;font-size:13px}
 .mock .fc svg{display:block;margin:0 0 8px}
 .mock .fc b{display:block;margin:0 0 10px;font-size:14px;font-weight:800}
-.mock.m-check{padding:22px 20px;border-radius:12px;background:#fff;color:#26262a;font-size:15px}
-.mock .ck-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
-.mock .ck-row b{font-size:20px;font-weight:800}
-.mock .ck-sec{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #d9dadf}
-.mock .ck-sec span{display:block}
-.mock .ck-sec b{display:block;font-size:22px;font-weight:800;line-height:1.5}
-.mock .ck-sec b.ck-big{font-size:36px;font-weight:900;line-height:1.3}
-.mock .ck-sec small,.mock .ck-ref{display:block;color:#6a6d75;font-size:12px}
-.mock .ck-ref{margin:14px 0 0;padding:12px 0 0;border-top:1px solid #d9dadf}
 .ba{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .ba-col{min-width:0}
 .ba-col p{margin:0 0 6px;color:#a8a8cc}
@@ -192,15 +183,21 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 .foot a{display:inline-flex;align-items:center;min-height:32px;color:#a8a8cc}
 .toc a{display:flex;align-items:center;min-height:44px}
 .movie{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:16px;background:#060614}
-.hero-movie p{margin:12px 0 0;color:#a8a8cc;text-align:center}
-.hero-movie span{display:inline-block}
+.feat-movie{min-width:0}
+.feat-movie p{margin:12px 0 0;color:#a8a8cc}
+.voice{max-width:480px;margin:14px auto 0}
+.voice summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 16px;border:1px solid #3a3a6a;border-radius:12px;color:#f3f2ee;font-weight:700;line-height:1.5;list-style:none;cursor:pointer}
+.voice summary::-webkit-details-marker{display:none}
+.voice summary::before{content:"";flex:none;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid #f5b800}
+.voice[open] summary::before{transform:rotate(90deg)}
+.voice .movie{margin-top:14px}
 .demo-note{margin:16px 0 0;color:#a8a8cc}
 .trial-entry{margin:0;padding:32px 24px;border:2px solid #f5b800;border-radius:16px;background:#1a1a3a}
 .trial-entry h2{margin:0 0 16px;font-size:clamp(22px,3vw,28px)}
 .trial-entry .cta{margin:20px 0 0}
 @media (min-width:601px){table[data-kind="price"] tbody{grid-template-columns:repeat(2,1fr)}table[data-kind="price"] tr.main,table[data-kind="price"] tr.wide{grid-column:1/-1}.yen{font-size:40px}}
 @media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
-@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}h1{font-size:clamp(34px,5vw,56px)}.movie{max-width:400px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}.rows li:last-child:nth-child(odd){grid-column:1/-1}.feat.feat-ba{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}.ba-col:last-child{align-self:center}.ba-arrow{align-self:center;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:24px solid #f5b800;border-right:0}}
+@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}h1{font-size:clamp(34px,4.6vw,54px)}.movie{max-width:480px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}.rows li:last-child:nth-child(odd){grid-column:1/-1}.feat.feat-ba{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}.ba-col:last-child{align-self:center}.ba-arrow{align-self:center;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:24px solid #f5b800;border-right:0}}
 @media (max-width:600px){.stack thead{display:none}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#a8a8cc}table[data-kind="price"] td[data-label]::before{display:none}}
 @media (max-width:359px){.top{padding:0 12px}.top-btn{padding:0 12px}}
 </style>
@@ -221,8 +218,8 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 </div>
 <!-- MOVIE:BEGIN -->
 <div class="hero-movie">
-<video class="movie" src="/movie/ugoki_20261223.mp4" poster="/img/movie_poster.png" width="1080" height="1350" controls playsinline preload="metadata" aria-label="レシートを撮ってから会計ソフト用のファイルを作るまでの動画"></video>
-<p><span>押すと再生します。</span><span>約50秒・声つきの動画です。</span></p>
+<video class="movie" id="movie-oreta" src="/movie/oreta_20261224.mp4" poster="/img/oreta_poster.jpg" width="1080" height="1080" autoplay muted loop playsinline preload="auto" data-loop aria-label="折れたレシート3枚を1回で撮ると、1枚ずつ別の行に並ぶ様子の動画（音なし）"></video>
+<details class="voice" id="voice"><summary>声つきで全体の流れを見る（約50秒）</summary><video class="movie" id="movie-koe" src="/movie/ugoki_20261223.mp4" data-poster="/img/movie_poster.png" width="1080" height="1350" controls playsinline preload="none" aria-label="レシートを撮ってから会計ソフト用のファイルを作るまでの動画（声つき）"></video></details>
 </div>
 <!-- MOVIE:END -->
 </div></div></section>
@@ -321,13 +318,10 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <p>月次推移表を読み込むと、0円の月など、売上や経費の入力漏れがありそうな「見直したい月」も確認できます。</p>
 <p>市区町村の国民健康保険に入っている個人事業主向けです。金額はあくまで目安で、税金の判断や助言はしません。本体を買った方は追加の料金なしで使えます。</p>
 </div>
-<div class="mock m-check" aria-hidden="true">
-<div class="ck-row"><span>利益の見込み</span><b>130万円</b></div>
-<div class="ck-sec"><span>手元に残る目安</span><b class="ck-big">約122万円</b></div>
-<div class="ck-sec"><span>国保の割引ライン（5割軽減の上限）まで</span><b>あと 約9万円</b><small>超えると国保が年 約2.7万円上がる目安</small></div>
-<div class="ck-sec"><span>来年の国保と税金の支払い</span><b>1年分で 約8万円</b></div>
-<div class="ck-ref">見本：東京都・1人・40〜64歳・控除65万円</div>
-</div><!--/mock-->
+<div class="feat-movie">
+<video class="movie" id="movie-tedori" src="/movie/tedori_20261224.mp4" poster="/img/tedori_poster.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" data-loop aria-label="利益の見込みを変えると、手元に残る目安と国保の割引ラインが変わる様子の動画（音なし）"></video>
+<p class="step-note">動画の条件：東京都・2人（40〜64歳は1人）・青色申告の控除65万円。金額は目安で、国民年金と消費税は入っていません。</p>
+</div>
 </div>
 </div>
 </div></section>
@@ -460,6 +454,7 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <footer class="foot"><div class="foot-in">
 <p class="foot-brand">レシート整理シート<span class="foot-seller">販売元：ネコノテ（屋号）</span></p>
 <nav aria-label="ご案内"><a href="#price">料金・お申し込み</a><a href="https://nekonote.help/legal/tokushoho/" rel="noopener">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a></nav></div></footer>
+<script src="/movie/movie.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "752395a51f3e483db63aed35e84e4c08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
