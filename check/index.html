@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>個人事業主の手残り＆国保・税金チェッカー｜レシート整理シート</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="stylesheet" href="/check/check.css">
+</head>
+<body>
+<header class="top"><p class="brand"><a href="/">レシート整理シート</a></p></header>
+<main class="wrap">
+<noscript><p class="msg">ページを動かすしくみ（JavaScript）が止まっています。ブラウザの設定で使えるようにしてください</p></noscript>
+<h1>個人事業主の手残り＆<br>国保・税金チェッカー</h1>
+<p class="lead">利益の見込み（または会計ソフトの月次推移表）から、手元に残るお金の目安・国保の割引ライン・来年の支払い予定がわかります</p>
+<p class="target">市区町村の国民健康保険に入っている人向けです（国保組合・会社の健康保険の人は、計算が違います）</p>
+<p class="safe"><svg class="lock-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>入力した内容はこのブラウザの中だけで計算し、外部に送りません</p>
+<p class="keep">都道府県などの設定はこの端末に残り、利益と読んだ表は残りません</p>
+
+<section class="card" id="review" hidden>
+  <h2 id="reviewTitle"></h2>
+  <p id="reviewLead">入れ忘れや二重の入力があると、利益の見込みと手元に残る目安が変わります。会計ソフトで確かめて、直したら表をもう一度読み込んでください</p>
+  <ul class="checks" id="checks"></ul>
+  <button type="button" class="link" id="moreChecks" hidden></button>
+  <button type="button" class="fold-btn" id="tblBtn" data-fold="tblBox" aria-expanded="false" aria-controls="tblBox">科目ごとの月の表</button>
+  <div class="fold-box" id="tblBox" hidden><div class="tbl" id="tbl"></div></div>
+  <button type="button" class="sub-btn" id="toHero">手元に残る目安を見る</button>
+</section>
+
+<section class="card" id="inputCard">
+  <p class="info" id="verNote" role="status" hidden></p>
+  <div class="years" id="yearBtns" role="group" aria-label="年分"></div>
+  <label class="field-label" for="profit"><span data-taxyear="1"></span>の利益の見込み</label>
+  <span class="field-sub">売上−経費（青色申告の控除を引く前）</span>
+  <div class="money"><input type="text" id="profit" inputmode="numeric" autocomplete="off" placeholder="例 1,200,000"><span>円</span><button type="button" class="loss-btn" id="lossBtn" aria-pressed="false">赤字</button></div>
+  <p class="small" id="profitEcho" hidden></p>
+  <p class="msg" id="err_profit" role="alert" hidden></p>
+  <p class="info" id="staleNote" role="status" hidden></p>
+
+  <button type="button" class="sub-btn" id="readBtn" aria-expanded="false" aria-controls="readChoice">会計ソフトの表から読む</button>
+  <div class="choices" id="readChoice" hidden>
+    <p>使うのは、損益計算書の月ごとの表です</p>
+    <p>マネーフォワード：推移表 → 月次 → 損益計算書 → エクスポート → 損益計算書（CSV）</p>
+    <p>freee：月次推移 → エクスポート → CSV・PDFエクスポート → CSV</p>
+    <p>弥生：レポート・帳簿 → 残高推移表 → 損益計算書 → 帳票ダウンロード → Excelダウンロード</p>
+    <button type="button" class="sub-btn" id="readFileBtn">ファイルを選ぶ</button>
+    <button type="button" class="sub-btn" id="readPasteBtn">表を貼り付ける</button>
+    <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx" hidden>
+  </div>
+  <div id="pasteBox" hidden>
+    <textarea id="pasteArea" rows="4" aria-label="表を貼り付ける欄"></textarea>
+    <button type="button" class="sub-btn" id="pasteGo">読み取る</button>
+  </div>
+  <div class="choices" id="askBox" hidden>
+    <p class="ask">いつの表ですか</p>
+    <button type="button" class="sub-btn" id="askThis"></button>
+    <button type="button" class="sub-btn" id="askLast"></button>
+  </div>
+  <p class="msg" id="readErr" role="alert" hidden></p>
+  <div class="info" id="readInfo" role="status" hidden></div>
+  <div id="monthBox" hidden>
+    <p class="month-line"><button type="button" class="pick-btn pick-inline" id="upto" aria-haspopup="listbox" aria-expanded="false" aria-label="何月までの分で計算するか"></button><span>までの分で計算</span></p>
+    <p class="small">1月から続けている場合の計算です。年の途中で開業した人は、利益の欄を手で直してください</p>
+  </div>
+
+  <label class="house-q" for="ded">青色申告特別控除</label>
+  <button type="button" class="pick-btn" id="ded" aria-haspopup="listbox" aria-expanded="false"></button>
+  <p class="info" id="dedNote" role="status" hidden></p>
+
+  <div id="prefBox">
+    <label class="house-q" for="pref">お住まいの都道府県</label>
+    <button type="button" class="pick-btn" id="pref" aria-haspopup="listbox" aria-expanded="false"></button>
+    <p class="small" id="prefNote" hidden>この県の料率は準備中です。通知書の数字を入れると金額が出ます<button type="button" class="link inline" data-manual="1">通知書の数字を入れる</button></p>
+  </div>
+
+  <label class="house-q" for="num">国保に入っている人数（自分も入れて）</label>
+  <button type="button" class="pick-btn" id="num" aria-haspopup="listbox" aria-expanded="false"></button>
+  <label class="house-q" for="age">あなたの年齢</label>
+  <button type="button" class="pick-btn" id="age" aria-haspopup="listbox" aria-expanded="false"></button>
+  <div id="kaigoRow" hidden><label class="house-q" for="kaigoNum">そのうち40〜64歳の人数（自分も含めて）</label><button type="button" class="pick-btn" id="kaigoNum" aria-haspopup="listbox" aria-expanded="false"></button></div>
+
+  <div id="house">
+    <p class="house-q">この事業の利益のほかに、所得がある人はいますか（自分の給与、世帯主、国保に入っている家族）</p>
+    <p class="small">以前は同じ国保で、今は後期高齢者医療に移った家族も入れます</p>
+    <div class="years" role="group" aria-label="ほかの所得">
+      <button type="button" data-other="0" aria-pressed="true">ない</button>
+      <button type="button" data-other="1" aria-pressed="false">ある</button>
+    </div>
+    <div id="houseFields" hidden>
+      <div class="row"><label for="other">その所得の合計金額</label><input type="text" id="other" inputmode="numeric" autocomplete="off"><p class="msg" id="err_other" role="alert" hidden></p><p class="small" id="otherSubNote"></p><p class="small">専従者給与はここに入れません（「くわしい設定」の欄に入れます）</p></div>
+      <div class="row"><label for="earners">そのうち、給与か年金がある人の数</label><button type="button" class="pick-btn" id="earners" aria-haspopup="listbox" aria-expanded="false"></button><p class="small" id="earnersSubNote"></p></div>
+      <p class="small">軽減の判定だけに使います。この所得にかかる国保と税金は入っていません</p>
+    </div>
+  </div>
+
+  <button type="button" class="fold-btn" id="detailBtn" data-fold="detail" aria-expanded="false" aria-controls="detail">くわしい設定</button>
+  <div class="fold-box" id="detail" hidden>
+    <div class="row"><label for="jigyoRate">個人事業税</label><button type="button" class="pick-btn" id="jigyoRate" aria-haspopup="listbox" aria-expanded="false"></button></div>
+    <div class="row"><label for="paid"><span data-taxyear="1"></span>に払った国保と年金の合計</label><input type="text" id="paid" inputmode="numeric" autocomplete="off"><p class="msg" id="err_paid" role="alert" hidden></p></div>
+    <div class="row"><label for="paidYotei"><span data-taxyear="1"></span>に払った予定納税</label><input type="text" id="paidYotei" inputmode="numeric" autocomplete="off"><p class="msg" id="err_paidYotei" role="alert" hidden></p></div>
+    <div class="row"><label for="senju">軽減の判定に足す専従者給与</label><input type="text" id="senju" inputmode="numeric" autocomplete="off"><p class="msg" id="err_senju" role="alert" hidden></p><p class="small">利益の見込みには、専従者給与を引いたあとの金額を入れてください</p></div>
+    <button type="button" class="sub-btn" id="resetBtn">すべての設定を最初に戻す</button>
+    <div class="info" id="resetAsk" hidden>
+      <p>都道府県・人数・通知書の数字など、覚えている設定が全部消えます</p>
+      <div class="choices">
+        <button type="button" class="sub-btn" id="resetYes">消す</button>
+        <button type="button" class="sub-btn" id="resetNo">やめる</button>
+      </div>
+    </div>
+    <p class="info" id="resetDone" role="status" hidden>設定を最初に戻しました</p>
+  </div>
+
+  <button type="button" class="fold-btn" id="kSheetBtn" data-fold="kSheet" aria-expanded="false" aria-controls="kSheet">通知書の数字で正確に計算する</button>
+  <div class="fold-box" id="kSheet" hidden>
+    <button type="button" class="sub-btn" id="toManual">通知書の数字を入れる</button>
+    <button type="button" class="sub-btn" id="toPref" hidden>都道府県の料率に戻す</button>
+    <p class="small" id="byoNote" hidden>平等割が無いときは0を入れます</p>
+    <p class="info" id="missNote" role="status" hidden></p>
+    <div id="sheetBox" hidden>
+      <table class="sheet">
+        <thead><tr><th>所得割<br>（%）</th><th>均等割<br>（円）</th><th>平等割<br>（円）</th><th>上限（賦課限度額）<br>（円）</th></tr></thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+      <p class="small" id="capNote" hidden>上限は、空のままなら国の額（うすい字）で計算します</p>
+      <p class="fixed">軽減の対象になる固定部分の合計（年）<strong id="fixedSum"></strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="card empty" id="empty" role="status"><span id="emptyText"></span><button type="button" class="link" id="emptyGo" hidden></button></div>
+<div class="info" id="otherMissing" role="status" hidden><p>ほかの所得の金額がまだ入っていません（0円で計算しています）</p><button type="button" class="sub-btn" data-go="other">入れる</button></div>
+
+<div id="results" hidden>
+  <p class="review-line" id="reviewLine" hidden><span id="reviewLineText"></span><button type="button" class="link inline" id="seeReview">見る</button></p>
+  <section class="card hero" id="hero" aria-live="polite">
+    <p class="hero-title">手元に残る目安</p>
+    <div id="money"></div>
+    <div class="adj">
+      <p class="adj-head">利益がもし変わったら</p>
+      <div class="adj-btns" role="group" aria-label="利益の見込みを動かす">
+        <button type="button" data-step="-50000">−5万円</button>
+        <button type="button" data-step="-10000">−1万円</button>
+        <button type="button" data-step="10000">＋1万円</button>
+        <button type="button" data-step="50000">＋5万円</button>
+      </div>
+      <div id="dragNote" hidden><p class="small" id="dragText"></p><p class="drag-diff" id="dragDiff"></p><button type="button" class="sub-btn" id="dragBack"></button></div>
+    </div>
+    <div class="line-sec">
+      <p class="sec-head">国保の割引ライン</p>
+      <p class="line-status" id="heroTitle"></p>
+      <button type="button" class="fold-btn" id="lineBtn" data-fold="lineBody" aria-expanded="false" aria-controls="lineBody" hidden>国保の割引ラインを見る</button>
+      <div id="lineBody">
+        <div class="band" id="band"></div>
+        <p class="hero-big" id="heroBig"></p>
+        <div class="hero-sub" id="heroSub"></div>
+        <div id="compare"></div>
+      </div>
+    </div>
+    <p class="cond"><span id="condText"></span><button type="button" class="link inline" data-go="ded">変える</button></p>
+  </section>
+  <button type="button" class="link" id="using" data-sheet="1" hidden></button>
+  <p class="need small" id="usingErr" hidden>国保の料率に誤りがあります<button type="button" class="link inline" data-sheet="1">開く</button></p>
+  <p class="small" id="usingSub" hidden></p>
+
+  <p class="small pay-sub" id="paySub"><span data-taxyear="1"></span>の利益をもとに計算した、これからの支払い予定</p>
+  <h2 id="payHeading"><span class="nb" id="payFrom"></span><span class="nb"><span id="payTo"></span>の</span> <span class="nb">国保と税金の支払い<span class="tag">目安</span></span></h2>
+  <div class="card" id="payCard">
+    <div id="totalBox">
+      <p class="total" id="total"></p>
+      <p class="excl" id="breakdown"></p>
+      <div class="save" id="save"></div>
+    </div>
+    <div id="needRate" hidden>
+      <p class="need" id="needText"></p>
+      <button type="button" class="link" id="needGo"></button>
+    </div>
+    <div id="totalNotes">
+      <p class="small" id="allYear" hidden></p>
+      <p class="pay-note" id="notIn">この金額に入っていないもの：国民年金・消費税</p>
+      <p class="small" id="otherNote" hidden></p>
+    </div>
+    <button type="button" class="link" id="preBtn" data-fold="premise" aria-expanded="false" aria-controls="premise">計算の前提と注意を見る</button>
+    <div id="premise" hidden>
+      <div id="moneyNotes">
+        <p class="small" id="vatNote">消費税を納める人（インボイス登録をしている人など）は、3月末までに別に支払いがあります</p>
+        <p class="small" id="yoteiNote" hidden></p>
+        <div class="small" id="paidNote" hidden><span id="paidText"></span><button type="button" class="link inline" data-go="paid">変更</button></div>
+        <div class="small" id="yoteiPaidNote" hidden><span id="yoteiPaidText"></span><button type="button" class="link inline" data-go="paidYotei">変更</button></div>
+        <p class="small" id="stdTaxNote" hidden>所得税と住民税は、配偶者控除・扶養控除がない場合の標準の金額です</p>
+        <div id="premiseList"></div>
+      </div>
+      <p class="small" id="lineIntro">所得が少ない世帯は、国保のうち人数や世帯ごとに決まった分が、7割・5割・2割引かれます。所得の申告をしていれば、ふつう申し込みは要りません</p>
+      <p class="small" id="nendoNote"></p>
+    </div>
+  </div>
+  <p class="info" id="care" hidden>65歳以上の人の介護保険料は国保とは別に届きます。この目安には入っていません</p>
+  <p class="small" id="monthsHead" hidden></p>
+  <ul class="months" id="months"></ul>
+</div>
+
+<div class="note">
+  <p id="noteMain"></p>
+</div>
+</main>
+<footer class="foot"><div class="foot-in">
+<p class="foot-brand">レシート整理シート<span class="foot-seller">販売元：ネコノテ（屋号）</span></p>
+<nav aria-label="ご案内"><a href="https://receipt.nekonote.help/#price" rel="noopener">料金・お申し込み</a><a href="https://nekonote.help/legal/tokushoho/" rel="noopener">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a></nav></div></footer>
+
+<div class="picker-bg" id="pickerBg" hidden>
+  <div class="picker-sheet" id="pickerSheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="picker-head">
+      <p class="picker-title" id="pickerTitle"></p>
+      <button type="button" class="picker-close" id="pickerClose">閉じる</button>
+    </div>
+    <ul class="picker-list" id="pickerList" role="listbox" tabindex="-1"></ul>
+  </div>
+</div>
+
+<script src="/check/rates.js"></script>
+<script src="/check/calc.js"></script>
+<script src="/check/xlsx.js"></script>
+<script src="/check/read.js"></script>
+<script src="/check/app.js"></script>
+</body>
+</html>
