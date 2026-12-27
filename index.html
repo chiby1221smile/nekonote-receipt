@@ -185,19 +185,22 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 .movie{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:16px;background:#060614}
 .feat-movie{min-width:0}
 .feat-movie p{margin:12px 0 0;color:#a8a8cc}
-.voice{max-width:480px;margin:14px auto 0}
-.voice summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 16px;border:1px solid #3a3a6a;border-radius:12px;color:#f3f2ee;font-weight:700;line-height:1.5;list-style:none;cursor:pointer}
-.voice summary::-webkit-details-marker{display:none}
-.voice summary::before{content:"";flex:none;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid #f5b800}
-.voice[open] summary::before{transform:rotate(90deg)}
-.voice .movie{margin-top:14px}
+.in.tour{display:grid;gap:24px;padding-top:56px;padding-bottom:56px}
+.tour h2{margin-bottom:16px}
+.tour .lead{margin:0}
+.tour-movie{min-width:0}
+.tour-frame{position:relative;max-width:480px;margin:0 auto}
+.tour-frame.ready .movie{cursor:pointer}
+.tour-frame.ready::before{content:"";position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:#f5b800;box-shadow:0 8px 28px rgba(0,0,0,.45);pointer-events:none}
+.tour-frame.ready::after{content:"";position:absolute;left:50%;top:50%;margin:-16px 0 0 -9px;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:26px solid #141414;pointer-events:none}
+.tour-movie .note{max-width:480px;margin:10px auto 0;text-align:center}
 .demo-note{margin:16px 0 0;color:#a8a8cc}
 .trial-entry{margin:0;padding:32px 24px;border:2px solid #f5b800;border-radius:16px;background:#1a1a3a}
 .trial-entry h2{margin:0 0 16px;font-size:clamp(22px,3vw,28px)}
 .trial-entry .cta{margin:20px 0 0}
 @media (min-width:601px){table[data-kind="price"] tbody{grid-template-columns:repeat(2,1fr)}table[data-kind="price"] tr.main,table[data-kind="price"] tr.wide{grid-column:1/-1}.yen{font-size:40px}}
 @media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
-@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}h1{font-size:clamp(34px,4.6vw,54px)}.movie{max-width:480px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}.rows li:last-child:nth-child(odd){grid-column:1/-1}.feat.feat-ba{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}.ba-col:last-child{align-self:center}.ba-arrow{align-self:center;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:24px solid #f5b800;border-right:0}}
+@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}h1{font-size:clamp(34px,4.6vw,54px)}.movie{max-width:480px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}.rows li:last-child:nth-child(odd){grid-column:1/-1}.feat.feat-ba{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}.ba-col:last-child{align-self:center}.ba-arrow{align-self:center;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:24px solid #f5b800;border-right:0}.in.tour{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}}
 @media (max-width:600px){.stack thead{display:none}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#a8a8cc}table[data-kind="price"] td[data-label]::before{display:none}}
 @media (max-width:359px){.top{padding:0 12px}.top-btn{padding:0 12px}}
 </style>
@@ -219,10 +222,20 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <!-- MOVIE:BEGIN -->
 <div class="hero-movie">
 <video class="movie" id="movie-oreta" src="/movie/oreta_20261224.mp4" poster="/img/oreta_poster.jpg" width="1080" height="1080" autoplay muted loop playsinline preload="auto" data-loop aria-label="折れたレシート3枚を1回で撮ると、1枚ずつ別の行に並ぶ様子の動画（音なし）"></video>
-<details class="voice" id="voice"><summary>声つきで全体の流れを見る（約1分半）</summary><video class="movie" id="movie-koe" src="/movie/tour_20261227.mp4" data-poster="/img/tour_poster.png" width="1080" height="1350" controls playsinline preload="none" aria-label="レシート整理シートの使い方と、できることを紹介する動画（声つき）"></video></details>
 </div>
 <!-- MOVIE:END -->
 </div></div></section>
+
+<section><div class="in tour">
+<div class="tour-text">
+<h2 id="tour" data-label="MOVIE">1分半で、全体がわかります</h2>
+<p class="lead">使い方と、できることを、まとめて紹介します。</p>
+</div>
+<div class="tour-movie">
+<div class="tour-frame"><video class="movie" id="movie-koe" src="/movie/tour_20261227.mp4" poster="/img/tour_poster.png" width="1080" height="1350" controls playsinline preload="none" aria-label="レシート整理シートの使い方と、できることを紹介する動画（声つき）"></video></div>
+<p class="note">再生すると声が出ます</p>
+</div>
+</div></section>
 
 <section class="alt"><div class="in">
 <h2 id="flow" data-label="HOW IT WORKS">使う流れ</h2>
