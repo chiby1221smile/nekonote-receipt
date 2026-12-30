@@ -54,7 +54,7 @@ main>section.alt{background:#111128}
 .points li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:8px;border-radius:50%;background:#f5b800}
 .cta{margin:0}
 .cta-sub{max-width:360px;margin:8px 0 0;text-align:center}
-.cta-sub a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.cta-sub a{display:inline-flex;align-items:center;min-height:44px;font-size:20px}
 @media (max-width:600px){#first h1{font-size:min(34px,calc((100vw - 40px) / 14.2))}}
 h2[data-label]::before,h3[data-label]::before{content:attr(data-label);display:block;margin:0 0 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:600;letter-spacing:.12em;color:#f5b800}
 .rows{list-style:none;display:grid;gap:16px;margin:0;padding:0}
@@ -194,14 +194,17 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 .tour-frame.ready::before{content:"";position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:#f5b800;box-shadow:0 8px 28px rgba(0,0,0,.45);pointer-events:none}
 .tour-frame.ready::after{content:"";position:absolute;left:50%;top:50%;margin:-16px 0 0 -9px;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:26px solid #141414;pointer-events:none}
 .tour-movie .note{max-width:480px;margin:10px auto 0;text-align:center}
-.tour-movie .cta-sub{max-width:480px;margin:4px auto 0}
+.tour>.cta-sub{max-width:480px;margin:-20px auto 0}
+.feat>.cta-sub{grid-column:1/-1;justify-self:center;margin:0}
+#apply .cta-sub{max-width:none;margin:-24px 0 24px;text-align:left}
+#after~.cta-sub{max-width:none;margin:24px 0 0;text-align:left}
 .demo-note{margin:16px 0 0;color:#a8a8cc}
 .trial-entry{margin:0;padding:32px 24px;border:2px solid #f5b800;border-radius:16px;background:#1a1a3a}
 .trial-entry h2{margin:0 0 16px;font-size:clamp(22px,3vw,28px)}
 .trial-entry .cta{margin:20px 0 0}
 @media (min-width:601px){table[data-kind="price"] tbody{grid-template-columns:repeat(2,1fr)}table[data-kind="price"] tr.main,table[data-kind="price"] tr.wide{grid-column:1/-1}.yen{font-size:40px}}
 @media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
-@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}h1{font-size:clamp(34px,4.6vw,54px)}.movie{max-width:480px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}.rows li:last-child:nth-child(odd){grid-column:1/-1}.feat.feat-ba{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}.ba-col:last-child{align-self:center}.ba-arrow{align-self:center;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:24px solid #f5b800;border-right:0}.in.tour{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}}
+@media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}h1{font-size:clamp(34px,4.6vw,54px)}.movie{max-width:480px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}.rows li:last-child:nth-child(odd){grid-column:1/-1}.feat.feat-ba{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}.ba-col:last-child{align-self:center}.ba-arrow{align-self:center;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:24px solid #f5b800;border-right:0}.in.tour{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:80px;grid-template-rows:1fr 1fr;row-gap:0}.tour-text{grid-area:1/1;align-self:end}.tour-movie{grid-area:1/2/3/3}.tour>.cta-sub{grid-area:2/1;align-self:start;justify-self:start;margin:16px 0 0;text-align:left}}
 @media (max-width:600px){.stack thead{display:none}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#a8a8cc}table[data-kind="price"] td[data-label]::before{display:none}}
 @media (max-width:359px){.top{padding:0 12px}.top-btn{padding:0 12px}}
 </style>
@@ -233,8 +236,8 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <div class="tour-movie">
 <div class="tour-frame"><video class="movie" id="movie-koe" src="/movie/tour_20261227.mp4" poster="/img/tour_poster.png" width="1080" height="1350" controls playsinline preload="none" aria-label="レシート整理シートの使い方と、できることを紹介する動画（声つき）"></video></div>
 <p class="note">再生すると声が出ます</p>
-<p class="cta-sub"><a href="/trial/">無料で試す（登録なし）</a></p>
 </div>
+<p class="cta-sub"><a href="/trial/">無料で試す（登録なし）</a></p>
 </div></section>
 
 <section class="alt"><div class="in">
@@ -279,6 +282,7 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <div class="sr why"><span>電車</span><span class="r">168</span><span></span></div>
 <div class="sr why fl"><span>喫茶ことり</span><span class="r">650</span><span>同じレシートかもしれません。</span></div>
 </div><!--/mock-->
+<p class="cta-sub"><a href="/trial/">無料で試す（登録なし）</a></p>
 </div>
 <div class="feat">
 <div class="feat-text">
@@ -340,6 +344,17 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 </div></section>
 
 <section><div class="in">
+<!-- TRIAL:BEGIN -->
+<div class="trial-entry">
+<h2 id="trial" data-label="FREE TRIAL" data-trial-text="lp_trial_title">本物で試すお試し（無料）</h2>
+<p data-trial-text="lp_trial_lead">レシートの写真を10枚まで送って、お試し用のシートに行が並ぶところまで試せます。</p>
+<p class="demo-note" data-trial-text="lp_trial_keep">写真とシートは販売元の Google ドライブに保存し、7日を過ぎた次の朝までに自動で消します。</p>
+<p class="cta"><a class="btn" href="/trial/" data-trial-text="lp_trial_btn">無料で試す（登録なし）</a></p>
+</div>
+<!-- TRIAL:END -->
+</div></section>
+
+<section class="alt"><div class="in">
 <h2 id="audience" data-label="FOR YOU">こんな方に</h2>
 <ul class="rows">
 <li>個人事業主でレシートや領収書が毎月たまっている方</li>
@@ -357,8 +372,9 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 </div>
 </div></section>
 
-<section id="apply" class="alt"><div class="in">
+<section id="apply"><div class="in">
 <h2 id="price" data-label="PRICING">料金と申し込み</h2>
+<p class="cta-sub"><a href="/trial/">無料で試す（登録なし）</a></p>
 <table class="stack" data-kind="price">
 <thead><tr><th>商品</th><th>料金</th><th>内容</th><th>申し込み</th></tr></thead>
 <!-- APPLY:BEGIN -->
@@ -393,17 +409,6 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <li>お支払いは申し込み時のクレジットカード一括払いのみです。</li>
 <li>購入前のご質問は<a href="https://nekonote.help/legal/tokushoho/" rel="noopener">特定商取引法に基づく表記</a>のページにあるメールアドレスへお送りください。返信の目安は3営業日です。</li>
 </ul>
-</div></section>
-
-<section><div class="in">
-<!-- TRIAL:BEGIN -->
-<div class="trial-entry">
-<h2 id="trial" data-label="FREE TRIAL" data-trial-text="lp_trial_title">本物で試すお試し（無料）</h2>
-<p data-trial-text="lp_trial_lead">レシートの写真を10枚まで送って、お試し用のシートに行が並ぶところまで試せます。</p>
-<p class="demo-note" data-trial-text="lp_trial_keep">写真とシートは販売元の Google ドライブに保存し、7日を過ぎた次の朝までに自動で消します。</p>
-<p class="cta"><a class="btn" href="/trial/" data-trial-text="lp_trial_btn">無料で試す（登録なし）</a></p>
-</div>
-<!-- TRIAL:END -->
 </div></section>
 
 <section class="alt"><div class="in">
@@ -443,6 +448,7 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <p>初期設定サポート・MF・freee自動送信サポートは、お申し込みから3営業日以内に日程のご連絡をします。</p>
 <p>準備や普段の操作手順は「使い方ガイド（はじめて編）」「使い方ガイド（毎日編）」にまとめています。購入後に購入者専用ページから開けます。</p>
 <p>「個人事業主の手残り＆国保・税金チェッカー」も、購入者専用ページの「手残りと国保・税金の目安」から開けます。</p>
+<p class="cta-sub"><a href="/trial/">無料で試す（登録なし）</a></p>
 </div></section>
 
 <section class="alt"><div class="in">
