@@ -199,7 +199,6 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 .feat>.cta-sub{grid-column:1/-1;justify-self:center;margin:0}
 #apply .cta-sub{max-width:none;margin:-24px 0 24px;text-align:left}
 #after~.cta-sub{max-width:none;margin:24px 0 0;text-align:left}
-.demo-note{margin:16px 0 0;color:#a8a8cc}
 .trial-entry{margin:0;padding:32px 24px;border:2px solid #f5b800;border-radius:16px;background:#1a1a3a}
 .trial-entry h2{margin:0 0 16px;font-size:clamp(22px,3vw,28px)}
 .trial-entry .cta{margin:20px 0 0}
@@ -208,6 +207,82 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 @media (min-width:900px){.top{padding:0 max(40px,calc((100% - 1000px)/2))}.in{padding:112px 40px}.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}h1{font-size:clamp(34px,4.6vw,54px)}.movie{max-width:480px}.rows{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px}.feat:nth-of-type(even) .mock{order:-1}.needs{grid-template-columns:1fr 1fr}.top nav{display:flex;gap:24px}.foot-in{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px 40px}.foot-seller{display:inline;margin-left:16px}.rows li:last-child:nth-child(odd){grid-column:1/-1}.feat.feat-ba{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}.ba-col:last-child{align-self:center}.ba-arrow{align-self:center;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:24px solid #f5b800;border-right:0}.in.tour{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:80px;grid-template-rows:1fr 1fr;row-gap:0}.tour-text{grid-area:1/1;align-self:end}.tour-movie{grid-area:1/2/3/3}.tour>.cta-sub{grid-area:2/1;align-self:start;justify-self:start;margin:16px 0 0;text-align:left}}
 @media (max-width:600px){.stack thead{display:none}.stack td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#a8a8cc}table[data-kind="price"] td[data-label]::before{display:none}}
 @media (max-width:359px){.top{padding:0 12px}.top-btn{padding:0 12px}}
+.dest{margin:4px 0 24px;font-size:clamp(18px,2.2vw,21px);font-weight:800;line-height:1.7;color:#f3f2ee}
+.dest b{white-space:nowrap;border-bottom:3px solid #f5b800}
+.rcp{flex:none;display:block;width:34px;height:46px;border-radius:3px;background-color:#fbfaf5;background-image:linear-gradient(#b9b9b9,#b9b9b9),linear-gradient(#d3d3d3,#d3d3d3),linear-gradient(#d3d3d3,#d3d3d3),linear-gradient(#7d7d7d,#7d7d7d);background-size:18px 3px,24px 2px,20px 2px,16px 3px;background-position:8px 8px,5px 17px,5px 23px,13px 35px;background-repeat:no-repeat}
+.rcp.tilt{transform:rotate(-6deg)}
+.rcp.tilt2{transform:rotate(5deg)}
+.route{display:grid;gap:0;margin:40px 0 0;padding:32px 20px;border:1px solid #3a3a6a;border-radius:16px;background:#12122a}
+.rt-node{min-width:0;text-align:center}
+.rt-t{margin:0 0 14px;font-size:18px;font-weight:800;line-height:1.5;color:#f3f2ee}
+.rt-c{margin:14px 0 0;line-height:1.7;color:#a8a8cc}
+.rt-c span,.ln-c span,.cmp-s span{display:inline-block}
+.mock.m-phone{width:150px;margin:0 auto;padding:12px 9px 16px;border:3px solid #4a4a7a;border-radius:24px;background:#06060f}
+.mock .ph-sc{padding:28px 10px 30px;border-radius:13px;background:#f5f7fa;color:#222;text-align:center;line-height:1.5}
+.mock .ph-sc b{display:block;margin:0 0 12px;font-size:12px;font-weight:700}
+.mock .ph-btn{display:block;padding:9px 4px;border-radius:8px;background:#1f5fbf;color:#fff;font-size:13px;font-weight:700}
+.rt-drive{padding:22px 16px 20px;border:2px solid #f5b800;border-radius:14px;background:#1a1a3a}
+.rt-drive .rt-t{color:#f5b800}
+.mock.m-drive{display:grid;gap:12px}
+.mock .dv-ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#0a0a1a}
+.mock .dv-ph b{margin-right:6px;font-size:13px;font-weight:700;color:#a8a8cc}
+.mock.m-drive .sr{grid-template-columns:.9fr 1.5fr .9fr;padding:9px 12px}
+.rt-ai{padding:20px 16px;border:1px solid #3a3a6a;border-radius:14px;background:#0a0a1a}
+.rt-ai .rt-t{margin:0}
+.rt-ai .rt-c{margin:8px 0 0}
+.rt-arrow{display:flex;justify-content:center;gap:36px;padding:12px 0}
+.ar{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;line-height:1.5;color:#f5b800;white-space:nowrap}
+.ar i{position:relative;display:block;width:2px;height:36px;background:#f5b800}
+.ar i::after{content:"";position:absolute;left:-5px;bottom:-2px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #f5b800}
+.ar.back i::after{bottom:auto;top:-2px;border-top:0;border-bottom:10px solid #f5b800}
+.rt-out{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 18px;margin:16px 0 0;padding:18px 20px;border:2px dashed #4a4a7a;border-radius:14px;text-align:center}
+.rt-out p{margin:0;color:#a8a8cc}
+.rt-out .rt-out-t{font-size:18px;font-weight:800;color:#f3f2ee}
+.lane{display:grid;gap:0;margin:48px 0 56px}
+.ln-box{position:relative;min-width:0;padding:24px 18px 22px;border:1px solid #3a3a6a;border-radius:14px;background:#12122a;text-align:center}
+.ln-t{margin:0 0 12px;font-size:18px;font-weight:800;line-height:1.5;color:#f3f2ee}
+.ln-c{margin:0;color:#a8a8cc}
+.ln-rcps{display:flex;justify-content:center;gap:10px;margin:0 0 12px}
+.ln-here{padding-top:30px;border:2px solid #f5b800;background:#1a1a3a}
+.ln-here .ln-t{color:#f5b800}
+.ln-tag{position:absolute;left:50%;top:-17px;transform:translateX(-50%);margin:0;padding:0 18px;border-radius:999px;background:#f5b800;color:#141414;font-weight:800;line-height:2;white-space:nowrap}
+.ln-steps{list-style:none;display:grid;gap:8px;margin:0;padding:0;counter-reset:ls}
+.ln-steps li{margin:0;padding:10px 12px;border-radius:8px;background:#0a0a1a;color:#f3f2ee;font-weight:700;line-height:1.5;counter-increment:ls}
+.ln-steps li::before{content:counter(ls);display:inline-block;margin-right:8px;color:#f5b800;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ln-arrow+.ln-here{margin-top:16px}
+.ln-arrow{justify-self:center;width:0;height:0;margin:12px 0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid #f5b800}
+.box ul.points{margin:0;padding:0}
+.box .points li{color:#a8a8cc}
+.box .points li b{display:block;color:#f3f2ee;font-weight:700;word-break:auto-phrase;text-wrap:balance}
+.box p{color:#a8a8cc}
+.other ul{list-style:none;margin:0;padding:0}
+.other li{position:relative;margin:0 0 12px;padding-left:24px;color:#a8a8cc}
+.other li:last-child{margin-bottom:0}
+.other li::before{content:"";position:absolute;left:4px;top:.8em;width:8px;height:8px;border-radius:50%;background:#6a6a9a}
+.other li b{display:block;color:#f3f2ee;font-weight:700;word-break:auto-phrase;text-wrap:balance}
+.keep{display:grid;gap:10px;margin:18px 0 0}
+.keep div{display:grid;gap:2px;margin:0;padding:14px 16px;border-radius:10px;background:#0a0a1a}
+.keep dt{margin:0;font-weight:800;color:#f5b800;white-space:nowrap}
+.keep dd{margin:0;color:#a8a8cc}
+.keep-why{margin:12px 0 0;color:#a8a8cc}
+.cmp{margin:40px 0 0}
+.cmp-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cmp-r>div{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:16px 10px;border-bottom:1px solid #3a3a6a;text-align:center}
+.cmp-r p{margin:0}
+.cmp-h>div{font-weight:700;line-height:1.5;color:#a8a8cc}
+.cmp-h>div:first-child{display:none}
+.cmp-h>.us{border-radius:14px 14px 0 0;color:#f5b800}
+.cmp-r>.cmp-k{grid-column:1/-1;padding:18px 0 6px;border-bottom:0;text-align:left;font-weight:800;color:#f3f2ee}
+.cmp-v{font-size:clamp(24px,4.4vw,36px);font-weight:900;line-height:1.3;color:#f3f2ee}
+.cmp-v.txt{font-size:16px;font-weight:700;line-height:1.6;word-break:keep-all}
+.cmp-s{line-height:1.6;color:#a8a8cc}
+.cmp-r>.us{background:#1a1a3a}
+.us .cmp-v{color:#f5b800}
+.cmp-r:last-child>div{border-bottom:0}
+.cmp-r:last-child>.us{border-radius:0 0 14px 14px}
+.cmp-try{margin:24px 0 0;color:#a8a8cc}
+@media (min-width:600px){.keep div{grid-template-columns:5.2em minmax(0,1fr);gap:14px;align-items:start}.cmp-r{grid-template-columns:7em minmax(0,1fr) minmax(0,1fr)}.cmp-r>div{padding:18px 10px}.cmp-h>div:first-child{display:flex}.cmp-r>.cmp-k{grid-column:auto;padding:18px 10px 18px 0;border-bottom:1px solid #3a3a6a}.cmp-r:last-child>.cmp-k{border-bottom:0}.cmp-v.txt{font-size:18px}}
+@media (min-width:1040px){.route{grid-template-columns:auto 84px minmax(0,1fr) 152px minmax(0,.85fr);align-items:center;padding:40px 36px}.rt-arrow{flex-direction:column;gap:22px;padding:0 12px}.ar{flex-direction:column-reverse;gap:6px}.ar i{width:100%;height:2px}.ar i::after{left:auto;right:-2px;bottom:-5px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #f5b800;border-right:0}.ar.back i::after{right:auto;left:-2px;top:-5px;bottom:auto;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:0;border-right:10px solid #f5b800}.lane{grid-template-columns:minmax(0,.6fr) auto minmax(0,1.8fr) auto minmax(0,.8fr);align-items:center;gap:22px}.ln-arrow+.ln-here{margin-top:0}.ln-arrow{margin:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:16px solid #f5b800;border-right:0}.ln-steps{grid-template-columns:1fr 1fr;text-align:left}}
 </style>
 </head>
 <body>
@@ -216,10 +291,10 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <section id="first"><div class="in"><div class="hero-grid">
 <div class="hero-text">
 <h1>レシートは、撮って送るだけ。<br><span class="hl">その場で仕分けなくていい。</span></h1>
+<p class="dest">写真もシートも、買ったあとは<b>ご自身のGoogleドライブ</b>に保存され、<span class="nb">販売元には届きません。</span></p>
 <p class="lead">日付・店名・金額と科目の候補を自動で読み取り、スプレッドシートの表に並べます。<br>確認はあとでまとめてできます。月ごと・科目ごとの集計表が自動で出るほか、会計ソフト（マネーフォワード・freee・弥生）に取り込むファイルも作れます。</p>
 <ul class="points">
-<li>会計ソフトの代わり（申告書を作る道具）ではありません。申告や取り込みの前の整理に使います。</li>
-<li>写真もシートもご自身のGoogleドライブに保存されます。販売元には届きません（お試しで送った写真を除きます）。</li>
+<li>レシートを表に並べ、会計ソフトに取り込む前の整理に使う道具です。帳簿づけと申告書づくりはしません。</li>
 </ul>
 </div>
 <!-- MOVIE:BEGIN -->
@@ -239,6 +314,23 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <p class="note">再生すると声が出ます</p>
 </div>
 <p class="cta-sub"><a href="/trial/">無料で試す（登録なし）</a></p>
+</div></section>
+
+<section><div class="in">
+<h2 id="route" data-label="WHERE IT GOES">撮った写真は、ご自身のGoogleドライブに保存されます。</h2>
+<p class="lead">文字を読み取るときは、ご自身のGoogleアカウントからGoogleのAIへ写真が送られます。その間に販売元は入りません。</p>
+<div class="route">
+<div class="rt-node"><p class="rt-t">スマホ</p><div class="mock m-phone" aria-hidden="true"><div class="ph-sc"><b>レシートの写真を送る</b><span class="ph-btn">カメラで撮る</span></div></div><!--/mock--><p class="rt-c"><span>レシートを撮って送る</span></p></div>
+<div class="rt-arrow" aria-hidden="true"><p class="ar"><i></i>写真</p></div>
+<div class="rt-node rt-drive"><p class="rt-t">ご自身のGoogleドライブ</p><div class="mock m-drive" aria-hidden="true"><div class="dv-ph"><b>写真</b><i class="rcp"></i><i class="rcp"></i><i class="rcp"></i></div><div class="mt"><div class="wn-bar"><i></i><i></i><i></i><span>レシート整理シート</span></div><div class="sr hd"><span>日付</span><span>店名</span><span class="r">金額</span></div><div class="sr"><span>12/04</span><span>喫茶ことり</span><span class="r">650</span></div><div class="sr"><span>12/05</span><span>青空マート</span><span class="r">1,280</span></div><div class="sr"><span>12/05</span><span>文具のヤマダ</span><span class="r">1,100</span></div></div></div><!--/mock--><p class="rt-c"><span>写真とシートが保存される</span></p></div>
+<div class="rt-arrow" aria-hidden="true"><p class="ar"><i></i>写真</p><p class="ar back"><i></i>読み取った文字</p></div>
+<div class="rt-node rt-ai"><p class="rt-t">GoogleのAI</p><p class="rt-c"><span>文字を読み取り、</span><span>結果をシートに戻す</span></p></div>
+</div>
+<div class="rt-out"><p class="rt-out-t">販売元</p><p>写真もシートも受け取りません</p></div>
+<ul class="notes">
+<li>お試しだけは例外です。お試しで送った写真とシートは販売元のGoogleドライブに保存され、7日を過ぎた次の朝までに自動で消えます。</li>
+<li>ご購入後、GoogleのAIへ送った写真がどう扱われるかは、<a href="#needs">「必要なもの」の「ご注意」</a>に書いています。</li>
+</ul>
 </div></section>
 
 <section class="alt"><div class="in">
@@ -345,14 +437,52 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 </div></section>
 
 <section><div class="in">
+<h2 id="effort" data-label="EFFORT">撮ることは残ります。<br>打つのは、直す所だけになります。</h2>
+<p class="lead">1枚のレシートにつき、日付・店名・金額・支払い手段・科目の候補の5つを読み取って、表に入れます。読み取れなかった所は空欄になり、間違えることもあるので、写真と見比べて直します。</p>
+<div class="cmp" role="table">
+<div class="cmp-r cmp-h" role="row"><div role="columnheader"></div><div role="columnheader">手で表に打つとき</div><div class="us" role="columnheader">このシートのとき</div></div>
+<div class="cmp-r" role="row"><div class="cmp-k" role="rowheader">打つ</div><div role="cell"><p class="cmp-v">50か所</p><p class="cmp-s"><span>1枚5つ</span></p></div><div class="us" role="cell"><p class="cmp-v txt">直す所だけ</p><p class="cmp-s"><span>空欄と、</span><span>違っていた所</span></p></div></div>
+<div class="cmp-r" role="row"><div class="cmp-k" role="rowheader">撮る</div><div role="cell"><p class="cmp-v">0回</p></div><div class="us" role="cell"><p class="cmp-v">4回</p><p class="cmp-s"><span>3枚ずつ撮るとき</span></p></div></div>
+<div class="cmp-r" role="row"><div class="cmp-k" role="rowheader">確かめる</div><div role="cell"><p class="cmp-v txt">レシートと<wbr>見比べる</p></div><div class="us" role="cell"><p class="cmp-v txt">写真と<wbr>見比べる</p><p class="cmp-s"><span>確かめてほしい行には色が付きます</span></p></div></div>
+</div>
+<ul class="notes">
+<li>レシート10枚のときの数です。</li>
+<li>AIが読み取るため間違えることがあります。間違いはシートで直せます。</li>
+</ul>
+<p class="cmp-try">ご自身のレシートでどのくらい変わるかは、すぐ下のお試しで確かめられます（登録なし・写真10枚まで）。</p>
+</div></section>
+
+<section class="alt"><div class="in">
 <!-- TRIAL:BEGIN -->
 <div class="trial-entry">
 <h2 id="trial" data-label="FREE TRIAL" data-trial-text="lp_trial_title">本物で試すお試し（無料）</h2>
 <p data-trial-text="lp_trial_lead">レシートの写真を10枚まで送って、お試し用のシートに行が並ぶところまで試せます。</p>
-<p class="demo-note" data-trial-text="lp_trial_keep">写真とシートは販売元の Google ドライブに保存し、7日を過ぎた次の朝までに自動で消します。</p>
+<dl class="keep"><div><dt data-trial-text="lp_trial_keep_trial_label">お試し</dt><dd data-trial-text="lp_trial_keep_trial">写真とシートは販売元のGoogleドライブに保存し、7日を過ぎた次の朝までに自動で消します。「いま消す」ですぐに消せます。</dd></div><div><dt data-trial-text="lp_trial_keep_after_label">ご購入後</dt><dd data-trial-text="lp_trial_keep_after">写真とシートは、ご自身のGoogleドライブに保存されます。販売元は受け取りません。</dd></div></dl>
+<p class="keep-why" data-trial-text="lp_trial_why">お試しは、準備なしですぐ試せるように、販売元が用意したお試し用のシートを使います。</p>
 <p class="cta"><a class="btn" href="/trial/" data-trial-text="lp_trial_btn">無料で試す（登録なし）</a></p>
 </div>
 <!-- TRIAL:END -->
+</div></section>
+
+<section><div class="in">
+<h2 id="position" data-label="WHERE IT FITS">会計ソフトに入れる前に使う、レシートの整理表です。</h2>
+<p class="lead">レシートを撮って送ると、日付・店名・金額などを表に並べます。会計ソフトに取り込むファイルも作れますが、帳簿づけと申告書づくりはしません。</p>
+<div class="lane">
+<div class="ln-box"><div class="ln-rcps" aria-hidden="true"><i class="rcp tilt"></i><i class="rcp"></i><i class="rcp tilt2"></i></div><p class="ln-t">紙のレシート</p></div>
+<div class="ln-arrow" aria-hidden="true"></div>
+<div class="ln-box ln-here"><p class="ln-tag">ここ</p><p class="ln-t">レシート整理シート</p><ol class="ln-steps"><li>撮る</li><li>読み取る</li><li>確かめる</li><li>取り込むファイルを作る</li></ol></div>
+<div class="ln-arrow" aria-hidden="true"></div>
+<div class="ln-box"><p class="ln-t">会計ソフト</p><p class="ln-c"><span>帳簿づけ・</span><span>申告書づくり</span></p></div>
+</div>
+<div class="box">
+<h3>すでに会計ソフトをお使いの方へ</h3>
+<p>会計ソフトの読み取りで足りている方には、このシートは要りません。合うのは次のような方です。</p>
+<ul class="points">
+<li><b>1枚ずつ撮るのが手間な方</b>3枚まで1回で撮れます。</li>
+<li><b>医療費の領収書も一緒に整理したい方</b>医療費を国税庁の医療費集計フォームの形で書き出せます。</li>
+<li><b>会計ソフトのレシートの取り込みに月の上限がある方</b>このシートに月ごとの上限はありません。1日に読み取れる枚数には上限があり、残りは次の日から自動で読み取ります。</li>
+</ul>
+</div>
 </div></section>
 
 <section class="alt"><div class="in">
@@ -364,11 +494,13 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <li>医療費の領収書を家族ぶんまとめて集計している方</li>
 <li>手元に残るお金や、来年の国保・税金の支払いの目安を知りたい方（市区町村の国保に入っている方）</li>
 </ul>
-<div class="notfit">
-<h3>向いていない方</h3>
+<div class="notfit other">
+<h3>別の道具が合う方</h3>
 <ul>
-<li>会計ソフトの代わりに帳簿そのものを付けたい方</li>
-<li>経費になるかなど税金の判断を任せたい方（販売元ではお答えできません）</li>
+<li><b>帳簿から申告書まで1つで済ませたい方</b>会計ソフトが合います。</li>
+<li><b>スマホだけで申告まで終えたい方</b>確定申告のアプリが合います。</li>
+<li><b>入力を人に任せたい方</b>記帳代行が合います。</li>
+<li><b>税金の判断（経費になるかなど）を任せたい方</b>税務署や税理士へご相談ください。販売元ではお答えできません。</li>
 </ul>
 </div>
 </div></section>
@@ -456,7 +588,7 @@ table[data-kind="price"] td:last-child{margin-top:auto;padding-top:20px}
 <h2 id="faq" data-label="FAQ">よくある質問</h2>
 <div class="qalist">
 <details class="qa"><summary>Q. 会計ソフトを使っていなくても使えますか。</summary><div class="ans"><p>A. 使えます。「合計」シートで科目ごとの金額をまとめられます。申告書への書き方は国税庁の案内をご覧になるか、税務署・税理士へご確認ください。</p></div></details>
-<details class="qa"><summary>Q. 会計ソフトにもレシートの読み取り機能がありますが、何が違いますか。</summary><div class="ans"><p>A. このシートは、レシートを1枚ずつ伸ばさなくても、3枚まで1回で撮れます。会計ソフトの読み取りには、プランによって月5枚や月15件などの上限があるものがあります（2026年12月時点）。このシートは買い切りで、月ごとの枚数の上限はありません。1日に読み取れる枚数には上限があり、残りは次の日から自動で読み取ります。<br>医療費を国税庁の医療費集計フォームの形で書き出せます。本体を買った方は「個人事業主の手残り＆国保・税金チェッカー」も使えます。</p></div></details>
+<details class="qa"><summary>Q. 会計ソフトにもレシートの読み取り機能がありますが、何が違いますか。</summary><div class="ans"><p>A. このシートは、会計ソフトに入れる前に使う表です。レシートを1枚ずつ伸ばさなくても、3枚まで1回で撮れます。医療費を国税庁の医療費集計フォームの形で書き出せます。本体を買った方は「個人事業主の手残り＆国保・税金チェッカー」も使えます。<br>このシートは買い切りで、月ごとの枚数の上限はありません。1日に読み取れる枚数には上限があり、残りは次の日から自動で読み取ります。会計ソフトのレシートの取り込みや読み取りには、プランによって月5枚や月15件などの上限があるものがあります（2027年1月時点）。</p></div></details>
 <details class="qa"><summary>Q. 読み取りは正確ですか。</summary><div class="ans"><p>A. AIが読み取るため間違えることがあります。色の付いた行は画像と見比べてから「確認済み」にしてください。</p></div></details>
 <details class="qa"><summary>Q. レシートの写真は販売元に届きますか。</summary><div class="ans"><p>A. 届きません。写真とシートはご自身のGoogleドライブに保存されます。お試しで送った写真だけは販売元に届きます。「本物で試すお試し」の写真は、7日を過ぎた次の朝までに自動で消します。<br>また、文字を読み取るため写真はGoogleのAIへ送られます。無料の枠での扱いは「必要なもの」の「ご注意」をご覧ください。</p></div></details>
 <details class="qa"><summary>Q. 経費になるかどうかを教えてもらえますか。</summary><div class="ans"><p>A. お答えできません。経費になるか・どの科目にするか・消費税の扱いなどは税務署や税理士へご相談ください。</p></div></details>
